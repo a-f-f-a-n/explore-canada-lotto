@@ -74,3 +74,7 @@ Jackpot values come from the local workbook and are included when rebuilding the
 ### Opening the Lotto Max page
 
 Use the main navigation to switch between Instant Prizes and Lotto Max Stats. On the Lotto Max page, section links lead to Check my numbers, Main-draw statistics, and Draw history. These are separate tools: the historical checker does not inherit the statistics date range.
+
+### Archive coverage
+
+The latest-included-draw and main-draw-count cards describe the saved archive, not live results. Source notes and coverage dates are available under About this archive. The shipped snapshot ends on October 2, 2026; new results require a verified data rebuild.
