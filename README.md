@@ -68,3 +68,9 @@ The number checker is the first page section. Clear numbers empties its seven in
 Jackpot history uses a taller fixed $90M scale, labeled every $10M from $10M to $90M, with an unlabeled zero baseline for smaller historical amounts. Extra-draw count overlays are removed from its chart, table and tooltips; Maxmillions/Max Plus remain checker options. Drag-to-zoom/reset and date zoom remain; tooltips show main winning numbers. Hit/miss supports session pins and number/frequency/current-miss sorting. The bell curve switches counts/percentages and supports a separate seven-number show/hide/remove sum highlight. All three charts follow the statistics period, independently of the checker. Accessible tables accompany both line charts.
 
 Jackpot values come from the local workbook and are included when rebuilding the static draw export. The workbook itself is unchanged. These controls run locally in the browser; refreshing source data still requires the existing data rebuild workflow.
+
+## Lotto Max page guide
+
+### Opening the Lotto Max page
+
+Use the main navigation to switch between Instant Prizes and Lotto Max Stats. On the Lotto Max page, section links lead to Check my numbers, Main-draw statistics, and Draw history. These are separate tools: the historical checker does not inherit the statistics date range.
