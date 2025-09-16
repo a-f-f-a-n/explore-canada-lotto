@@ -78,3 +78,7 @@ Use the main navigation to switch between Instant Prizes and Lotto Max Stats. On
 ### Archive coverage
 
 The latest-included-draw and main-draw-count cards describe the saved archive, not live results. Source notes and coverage dates are available under About this archive. The shipped snapshot ends on October 2, 2026; new results require a verified data rebuild.
+
+### Check my numbers
+
+The checker answers whether a seven-number selection has appeared in the available historical draws. It is not an official ticket validator, a prediction, or a calculation of your next-draw winning probability. Its search covers the full archive independently of the statistics period.
