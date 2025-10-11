@@ -86,3 +86,7 @@ The checker answers whether a seven-number selection has appeared in the availab
 ### Entering seven numbers
 
 Enter seven different whole numbers from 1 to 52. Blank inputs, duplicates, fractions, and out-of-range values are rejected. Number order does not matter. Older draws still obey their historical number ranges; newer eligible numbers are not added to older results.
+
+### Choosing draw pools
+
+Main draws, Maxmillions, and Max Plus have independent checkboxes. Select all enables every pool; Clear all selects none and prevents a search until at least one pool is chosen. Selecting a checkbox alone does not download that pool: required extra records load on a checker submission.
