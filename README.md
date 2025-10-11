@@ -82,3 +82,7 @@ The latest-included-draw and main-draw-count cards describe the saved archive, n
 ### Check my numbers
 
 The checker answers whether a seven-number selection has appeared in the available historical draws. It is not an official ticket validator, a prediction, or a calculation of your next-draw winning probability. Its search covers the full archive independently of the statistics period.
+
+### Entering seven numbers
+
+Enter seven different whole numbers from 1 to 52. Blank inputs, duplicates, fractions, and out-of-range values are rejected. Number order does not matter. Older draws still obey their historical number ranges; newer eligible numbers are not added to older results.
