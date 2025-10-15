@@ -90,3 +90,7 @@ Enter seven different whole numbers from 1 to 52. Blank inputs, duplicates, frac
 ### Choosing draw pools
 
 Main draws, Maxmillions, and Max Plus have independent checkboxes. Select all enables every pool; Clear all selects none and prevents a search until at least one pool is chosen. Selecting a checkbox alone does not download that pool: required extra records load on a checker submission.
+
+### Exact and partial matches
+
+Choose an exact 7-of-7 combination, or at least 6, 5, 4, or 3 matching numbers. Only the seven winning numbers in each selected record count. Main-draw bonus numbers are displayed separately and never increase the match count.
