@@ -94,3 +94,7 @@ Main draws, Maxmillions, and Max Plus have independent checkboxes. Select all en
 ### Exact and partial matches
 
 Choose an exact 7-of-7 combination, or at least 6, 5, 4, or 3 matching numbers. Only the seven winning numbers in each selected record count. Main-draw bonus numbers are displayed separately and never increase the match count.
+
+### Reading checker results
+
+Results show the draw date, pool, winning numbers, and match count. Check marks identify your matching numbers. Results rank by match count descending, then date descending, then pool and draw position for deterministic ties. Pagination keeps large result lists manageable; repeated combinations on separate draws remain separate results.
