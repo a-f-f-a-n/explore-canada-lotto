@@ -98,3 +98,7 @@ Choose an exact 7-of-7 combination, or at least 6, 5, 4, or 3 matching numbers. 
 ### Reading checker results
 
 Results show the draw date, pool, winning numbers, and match count. Check marks identify your matching numbers. Results rank by match count descending, then date descending, then pool and draw position for deterministic ties. Pagination keeps large result lists manageable; repeated combinations on separate draws remain separate results.
+
+### Clearing a selection
+
+Clear numbers empties the seven inputs and removes results without changing the selected pools or match threshold. Input or search-control changes invalidate previous results and outstanding searches so an older response cannot replace a newer selection.
