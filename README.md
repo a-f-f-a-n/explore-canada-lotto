@@ -106,3 +106,7 @@ Clear numbers empties the seven inputs and removes results without changing the 
 ### Selecting a statistics period
 
 Statistics use main draws only, excluding bonuses, Maxmillions, and Max Plus. Choose current rules, either historical rule period, all main draws, the latest 20/50/100 draws, or a custom inclusive date range. A custom range must have valid dates with its start on or before its end.
+
+### Number frequency
+
+Frequency is appearances divided by the selected draws in which that number was eligible. Eligibility follows the 1–49, 1–50, and 1–52 rule periods, so later-added numbers are not unfairly compared against older draws they could not enter. Sort by number, most frequent, or least frequent; switch between table and chart views.
