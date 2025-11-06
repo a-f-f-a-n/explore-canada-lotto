@@ -102,3 +102,7 @@ Results show the draw date, pool, winning numbers, and match count. Check marks 
 ### Clearing a selection
 
 Clear numbers empties the seven inputs and removes results without changing the selected pools or match threshold. Input or search-control changes invalidate previous results and outstanding searches so an older response cannot replace a newer selection.
+
+### Selecting a statistics period
+
+Statistics use main draws only, excluding bonuses, Maxmillions, and Max Plus. Choose current rules, either historical rule period, all main draws, the latest 20/50/100 draws, or a custom inclusive date range. A custom range must have valid dates with its start on or before its end.
