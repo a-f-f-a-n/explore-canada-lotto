@@ -114,3 +114,7 @@ Frequency is appearances divided by the selected draws in which that number was 
 ### Number appearance details
 
 Select a number in the frequency table to inspect its appearance dates. Draws ago counts selected main draws after its last appearance. Gaps between appearances exclude both endpoint draws; calendar-day gaps are a separate measure calculated from UTC dates. These are descriptions of history, not evidence that a number is due.
+
+### Numbers drawn together
+
+Pairs, triplets, and quadruplets count groups occurring within the seven main numbers. Consecutive groups contain adjacent values, such as 12 and 13, rather than adjacent positions in an unsorted ticket. Each category ranks up to 15 groups; wider layouts place categories in columns instead of one long list.
