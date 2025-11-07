@@ -110,3 +110,7 @@ Statistics use main draws only, excluding bonuses, Maxmillions, and Max Plus. Ch
 ### Number frequency
 
 Frequency is appearances divided by the selected draws in which that number was eligible. Eligibility follows the 1–49, 1–50, and 1–52 rule periods, so later-added numbers are not unfairly compared against older draws they could not enter. Sort by number, most frequent, or least frequent; switch between table and chart views.
+
+### Number appearance details
+
+Select a number in the frequency table to inspect its appearance dates. Draws ago counts selected main draws after its last appearance. Gaps between appearances exclude both endpoint draws; calendar-day gaps are a separate measure calculated from UTC dates. These are descriptions of history, not evidence that a number is due.
