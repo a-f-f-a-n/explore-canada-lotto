@@ -118,3 +118,7 @@ Select a number in the frequency table to inspect its appearance dates. Draws ag
 ### Numbers drawn together
 
 Pairs, triplets, and quadruplets count groups occurring within the seven main numbers. Consecutive groups contain adjacent values, such as 12 and 13, rather than adjacent positions in an unsorted ticket. Each category ranks up to 15 groups; wider layouts place categories in columns instead of one long list.
+
+### Main-draw patterns
+
+Odd/even, number-sum, and previous-draw-overlap charts describe the selected main draws. Overlap compares with the previous draw inside that selection, so its first draw is excluded. The sum chart groups values into bins of ten; expandable exact-value tables preserve the underlying unbinned counts.
