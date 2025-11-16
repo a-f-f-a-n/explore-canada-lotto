@@ -122,3 +122,7 @@ Pairs, triplets, and quadruplets count groups occurring within the seven main nu
 ### Main-draw patterns
 
 Odd/even, number-sum, and previous-draw-overlap charts describe the selected main draws. Overlap compares with the previous draw inside that selection, so its first draw is excluded. The sum chart groups values into bins of ten; expandable exact-value tables preserve the underlying unbinned counts.
+
+### Main-draw history
+
+History follows the selected statistics period and shows date, jackpot, seven main numbers, and separately labelled bonus. Search by date text or a single main number; number searches do not match the bonus. Pagination handles longer ranges, and fixed ball/bonus columns keep desktop rows aligned.
