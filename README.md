@@ -126,3 +126,7 @@ Odd/even, number-sum, and previous-draw-overlap charts describe the selected mai
 ### Main-draw history
 
 History follows the selected statistics period and shows date, jackpot, seven main numbers, and separately labelled bonus. Search by date text or a single main number; number searches do not match the bonus. Pagination handles longer ranges, and fixed ball/bonus columns keep desktop rows aligned.
+
+### Jackpot history
+
+The main-jackpot chart uses a fixed zero-to-$90M scale, with labels every $10M from $10M through $90M; zero is left unlabeled so smaller historical jackpots remain visible. Drag horizontally or use date controls to zoom, then Reset zoom to restore the selected period. Hover, focus, or tap a point for its main winning numbers. Extra-pool counts are not visible overlays; an expandable data table provides another way to read the values.
