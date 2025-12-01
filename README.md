@@ -130,3 +130,7 @@ History follows the selected statistics period and shows date, jackpot, seven ma
 ### Jackpot history
 
 The main-jackpot chart uses a fixed zero-to-$90M scale, with labels every $10M from $10M through $90M; zero is left unlabeled so smaller historical jackpots remain visible. Drag horizontally or use date controls to zoom, then Reset zoom to restore the selected period. Hover, focus, or tap a point for its main winning numbers. Extra-pool counts are not visible overlays; an expandable data table provides another way to read the values.
+
+### Hit or miss
+
+Rows represent numbers and columns represent the latest 20, 50, or 100 selected draws. A check mark means the main number appeared; other eligible cells show consecutive misses. N/A marks draws where the number was ineligible. Streaks use the full selected period, not only the visible columns, and begin at that period's boundary.
