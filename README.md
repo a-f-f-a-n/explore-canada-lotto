@@ -134,3 +134,7 @@ The main-jackpot chart uses a fixed zero-to-$90M scale, with labels every $10M f
 ### Hit or miss
 
 Rows represent numbers and columns represent the latest 20, 50, or 100 selected draws. A check mark means the main number appeared; other eligible cells show consecutive misses. N/A marks draws where the number was ineligible. Streaks use the full selected period, not only the visible columns, and begin at that period's boundary.
+
+### Pinning and sorting numbers
+
+Use the star beside a hit-or-miss number to pin its row above unpinned rows. Sort by number, most appearances, or longest current miss streak; number order breaks remaining ties. Clear pins removes all pinned rows. Pins last for the page session and do not change the underlying statistics.
