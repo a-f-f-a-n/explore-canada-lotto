@@ -138,3 +138,7 @@ Rows represent numbers and columns represent the latest 20, 50, or 100 selected 
 ### Pinning and sorting numbers
 
 Use the star beside a hit-or-miss number to pin its row above unpinned rows. Sort by number, most appearances, or longest current miss streak; number order breaks remaining ties. Clear pins removes all pinned rows. Pins last for the page session and do not change the underlying statistics.
+
+### Bell curve
+
+The sum chart compares observed seven-number sums with an exact theoretical combination-sum distribution calculated by dynamic programming, not an arbitrary fitted normal curve. Mixed historical rule periods are weighted by their selected draw counts. Toggle draw counts or percentages; both percentage series use the selected main-draw count as denominator.
