@@ -146,3 +146,7 @@ The sum chart compares observed seven-number sums with an exact theoretical comb
 ### Highlighting your sum
 
 The bell chart has its own seven-number inputs, separate from the checker. Highlight my sum marks their total on the chart. Show my sum hides or restores the marker; Remove highlight removes it without clearing the entered numbers. A common sum does not give an individual combination better odds, and this control does not search historical matches.
+
+### Loading and display preferences
+
+Both pages share a saved light/dark preference, initially following the device theme. Main data and the current summary load first; other summaries and selected extra pools load when needed. Lower charts and closed tables render lazily. Failed optional summaries fall back to validated main-draw calculation with a notice; a failed selected checker pool rejects the whole search rather than showing incomplete matches. For implementation details, see ALGORITHMS.md.
