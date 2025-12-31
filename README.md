@@ -142,3 +142,7 @@ Use the star beside a hit-or-miss number to pin its row above unpinned rows. Sor
 ### Bell curve
 
 The sum chart compares observed seven-number sums with an exact theoretical combination-sum distribution calculated by dynamic programming, not an arbitrary fitted normal curve. Mixed historical rule periods are weighted by their selected draw counts. Toggle draw counts or percentages; both percentage series use the selected main-draw count as denominator.
+
+### Highlighting your sum
+
+The bell chart has its own seven-number inputs, separate from the checker. Highlight my sum marks their total on the chart. Show my sum hides or restores the marker; Remove highlight removes it without clearing the entered numbers. A common sum does not give an individual combination better odds, and this control does not search historical matches.
