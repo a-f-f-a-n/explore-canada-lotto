@@ -1,0 +1,121 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="description" content="Explore and compare OLG INSTANT games by unclaimed prize count, availability, ticket price, and prize size.">
+    <meta name="theme-color" content="#073763">
+    <title>Ontario Instant Prize Finder</title>
+    <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%23073763'/%3E%3Ccircle cx='16' cy='16' r='9' fill='%23f4c542'/%3E%3Cpath d='M16 9v14M12 12.5h6a2.5 2.5 0 0 1 0 5h-4a2.5 2.5 0 0 0 0 5h6' fill='none' stroke='%23073763' stroke-width='2.2' stroke-linecap='round'/%3E%3C/svg%3E">
+    <link rel="stylesheet" href="styles.css">
+    <script src="data/data.js"></script>
+    <script src="app.js" defer></script>
+  </head>
+  <body>
+    <header class="site-header">
+      <div class="header-inner">
+        <a class="brand" href="#top" aria-label="Ontario Instant Prize Finder home">
+          <span class="brand-mark" aria-hidden="true">$</span>
+          <span><strong>Instant Prize Finder</strong><small>Ontario retail games</small></span>
+        </a>
+        <div class="source-status"><span aria-hidden="true"></span><p>Data retrieved <strong id="retrieved-date">—</strong></p></div>
+      </div>
+    </header>
+
+    <main id="top">
+      <section class="intro" aria-labelledby="page-title">
+        <div>
+          <p class="eyebrow">OLG INSTANT PRIZE EXPLORER</p>
+          <h1 id="page-title">Find games with prizes still out there</h1>
+          <p class="intro-copy">Search the complete public unclaimed-prize report, compare ticket prices, and open any game to see every listed prize.</p>
+        </div>
+        <div class="age-note"><strong>18+</strong><span>Play for fun.<br>Know your limit.</span></div>
+      </section>
+
+      <section class="summary-grid" aria-label="Current snapshot summary">
+        <article><span>Games in report</span><strong id="game-count">—</strong></article>
+        <article><span>Listed prizes unclaimed</span><strong id="prize-count">—</strong></article>
+        <article><span>Largest prize still listed</span><strong id="largest-prize">—</strong></article>
+      </section>
+
+      <div class="workspace">
+        <aside class="filters" aria-labelledby="filter-heading">
+          <div class="filter-heading-row">
+            <div><p class="eyebrow">NARROW IT DOWN</p><h2 id="filter-heading">Find a game</h2></div>
+            <button id="clear-filters" class="text-button" type="button">Clear</button>
+          </div>
+
+          <label class="field search-field">
+            <span>Game name or number</span>
+            <input id="search" type="search" placeholder="Try “Bingo” or 2521" autocomplete="off">
+          </label>
+
+          <fieldset>
+            <legend>Ticket price</legend>
+            <div class="two-fields">
+              <label class="field"><span>Minimum</span><select id="price-min"></select></label>
+              <label class="field"><span>Maximum</span><select id="price-max"></select></label>
+            </div>
+          </fieldset>
+
+          <fieldset>
+            <legend>Available prize amount</legend>
+            <div class="two-fields">
+              <label class="field"><span>At least</span><div class="money-input"><span>$</span><input id="prize-min" type="number" min="0" step="100" placeholder="0"></div></label>
+              <label class="field"><span>Up to</span><div class="money-input"><span>$</span><input id="prize-max" type="number" min="0" step="100" placeholder="Any"></div></label>
+            </div>
+            <p class="field-help">Shows games with at least one unclaimed prize in this range.</p>
+          </fieldset>
+
+          <label class="field">
+            <span>Sort results</span>
+            <select id="sort">
+              <option value="unclaimed">Most unclaimed prizes</option>
+              <option value="percent">Highest % still available</option>
+              <option value="prize">Largest available prize</option>
+              <option value="price">Lowest ticket price</option>
+              <option value="name">Game name</option>
+            </select>
+          </label>
+
+          <div class="info-note">
+            <strong>How the percentage works</strong>
+            <p>Unclaimed listed prizes divided by the total listed prizes in OLG's report. It is not a game's odds of winning.</p>
+          </div>
+        </aside>
+
+        <section class="results" aria-labelledby="results-heading">
+          <div class="results-bar">
+            <div><p class="eyebrow">CURRENT RESULTS</p><h2 id="results-heading"><span id="result-count">0</span> games</h2></div>
+            <div class="quick-sorts" aria-label="Quick sort">
+              <button type="button" data-sort="unclaimed" class="active">Most prizes</button>
+              <button type="button" data-sort="percent">Highest %</button>
+              <button type="button" data-sort="prize">Biggest prize</button>
+            </div>
+          </div>
+
+          <div id="empty-state" class="empty-state" hidden>
+            <strong>No games match those filters.</strong>
+            <p>Try widening the ticket price or prize amount range.</p>
+            <button type="button" id="empty-clear">Show all games</button>
+          </div>
+          <div id="game-grid" class="game-grid" aria-live="polite"></div>
+        </section>
+      </div>
+
+      <section class="source-panel" aria-labelledby="source-heading">
+        <div><p class="eyebrow">SOURCE &amp; CONTEXT</p><h2 id="source-heading">A clearer view of OLG’s public report</h2></div>
+        <p>Ontario-only games are generally updated daily by OLG; some national games are updated weekly. This independent viewer does not sell tickets and is not affiliated with or endorsed by OLG.</p>
+        <div class="source-links">
+          <a href="https://www.olg.ca/en/winners/unclaimed-instant-prizes.html" target="_blank" rel="noreferrer">Original prize report <span aria-hidden="true">↗</span></a>
+          <a href="https://www.olg.ca/en/instants/in-store.html" target="_blank" rel="noreferrer">OLG game catalogue <span aria-hidden="true">↗</span></a>
+        </div>
+      </section>
+    </main>
+
+    <footer>
+      <p>For adults 18+ in Ontario. Prize information can change; confirm with OLG before making a purchase.</p>
+      <p>If gambling stops being fun, ConnexOntario can help at <a href="tel:18665312600">1-866-531-2600</a>.</p>
+    </footer>
+  </body>
+</html>

@@ -1,0 +1,357 @@
+{
+  "assets": [
+    {
+      "contentType": "image/webp",
+      "id": "7bd8d34f225aba12",
+      "kind": "image",
+      "name": "IN-3402-5-Plinko-ticket-crop-single-thumbnail-180x253.jpg",
+      "path": "C:\\Users\\affan\\Documents\\Codex\\2026-09-18\\i-wa\\outputs\\olg-prize-finder\\dist\\assets\\tickets\\7bd8d34f225aba12.webp",
+      "url": "https://www.olg.ca/content/dam/olg/web/product/instants/product/2026/february/in-3402-5-plinko/IN-3402-5-Plinko-ticket-crop-single-thumbnail-180x253.jpg"
+    },
+    {
+      "contentType": "image/webp",
+      "id": "539e6f4b8a34ede2",
+      "kind": "image",
+      "name": "IN-3088-10-Bingo-Multiplier-ticket-crop-single-thumbnail-180x253.jpg",
+      "path": "C:\\Users\\affan\\Documents\\Codex\\2026-09-18\\i-wa\\outputs\\olg-prize-finder\\dist\\assets\\tickets\\539e6f4b8a34ede2.webp",
+      "url": "https://www.olg.ca/content/dam/olg/web/product/instants/product/2026/may/in-3088-bingo-multiplier/IN-3088-10-Bingo-Multiplier-ticket-crop-single-thumbnail-180x253.jpg"
+    },
+    {
+      "contentType": "image/webp",
+      "id": "14a5a7df7eb7176c",
+      "kind": "image",
+      "name": "IN-3156-10-Bigger-Spin-ticket-crop-single-thumbnail-180x253.jpg",
+      "path": "C:\\Users\\affan\\Documents\\Codex\\2026-09-18\\i-wa\\outputs\\olg-prize-finder\\dist\\assets\\tickets\\14a5a7df7eb7176c.webp",
+      "url": "https://www.olg.ca/content/dam/olg/web/product/instants/product/2025/november/in-3156-10-bigger-spin/IN-3156-10-Bigger-Spin-ticket-crop-single-thumbnail-180x253.jpg"
+    },
+    {
+      "contentType": "image/webp",
+      "id": "15a758406c96a269",
+      "kind": "image",
+      "name": "IN-2566-50-Bonus-Bet-ticket-crop-single-thumbnail-180x253.jpg",
+      "path": "C:\\Users\\affan\\Documents\\Codex\\2026-09-18\\i-wa\\outputs\\olg-prize-finder\\dist\\assets\\tickets\\15a758406c96a269.webp",
+      "url": "https://www.olg.ca/content/dam/olg/web/product/instants/product/2026/august/in-2566-50-bonus-bet/IN-2566-50-Bonus-Bet-ticket-crop-single-thumbnail-180x253.jpg"
+    },
+    {
+      "contentType": "image/webp",
+      "id": "dc697e9abc5611dd",
+      "kind": "image",
+      "name": "IN-2567-30-The-Big-30-ticket-crop-single-thumbnail-180x253.jpg",
+      "path": "C:\\Users\\affan\\Documents\\Codex\\2026-09-18\\i-wa\\outputs\\olg-prize-finder\\dist\\assets\\tickets\\dc697e9abc5611dd.webp",
+      "url": "https://www.olg.ca/content/dam/olg/web/product/instants/product/2026/june/in-2567-30-the-big-30/IN-2567-30-The-Big-30-ticket-crop-single-thumbnail-180x253.jpg"
+    },
+    {
+      "contentType": "image/webp",
+      "id": "160b82c8dd4b7d60",
+      "kind": "image",
+      "name": "IN-2521-100-Elite-ticket-crop-single-thumbnail-180x253.jpg",
+      "path": "C:\\Users\\affan\\Documents\\Codex\\2026-09-18\\i-wa\\outputs\\olg-prize-finder\\dist\\assets\\tickets\\160b82c8dd4b7d60.webp",
+      "url": "https://www.olg.ca/content/dam/olg/web/product/instants/product/2026/june/in-2521-100-elite/IN-2521-100-Elite-ticket-crop-single-thumbnail-180x253.jpg"
+    },
+    {
+      "contentType": "image/webp",
+      "id": "fe2c28e0d3ba06e9",
+      "kind": "image",
+      "name": "IN-3473-Crossword-Extreme-ticket-crop-single-thumbnail-180x253.png",
+      "path": "C:\\Users\\affan\\Documents\\Codex\\2026-09-18\\i-wa\\outputs\\olg-prize-finder\\dist\\assets\\tickets\\fe2c28e0d3ba06e9.webp",
+      "url": "https://www.olg.ca/content/dam/olg/web/product/instants/product/2026/may/in-3473-crossword-extreme/IN-3473-Crossword-Extreme-ticket-crop-single-thumbnail-180x253.png"
+    },
+    {
+      "contentType": "image/webp",
+      "id": "ae8f7fe712c38023",
+      "kind": "image",
+      "name": "IN-2564-30-Triple-Turbo-ticket-crop-single-thumbnail-180x253.jpg",
+      "path": "C:\\Users\\affan\\Documents\\Codex\\2026-09-18\\i-wa\\outputs\\olg-prize-finder\\dist\\assets\\tickets\\ae8f7fe712c38023.webp",
+      "url": "https://www.olg.ca/content/dam/olg/web/product/instants/product/2026/march/in-2564-triple-turbo/IN-2564-30-Triple-Turbo-ticket-crop-single-thumbnail-180x253.jpg"
+    },
+    {
+      "contentType": "image/webp",
+      "id": "11100cbc8c6df904",
+      "kind": "image",
+      "name": "IN-2514-50-Let-It-Roll-ticket-crop-single-thumbnail-180x253.jpg",
+      "path": "C:\\Users\\affan\\Documents\\Codex\\2026-09-18\\i-wa\\outputs\\olg-prize-finder\\dist\\assets\\tickets\\11100cbc8c6df904.webp",
+      "url": "https://www.olg.ca/content/dam/olg/web/product/instants/product/2025/december/in-2514-50-let-it-roll/IN-2514-50-Let-It-Roll-ticket-crop-single-thumbnail-180x253.jpg"
+    },
+    {
+      "contentType": "image/webp",
+      "id": "5d5b71fd519ff45a",
+      "kind": "image",
+      "name": "IN-2544-30-30-X-ticket-crop-single-thumbnail-180x253.jpg",
+      "path": "C:\\Users\\affan\\Documents\\Codex\\2026-09-18\\i-wa\\outputs\\olg-prize-finder\\dist\\assets\\tickets\\5d5b71fd519ff45a.webp",
+      "url": "https://www.olg.ca/content/dam/olg/web/product/instants/product/2025/november/in-2544-30-30-x/IN-2544-30-30-X-ticket-crop-single-thumbnail-180x253.jpg"
+    },
+    {
+      "contentType": "image/webp",
+      "id": "e3562accb6e49498",
+      "kind": "image",
+      "name": "IN-2209-50-Extreme-ticket-crop-single-thumbnail-180x253.jpg",
+      "path": "C:\\Users\\affan\\Documents\\Codex\\2026-09-18\\i-wa\\outputs\\olg-prize-finder\\dist\\assets\\tickets\\e3562accb6e49498.webp",
+      "url": "https://www.olg.ca/content/dam/olg/web/product/instants/product/2025/june/in-2209-50-extreme/IN-2209-50-Extreme-ticket-crop-single-thumbnail-180x253.jpg"
+    },
+    {
+      "contentType": "image/webp",
+      "id": "81f85a05d5f425db",
+      "kind": "image",
+      "name": "IN-2585-10-Wild-Multipliers-ticket-crop-thumbnail.jpg",
+      "path": "C:\\Users\\affan\\Documents\\Codex\\2026-09-18\\i-wa\\outputs\\olg-prize-finder\\dist\\assets\\tickets\\81f85a05d5f425db.webp",
+      "url": "https://www.olg.ca/content/dam/olg/web/product/instants/product/2026/september/in-2585-wild-multipliers/IN-2585-10-Wild-Multipliers-ticket-crop-thumbnail.jpg"
+    },
+    {
+      "contentType": "image/webp",
+      "id": "6973d170ea93709e",
+      "kind": "image",
+      "name": "IN-2570-20-Fortune-Royale-ticket-crop-single-thumbnail-180x253.jpg",
+      "path": "C:\\Users\\affan\\Documents\\Codex\\2026-09-18\\i-wa\\outputs\\olg-prize-finder\\dist\\assets\\tickets\\6973d170ea93709e.webp",
+      "url": "https://www.olg.ca/content/dam/olg/web/product/instants/product/2026/july/in-2570-20-fortune-royale/IN-2570-20-Fortune-Royale-ticket-crop-single-thumbnail-180x253.jpg"
+    },
+    {
+      "contentType": "image/webp",
+      "id": "76b6ec91547aa1fb",
+      "kind": "image",
+      "name": "IN-2586-10-Diamond-Deluxe-ticket-crop-single-thumbnail-180x253.jpg",
+      "path": "C:\\Users\\affan\\Documents\\Codex\\2026-09-18\\i-wa\\outputs\\olg-prize-finder\\dist\\assets\\tickets\\76b6ec91547aa1fb.webp",
+      "url": "https://www.olg.ca/content/dam/olg/web/product/instants/product/2026/august/in-2586-diamond-deluxe/IN-2586-10-Diamond-Deluxe-ticket-crop-single-thumbnail-180x253.jpg"
+    },
+    {
+      "contentType": "image/webp",
+      "id": "9ff2c902fbbd9580",
+      "kind": "image",
+      "name": "IN-2560-SUPER-MONEY-MULTIPLIER-thumbnail.jpg",
+      "path": "C:\\Users\\affan\\Documents\\Codex\\2026-09-18\\i-wa\\outputs\\olg-prize-finder\\dist\\assets\\tickets\\9ff2c902fbbd9580.webp",
+      "url": "https://www.olg.ca/content/dam/olg/web/product/instants/product/2026/june/in-2560-10-super-money-multiplier/IN-2560-SUPER-MONEY-MULTIPLIER-thumbnail.jpg"
+    },
+    {
+      "contentType": "image/webp",
+      "id": "06c0a7de5a2258a6",
+      "kind": "image",
+      "name": "IN-2532-10-Golden-Fortune-ticket-crop-single-thumbnail-180x253.jpg",
+      "path": "C:\\Users\\affan\\Documents\\Codex\\2026-09-18\\i-wa\\outputs\\olg-prize-finder\\dist\\assets\\tickets\\06c0a7de5a2258a6.webp",
+      "url": "https://www.olg.ca/content/dam/olg/web/product/instants/product/2026/march/in-2532-10-golden-fortune/IN-2532-10-Golden-Fortune-ticket-crop-single-thumbnail-180x253.jpg"
+    },
+    {
+      "contentType": "image/webp",
+      "id": "948ccf6fb3c78ab8",
+      "kind": "image",
+      "name": "IN-2576-10-Cash-Boost-ticket-crop-single-thumbnail-180x253.jpg",
+      "path": "C:\\Users\\affan\\Documents\\Codex\\2026-09-18\\i-wa\\outputs\\olg-prize-finder\\dist\\assets\\tickets\\948ccf6fb3c78ab8.webp",
+      "url": "https://www.olg.ca/content/dam/olg/web/product/instants/product/2026/may/in-2576-10-cash-boost/IN-2576-10-Cash-Boost-ticket-crop-single-thumbnail-180x253.jpg"
+    },
+    {
+      "contentType": "image/webp",
+      "id": "a295408b569edb98",
+      "kind": "image",
+      "name": "IN-2580_super_massive_thumbnail.jpg",
+      "path": "C:\\Users\\affan\\Documents\\Codex\\2026-09-18\\i-wa\\outputs\\olg-prize-finder\\dist\\assets\\tickets\\a295408b569edb98.webp",
+      "url": "https://www.olg.ca/content/dam/olg/web/product/instants/product/2026/june/in-2580-super-massive-multiplier/IN-2580_super_massive_thumbnail.jpg"
+    },
+    {
+      "contentType": "image/webp",
+      "id": "3d8eaa21c6f7a2d8",
+      "kind": "image",
+      "name": "IN-2582-10-The-Beautiful-Game-ticket-crop-single-thumbnail.jpg",
+      "path": "C:\\Users\\affan\\Documents\\Codex\\2026-09-18\\i-wa\\outputs\\olg-prize-finder\\dist\\assets\\tickets\\3d8eaa21c6f7a2d8.webp",
+      "url": "https://www.olg.ca/content/dam/olg/web/product/instants/product/2026/april/in-2582-10-the-beautiful-game/IN-2582-10-The-Beautiful-Game-ticket-crop-single-thumbnail.jpg"
+    },
+    {
+      "contentType": "image/webp",
+      "id": "e322833e99c2e6b1",
+      "kind": "image",
+      "name": "IN-3358-Crossword-Deluxe-ticket-crop-single-thumbnail-180x253.jpg",
+      "path": "C:\\Users\\affan\\Documents\\Codex\\2026-09-18\\i-wa\\outputs\\olg-prize-finder\\dist\\assets\\tickets\\e322833e99c2e6b1.webp",
+      "url": "https://www.olg.ca/content/dam/olg/web/product/instants/product/2026/february/in-3358-crossword-deluxe/IN-3358-Crossword-Deluxe-ticket-crop-single-thumbnail-180x253.jpg"
+    },
+    {
+      "contentType": "image/webp",
+      "id": "c3b5558f3088b893",
+      "kind": "image",
+      "name": "IN-2579-20-The-80s-ticket-crop-single-thumbnail-180x253.jpg",
+      "path": "C:\\Users\\affan\\Documents\\Codex\\2026-09-18\\i-wa\\outputs\\olg-prize-finder\\dist\\assets\\tickets\\c3b5558f3088b893.webp",
+      "url": "https://www.olg.ca/content/dam/olg/web/product/instants/product/2026/april/in-2579-the-80s/IN-2579-20-The-80s-ticket-crop-single-thumbnail-180x253.jpg"
+    },
+    {
+      "contentType": "image/webp",
+      "id": "b2bdd26db6f3a2ac",
+      "kind": "image",
+      "name": "IN-2559-20-2M-Vault-ticket-crop-single-thumbnail-180x253.jpg",
+      "path": "C:\\Users\\affan\\Documents\\Codex\\2026-09-18\\i-wa\\outputs\\olg-prize-finder\\dist\\assets\\tickets\\b2bdd26db6f3a2ac.webp",
+      "url": "https://www.olg.ca/content/dam/olg/web/product/instants/product/2026/march/in-2559-vault/IN-2559-20-2M-Vault-ticket-crop-single-thumbnail-180x253.jpg"
+    },
+    {
+      "contentType": "image/webp",
+      "id": "9a98083c0289b722",
+      "kind": "image",
+      "name": "IN-2520-10-Ultra-ticket-crop-single-thumbnail-180x253.jpg",
+      "path": "C:\\Users\\affan\\Documents\\Codex\\2026-09-18\\i-wa\\outputs\\olg-prize-finder\\dist\\assets\\tickets\\9a98083c0289b722.webp",
+      "url": "https://www.olg.ca/content/dam/olg/web/product/instants/product/2025/december/in-2520-10-ultra/IN-2520-10-Ultra-ticket-crop-single-thumbnail-180x253.jpg"
+    },
+    {
+      "contentType": "image/webp",
+      "id": "4b12405caa1bc5c2",
+      "kind": "image",
+      "name": "IN-2589-5-300-Boom-ticket-crop-single-thumbnail-180x253.jpg",
+      "path": "C:\\Users\\affan\\Documents\\Codex\\2026-09-18\\i-wa\\outputs\\olg-prize-finder\\dist\\assets\\tickets\\4b12405caa1bc5c2.webp",
+      "url": "https://www.olg.ca/content/dam/olg/web/product/instants/product/2026/september/in-2589-5-300-boom/IN-2589-5-300-Boom-ticket-crop-single-thumbnail-180x253.jpg"
+    },
+    {
+      "contentType": "image/webp",
+      "id": "07a13b56d882ccc1",
+      "kind": "image",
+      "name": "IN-3426-5-Bingo-Doubler-ticket-crop-single-thumbnail-180x253.jpg",
+      "path": "C:\\Users\\affan\\Documents\\Codex\\2026-09-18\\i-wa\\outputs\\olg-prize-finder\\dist\\assets\\tickets\\07a13b56d882ccc1.webp",
+      "url": "https://www.olg.ca/content/dam/olg/web/product/instants/product/2026/june/in-3426-5-bingo-doubler/IN-3426-5-Bingo-Doubler-ticket-crop-single-thumbnail-180x253.jpg"
+    },
+    {
+      "contentType": "image/webp",
+      "id": "a024b1a5d8fa3544",
+      "kind": "image",
+      "name": "IN-2583-5-5x-The-Cash-ticket-crop-single-thumbnail-180x253.jpg",
+      "path": "C:\\Users\\affan\\Documents\\Codex\\2026-09-18\\i-wa\\outputs\\olg-prize-finder\\dist\\assets\\tickets\\a024b1a5d8fa3544.webp",
+      "url": "https://www.olg.ca/content/dam/olg/web/product/instants/product/2026/august/in-2583-5x-the-cash/IN-2583-5-5x-The-Cash-ticket-crop-single-thumbnail-180x253.jpg"
+    },
+    {
+      "contentType": "image/webp",
+      "id": "7a8601b4cd316d5b",
+      "kind": "image",
+      "name": "IN-3117-5-The-Big-Spin-ticket-crop-single-thumbnail-180x253.jpg",
+      "path": "C:\\Users\\affan\\Documents\\Codex\\2026-09-18\\i-wa\\outputs\\olg-prize-finder\\dist\\assets\\tickets\\7a8601b4cd316d5b.webp",
+      "url": "https://www.olg.ca/content/dam/olg/web/product/instants/product/2026/june/in-3117-5-the-big-spin/IN-3117-5-The-Big-Spin-ticket-crop-single-thumbnail-180x253.jpg"
+    },
+    {
+      "contentType": "image/webp",
+      "id": "db116c230875565c",
+      "kind": "image",
+      "name": "IN-2578-5-XWords-ticket-crop-single-thumbnail-180x253.jpg",
+      "path": "C:\\Users\\affan\\Documents\\Codex\\2026-09-18\\i-wa\\outputs\\olg-prize-finder\\dist\\assets\\tickets\\db116c230875565c.webp",
+      "url": "https://www.olg.ca/content/dam/olg/web/product/instants/product/2026/june/in-2578-5-xwords/IN-2578-5-XWords-ticket-crop-single-thumbnail-180x253.jpg"
+    },
+    {
+      "contentType": "image/webp",
+      "id": "a2f5da335dc5ad4f",
+      "kind": "image",
+      "name": "IN-2571-5-Full-of-500s-ticket-crop-single-thumbnail-180x253.jpg",
+      "path": "C:\\Users\\affan\\Documents\\Codex\\2026-09-18\\i-wa\\outputs\\olg-prize-finder\\dist\\assets\\tickets\\a2f5da335dc5ad4f.webp",
+      "url": "https://www.olg.ca/content/dam/olg/web/product/instants/product/2026/may/in-2571-5-full-of-500s/IN-2571-5-Full-of-500s-ticket-crop-single-thumbnail-180x253.jpg"
+    },
+    {
+      "contentType": "image/webp",
+      "id": "9fd90c95dac6c39e",
+      "kind": "image",
+      "name": "IN-3310-5-Crossword-Tripler-ticket-crop-single-thumbnail.jpg",
+      "path": "C:\\Users\\affan\\Documents\\Codex\\2026-09-18\\i-wa\\outputs\\olg-prize-finder\\dist\\assets\\tickets\\9fd90c95dac6c39e.webp",
+      "url": "https://www.olg.ca/content/dam/olg/web/product/instants/product/2026/february/in-3310-5-crossword-tripler/IN-3310-5-Crossword-Tripler-ticket-crop-single-thumbnail.jpg"
+    },
+    {
+      "contentType": "image/webp",
+      "id": "e0abdbd24111411f",
+      "kind": "image",
+      "name": "IN-3500-5-Money-Machine-ticket-crop-single-thumbnail-180x253.png",
+      "path": "C:\\Users\\affan\\Documents\\Codex\\2026-09-18\\i-wa\\outputs\\olg-prize-finder\\dist\\assets\\tickets\\e0abdbd24111411f.webp",
+      "url": "https://www.olg.ca/content/dam/olg/web/product/instants/product/2026/february/in-3500-money-machine/IN-3500-5-Money-Machine-ticket-crop-single-thumbnail-180x253.png"
+    },
+    {
+      "contentType": "image/webp",
+      "id": "b33926c6f9aa630a",
+      "kind": "image",
+      "name": "2558-5-Wild-Cash-Multiplier-ticket-crop-single-thumbnail.jpg",
+      "path": "C:\\Users\\affan\\Documents\\Codex\\2026-09-18\\i-wa\\outputs\\olg-prize-finder\\dist\\assets\\tickets\\b33926c6f9aa630a.webp",
+      "url": "https://www.olg.ca/content/dam/olg/web/product/instants/product/2026/may/in-2558-wild-cash-multiplier/2558-5-Wild-Cash-Multiplier-ticket-crop-single-thumbnail.jpg"
+    },
+    {
+      "contentType": "image/webp",
+      "id": "0f70d30a3b6974f4",
+      "kind": "image",
+      "name": "IN-2563-5-Jackpot-Multiplier-ticket-crop-single-thumbnail.jpg",
+      "path": "C:\\Users\\affan\\Documents\\Codex\\2026-09-18\\i-wa\\outputs\\olg-prize-finder\\dist\\assets\\tickets\\0f70d30a3b6974f4.webp",
+      "url": "https://www.olg.ca/content/dam/olg/web/product/instants/product/2026/march/in-2563-jackpot-multiplier/IN-2563-5-Jackpot-Multiplier-ticket-crop-single-thumbnail.jpg"
+    },
+    {
+      "contentType": "image/webp",
+      "id": "60f161c5b64589e8",
+      "kind": "image",
+      "name": "IN-1184-4-Cash-For-Life-ticket-crop-single-thumbnail-180x253.jpg",
+      "path": "C:\\Users\\affan\\Documents\\Codex\\2026-09-18\\i-wa\\outputs\\olg-prize-finder\\dist\\assets\\tickets\\60f161c5b64589e8.webp",
+      "url": "https://www.olg.ca/content/dam/olg/web/product/instants/product/2026/march/in-1184-4-cash-for-life/IN-1184-4-Cash-For-Life-ticket-crop-single-thumbnail-180x253.jpg"
+    },
+    {
+      "contentType": "image/webp",
+      "id": "17a4c9b6b5246788",
+      "kind": "image",
+      "name": "IN-2604-3-Turbo-Multiplier-ticket-crop-single-thumbnail-180x253.jpg",
+      "path": "C:\\Users\\affan\\Documents\\Codex\\2026-09-18\\i-wa\\outputs\\olg-prize-finder\\dist\\assets\\tickets\\17a4c9b6b5246788.webp",
+      "url": "https://www.olg.ca/content/dam/olg/web/product/instants/product/2026/september/in-2604-3-turbo-multiplier/IN-2604-3-Turbo-Multiplier-ticket-crop-single-thumbnail-180x253.jpg"
+    },
+    {
+      "contentType": "image/webp",
+      "id": "fbc5efb2119c000c",
+      "kind": "image",
+      "name": "IN-3246-3-Crossword-ticket-crop-single-thumbnail-180x253.jpg",
+      "path": "C:\\Users\\affan\\Documents\\Codex\\2026-09-18\\i-wa\\outputs\\olg-prize-finder\\dist\\assets\\tickets\\fbc5efb2119c000c.webp",
+      "url": "https://www.olg.ca/content/dam/olg/web/product/instants/product/2026/july/in-3246-3-crossword/IN-3246-3-Crossword-ticket-crop-single-thumbnail-180x253.jpg"
+    },
+    {
+      "contentType": "image/webp",
+      "id": "5d380cf2efb31fb9",
+      "kind": "image",
+      "name": "IN-3044-3-Bingo-ticket-crop-single-thumbnail-180x253.jpg",
+      "path": "C:\\Users\\affan\\Documents\\Codex\\2026-09-18\\i-wa\\outputs\\olg-prize-finder\\dist\\assets\\tickets\\5d380cf2efb31fb9.webp",
+      "url": "https://www.olg.ca/content/dam/olg/web/product/instants/product/2026/june/in-3044-3-bingo/IN-3044-3-Bingo-ticket-crop-single-thumbnail-180x253.jpg"
+    },
+    {
+      "contentType": "image/webp",
+      "id": "2e85471f0dd85297",
+      "kind": "image",
+      "name": "IN-2595-3-Cash-Words-ticket-crop-single-thumbnail-180x253.jpg",
+      "path": "C:\\Users\\affan\\Documents\\Codex\\2026-09-18\\i-wa\\outputs\\olg-prize-finder\\dist\\assets\\tickets\\2e85471f0dd85297.webp",
+      "url": "https://www.olg.ca/content/dam/olg/web/product/instants/product/2026/august/in-2595-cash-words/IN-2595-3-Cash-Words-ticket-crop-single-thumbnail-180x253.jpg"
+    },
+    {
+      "contentType": "image/webp",
+      "id": "d2704b165b9d24f3",
+      "kind": "image",
+      "name": "IN-2584-3-250-Frenzy-ticket-crop-single-thumbnail-180x253.jpg",
+      "path": "C:\\Users\\affan\\Documents\\Codex\\2026-09-18\\i-wa\\outputs\\olg-prize-finder\\dist\\assets\\tickets\\d2704b165b9d24f3.webp",
+      "url": "https://www.olg.ca/content/dam/olg/web/product/instants/product/2026/july/in-2584-250-frenzy/IN-2584-3-250-Frenzy-ticket-crop-single-thumbnail-180x253.jpg"
+    },
+    {
+      "contentType": "image/webp",
+      "id": "69b88384456455ac",
+      "kind": "image",
+      "name": "IN-2568-3-7X-Multiplier-ticket-crop-single-thumbnail-180x253.jpg",
+      "path": "C:\\Users\\affan\\Documents\\Codex\\2026-09-18\\i-wa\\outputs\\olg-prize-finder\\dist\\assets\\tickets\\69b88384456455ac.webp",
+      "url": "https://www.olg.ca/content/dam/olg/web/product/instants/product/2026/may/in-2568-3-7x-multiplier/IN-2568-3-7X-Multiplier-ticket-crop-single-thumbnail-180x253.jpg"
+    },
+    {
+      "contentType": "image/webp",
+      "id": "3af19eec165ca2a6",
+      "kind": "image",
+      "name": "IN-2565-3-Zigzagz-ticket-crop-single-thumbnail-180x253.jpg",
+      "path": "C:\\Users\\affan\\Documents\\Codex\\2026-09-18\\i-wa\\outputs\\olg-prize-finder\\dist\\assets\\tickets\\3af19eec165ca2a6.webp",
+      "url": "https://www.olg.ca/content/dam/olg/web/product/instants/product/2026/may/in-2565-zigzagz/IN-2565-3-Zigzagz-ticket-crop-single-thumbnail-180x253.jpg"
+    },
+    {
+      "contentType": "image/webp",
+      "id": "434a4c393a8b2a29",
+      "kind": "image",
+      "name": "IN-2594-Luck-7s-ticket-crop-single-thumbnail-180x253.jpg",
+      "path": "C:\\Users\\affan\\Documents\\Codex\\2026-09-18\\i-wa\\outputs\\olg-prize-finder\\dist\\assets\\tickets\\434a4c393a8b2a29.webp",
+      "url": "https://www.olg.ca/content/dam/olg/web/product/instants/product/2026/september/in-2594-lucky-7s/IN-2594-Luck-7s-ticket-crop-single-thumbnail-180x253.jpg"
+    },
+    {
+      "contentType": "image/webp",
+      "id": "ff793825f5e00f12",
+      "kind": "image",
+      "name": "IN-2493-2-SMORE-CASH-ticket-crop-single-thumbnail-180x253.jpg",
+      "path": "C:\\Users\\affan\\Documents\\Codex\\2026-09-18\\i-wa\\outputs\\olg-prize-finder\\dist\\assets\\tickets\\ff793825f5e00f12.webp",
+      "url": "https://www.olg.ca/content/dam/olg/web/product/instants/product/2026/june/in-2493-more-cash/IN-2493-2-SMORE-CASH-ticket-crop-single-thumbnail-180x253.jpg"
+    },
+    {
+      "contentType": "image/webp",
+      "id": "76280051266c64f5",
+      "kind": "image",
+      "name": "lt-141800-olg-instant-top-up-game-pages-thumbnail-180x253.png",
+      "path": "C:\\Users\\affan\\Documents\\Codex\\2026-09-18\\i-wa\\outputs\\olg-prize-finder\\dist\\assets\\tickets\\76280051266c64f5.webp",
+      "url": "https://www.olg.ca/content/dam/olg/web/product/instants/product/instant-top-up/lt-141800-olg-instant-top-up-game-pages-thumbnail-180x253.png"
+    }
+  ],
+  "failures": []
+}
