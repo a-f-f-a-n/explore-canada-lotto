@@ -17,7 +17,11 @@ const elements = {
   grid: document.querySelector("#game-grid"),
   empty: document.querySelector("#empty-state"),
   quickSorts: [...document.querySelectorAll("[data-sort]")],
+  openAllDetails: document.querySelector("#open-all-details"),
+  collapseAllDetails: document.querySelector("#collapse-all-details"),
 };
+
+let allDetailsOpen = false;
 
 const currency = new Intl.NumberFormat("en-CA", {
   style: "currency",
@@ -85,6 +89,7 @@ function gameCard(game) {
       <td>${escapeHtml(row.prize)}</td>
       <td>${integer.format(row.total)}</td>
       <td><strong>${integer.format(row.unclaimed)}</strong></td>
+      <td><strong class="good">${percent.format(row.total ? (row.unclaimed / row.total) * 100 : 0)}%</strong></td>
     </tr>`).join("");
 
   return `
@@ -103,14 +108,14 @@ function gameCard(game) {
         </div>
       </div>
       <div class="game-actions">
-        <details>
+        <details${allDetailsOpen ? " open" : ""}>
           <summary>View all prize levels <span class="detail-icon detail-icon-plus" aria-hidden="true">+</span><span class="detail-icon detail-icon-minus" aria-hidden="true">–</span></summary>
         </details>
         <a href="${escapeHtml(game.olgUrl)}" target="_blank" rel="noreferrer">View on OLG <span aria-hidden="true">↗</span></a>
       </div>
-      <div class="table-scroll" hidden>
+      <div class="table-scroll"${allDetailsOpen ? "" : " hidden"}>
         <table>
-          <thead><tr><th scope="col">Prize</th><th scope="col">Total</th><th scope="col">Unclaimed</th></tr></thead>
+          <thead><tr><th scope="col">Prize</th><th scope="col">Total</th><th scope="col">Unclaimed</th><th scope="col">% unclaimed</th></tr></thead>
           <tbody>${rows}</tbody>
         </table>
       </div>
@@ -121,8 +126,27 @@ function wireDetails() {
   document.querySelectorAll(".game-card details").forEach((details) => {
     details.addEventListener("toggle", () => {
       details.closest(".game-card").querySelector(".table-scroll").hidden = !details.open;
+      const allDetails = [...document.querySelectorAll(".game-card details")];
+      allDetailsOpen = allDetails.length > 0 && allDetails.every((item) => item.open);
+      updateDetailControls();
     });
   });
+}
+
+function updateDetailControls() {
+  const details = [...document.querySelectorAll(".game-card details")];
+  const openCount = details.filter((item) => item.open).length;
+  elements.openAllDetails.disabled = details.length === 0 || openCount === details.length;
+  elements.collapseAllDetails.disabled = details.length === 0 || openCount === 0;
+}
+
+function setAllDetails(open) {
+  allDetailsOpen = open;
+  document.querySelectorAll(".game-card details").forEach((details) => {
+    details.open = open;
+    details.closest(".game-card").querySelector(".table-scroll").hidden = !open;
+  });
+  updateDetailControls();
 }
 
 function render() {
@@ -133,6 +157,7 @@ function render() {
   elements.empty.hidden = games.length !== 0;
   elements.quickSorts.forEach((button) => button.classList.toggle("active", button.dataset.sort === elements.sort.value));
   wireDetails();
+  updateDetailControls();
 }
 
 function initialize() {
@@ -157,6 +182,8 @@ function initialize() {
     elements.sort.value = button.dataset.sort;
     render();
   }));
+  elements.openAllDetails.addEventListener("click", () => setAllDetails(true));
+  elements.collapseAllDetails.addEventListener("click", () => setAllDetails(false));
   render();
 }
 
