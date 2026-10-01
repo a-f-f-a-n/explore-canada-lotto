@@ -3,6 +3,7 @@ import { mkdir, readFile, writeFile } from "node:fs/promises";
 import { dirname, extname, resolve } from "node:path";
 import { fileURLToPath } from "node:url";
 import { chromium } from "playwright";
+import { validateImage, normalizeAssets } from './image-assets.mjs';
 
 const scriptDirectory = dirname(fileURLToPath(import.meta.url));
 const snapshotPath = resolve(scriptDirectory, "..", "dist", "data", "snapshot.json");
@@ -69,6 +70,7 @@ try {
     // A first deployment may not have an image manifest yet.
   }
   await mkdir(ticketDirectory, { recursive: true });
+  manifest = await normalizeAssets(manifest, ticketDirectory);
   const knownImageUrls = new Set(manifest.assets.map((asset) => asset.url));
   const newImages = [...new Map(catalog.map((item) => [item.image, item])).values()]
     .filter((item) => !knownImageUrls.has(item.image));
@@ -76,7 +78,7 @@ try {
   for (const item of newImages) {
     try {
       const imageUrl = new URL(item.image);
-      if (imageUrl.protocol !== "https:" || !imageUrl.hostname.endsWith("olg.ca")) continue;
+      if (imageUrl.protocol !== "https:" || !(imageUrl.hostname === 'olg.ca' || imageUrl.hostname.endsWith('.olg.ca'))) throw new Error('Unsupported image host');
       const response = await fetch(imageUrl, {
         headers: { Accept: "image/avif,image/webp,image/png,image/jpeg,*/*" },
         signal: AbortSignal.timeout(30_000),
@@ -85,11 +87,12 @@ try {
       const bytes = new Uint8Array(await response.arrayBuffer());
       if (bytes.byteLength > 2_000_000) throw new Error("Image exceeded 2 MB safety limit");
       const id = createHash("sha256").update(item.image).digest("hex").slice(0, 16);
-      const extension = extname(imageUrl.pathname).toLowerCase() || ".jpg";
+      const format = await validateImage(bytes);
+      const extension = format.extension;
       const filename = `${id}${extension}`;
       await writeFile(resolve(ticketDirectory, filename), bytes);
       manifest.assets.push({
-        contentType: response.headers.get("content-type") || "image/jpeg",
+        contentType: format.contentType,
         id,
         kind: "image",
         name: imageUrl.pathname.split("/").pop() || filename,
@@ -100,6 +103,10 @@ try {
     } catch (error) {
       manifest.failures.push({ url: item.image, error: String(error.message || error) });
     }
+  }
+  const cachedUrls = new Set(manifest.assets.map(asset => asset.url));
+  if (catalog.some(item => !cachedUrls.has(item.image))) {
+    throw new Error('Refresh rejected: ticket artwork is missing or invalid. Previous prize dataset retained.');
   }
   await writeFile(manifestPath, JSON.stringify(manifest, null, 2), "utf8");
 

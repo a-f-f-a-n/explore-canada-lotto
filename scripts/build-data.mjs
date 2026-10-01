@@ -1,6 +1,7 @@
 import { readFile, writeFile } from "node:fs/promises";
 import { basename, dirname, extname, resolve } from "node:path";
 import { fileURLToPath } from "node:url";
+import { normalizeAssets } from './image-assets.mjs';
 
 const scriptDirectory = dirname(fileURLToPath(import.meta.url));
 const projectDirectory = resolve(scriptDirectory, "..");
@@ -14,6 +15,7 @@ try {
   // A refresh can still use OLG-hosted images when a local cached copy is unavailable.
 }
 
+manifest = await normalizeAssets(manifest, resolve(projectDirectory, 'dist', 'assets', 'tickets'));
 const localImageByUrl = new Map(
   manifest.assets.map((asset) => [
     asset.url,

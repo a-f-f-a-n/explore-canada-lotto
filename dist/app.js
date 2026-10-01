@@ -82,7 +82,7 @@ function getFilteredGames() {
 
 function gameCard(game) {
   const image = game.image
-    ? `<img src="${escapeHtml(game.image)}" alt="${escapeHtml(game.name)} ticket" loading="lazy" width="180" height="253">`
+    ? `<img src="${escapeHtml(game.image)}" alt="${escapeHtml(game.name)} ticket" loading="lazy" width="180" height="253"><div class="image-error" hidden><span role="status">Image unavailable</span><button type="button" aria-label="Retry ${escapeHtml(game.name)} ticket image">Retry image</button></div>`
     : `<div class="no-image" aria-label="Ticket image unavailable">No image</div>`;
   const rows = game.details.map((row) => `
     <tr>
@@ -157,6 +157,7 @@ function render() {
   elements.empty.hidden = games.length !== 0;
   elements.quickSorts.forEach((button) => button.classList.toggle("active", button.dataset.sort === elements.sort.value));
   wireDetails();
+  wireTicketImages(elements.grid);
   updateDetailControls();
 }
 

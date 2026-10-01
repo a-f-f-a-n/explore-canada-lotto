@@ -101,6 +101,9 @@ input:focus, select:focus, button:focus-visible, summary:focus-visible, a:focus-
 .ticket-wrap { display: grid; place-items: center; padding: 17px; background: linear-gradient(145deg, #eef4f7, #f9fbfc); border-right: 1px solid var(--line); }
 .ticket-wrap img { display: block; width: 100%; max-width: 100px; max-height: 175px; object-fit: contain; filter: drop-shadow(0 8px 9px rgba(19,45,66,.16)); }
 .no-image { width: 88px; aspect-ratio: 2 / 3; display: grid; place-items: center; border: 2px dashed #b8c6d0; border-radius: 6px; color: var(--muted); font-weight: 750; text-align: center; }
+.ticket-wrap img[hidden], .image-error[hidden] { display: none; }
+.image-error { display: grid; gap: 12px; padding: 12px; text-align: center; color: var(--muted); }
+.image-error button { min-height: 44px; padding: 8px; border: 1px solid #b8c6d0; border-radius: 6px; background: white; color: var(--navy); cursor: pointer; }
 .game-copy { min-width: 0; padding: 19px; }
 .game-meta { display: flex; flex-wrap: wrap; gap: 7px; margin-bottom: 11px; }
 .pill { display: inline-flex; align-items: center; min-height: 29px; padding: 4px 9px; border-radius: 999px; color: var(--navy); background: var(--blue-soft); font-size: 0.76rem; font-weight: 790; }
