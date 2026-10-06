@@ -1,0 +1,2 @@
+export function paginate(items,page,pageSize=20) {const totalPages=Math.max(1,Math.ceil(items.length/pageSize));page=Math.max(1,Math.min(totalPages,Math.trunc(page)||1));return {items:items.slice((page-1)*pageSize,page*pageSize),page,totalPages,totalItems:items.length};}
+export function escapeHtml(value) {return String(value).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));}

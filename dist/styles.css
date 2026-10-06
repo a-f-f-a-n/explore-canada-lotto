@@ -186,3 +186,7 @@ footer p { margin: 0; }
 }
 
 @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
+:root .site-nav { display: flex; gap: 8px; flex-wrap: wrap; }
+:root .site-nav a { padding: 10px 14px; border-radius: 8px; color: inherit; text-decoration: none; font-weight: 650; }
+:root .site-nav a[aria-current="page"] { background: #e7eef6; color: #073763; }
+@media (max-width: 780px) { .header-inner { flex-wrap: wrap; gap: 14px; } }

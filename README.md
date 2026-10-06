@@ -29,3 +29,17 @@ npm run refresh
 The refresh makes two page visits—one to the prize report and one to the game catalogue—then rebuilds the local data file. Ticket artwork is cached, so only newly discovered images are downloaded. It does not loop through retailer pages or repeatedly request OLG.
 
 The exact scheduler should be wired when a hosting provider is chosen. No Git repository, GitHub project, or deployment has been created.
+# Lotto Max statistics and checker
+
+Open `http://127.0.0.1:4173/lotto-max.html` after starting the existing server. Statistics use main draws only; the historical checker independently selects main, Maxmillions and Max Plus pools. The checker uses exact canonical-key Map lookup and partial set-intersection scanning; see `ALGORITHMS.md`.
+
+Draw exports are static and do not update automatically. Rebuild after updating the workbook:
+
+```powershell
+$env:LOTTO_PYTHON = 'path/to/python.exe' # Python with openpyxl; omit if python is on PATH
+node scripts/build-lotto-data.mjs 'path/to/lottery_results_lotto_max_updated.xlsx'
+node --test tests/*.test.mjs
+```
+
+The default input is the sibling `../lotto-update-20261006/lottery_results_lotto_max_updated.xlsx`. Extraction is read-only; each record, worksheet extra-draw count and footer total is validated before export replacement. Failed validation leaves the previous JSON/JS exports intact. File replacement failures restore the previous bytes. Source notes are retained in `dist/data/lotto-draws.json` and its browser script. A source-retrieval date must be updated in the builder when a new verified workbook is introduced; it is not the build timestamp.
+

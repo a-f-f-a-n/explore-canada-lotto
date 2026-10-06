@@ -4,6 +4,7 @@
   "private": true,
   "type": "module",
   "scripts": {
+    "build:lotto": "node scripts/build-lotto-data.mjs",
     "build:data": "node scripts/build-data.mjs",
     "refresh": "node scripts/refresh-data.mjs",
     "serve": "node scripts/serve.mjs",
