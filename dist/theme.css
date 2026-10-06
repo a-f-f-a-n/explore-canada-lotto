@@ -20,7 +20,7 @@
 :root[data-theme="dark"] .game-actions { background:#202020; }
 :root[data-theme="dark"] .prize-highlight span { color:#cbbd93; }
 :root[data-theme="dark"] .prize-highlight strong { color:#e2d5ac; }
-:root[data-theme="dark"] .quick-sorts button,:root[data-theme="dark"] .detail-controls button,:root[data-theme="dark"] .image-error button,:root[data-theme="dark"] .empty-state { background:var(--paper); color:var(--ink); border-color:var(--line); }
+:root[data-theme="dark"] .quick-sorts button,:root[data-theme="dark"] .detail-controls button,:root[data-theme="dark"] .image-error button,:root[data-theme="dark"] .empty-state,:root[data-theme="dark"] .empty-state button { background:var(--paper); color:var(--ink); border-color:var(--line); }
 :root[data-theme="dark"] .quick-sorts button.active { background:#293947; border-color:#7e9cb5; }
 :root[data-theme="dark"] td { border-color:var(--line); }
 :root[data-theme="dark"] th,:root[data-theme="dark"] .detail-icon { background:#2b2b2b; color:var(--ink); }

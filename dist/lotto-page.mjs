@@ -3,6 +3,7 @@ import {selectMainDraws,calculateStatistics} from './lotto-stats.mjs';
 import {paginate,escapeHtml as esc} from './lotto-view.mjs';
 import {validateDataset} from './lotto-data-validation.mjs';
 import {appearanceGaps,barChart,sumBuckets} from './lotto-charts.mjs';
+import {setupAdvancedCharts} from './lotto-advanced-page.mjs';
 const $=id=>document.getElementById(id), labels={main:'Main draw',maxmillions:'Maxmillions',maxplus:'Max Plus'};
 const fmt=n=>n.toLocaleString('en-CA'), date=d=>new Date(d+'T12:00:00').toLocaleDateString('en-CA',{month:'short',day:'numeric',year:'numeric'});
 const balls=(numbers,matched=[])=>`<span class="balls">${numbers.map(n=>`<span class="ball${matched.includes(n)?' matched':''}"${matched.includes(n)?' aria-label="'+n+' matched"':''}>${n}${matched.includes(n)?'<span class="match-mark" aria-hidden="true">✓</span>':''}</span>`).join('')}</span>`;
@@ -10,6 +11,7 @@ function init(data) {
   if(data?.version!==1)throw new Error('Invalid archive');
   validateDataset(data);
   const records=data.records,index=buildExactIndex(records);let draws=[],stats,historyPage=1,matchPage=1,matches=null,detailNumber=null,detailPage=1;
+  const updateAdvanced=setupAdvancedCharts($('advanced-charts'),records);
   $('data-state').hidden=true;$('lotto-content').hidden=false;
   $('latest-draw').textContent=date(data.lastDraw);$('data-date').textContent=date(data.retrievedAt);$('archive-count').textContent=fmt(records.filter(r=>r.pool==='main').length);
   for(const pool of Object.keys(labels))$(`${pool}-count`).textContent=`(${fmt(records.filter(r=>r.pool===pool).length)})`;
@@ -41,6 +43,7 @@ function init(data) {
         const chartRows=key==='sumDistribution'?sumBuckets(stats[key]).map(r=>({...r,tickLabel:r.label.split('–')[0]})):Array.from({length:8},(_,value)=>({label:String(value),value:stats[key].find(r=>r.value===value)?.count||0,detail:label(value)}));
         return `<article class="combination-card pattern-card"><h4>${title}</h4>${key==='overlapDistribution'?'<p class="muted">Compared with the previous selected main draw; the first draw is excluded.</p>':key==='sumDistribution'?'<p class="muted">Sums grouped by 10; axis labels mark each range’s start. Exact sums are below.</p>':'<p class="muted">Seven main numbers per draw. Even count = 7 minus odd count.</p>'}${barChart(chartRows,{title,xLabel,yLabel:'Draw count'})}<p class="chart-help muted">Hover or focus a bar for details. Scroll sideways if needed.</p><details><summary>View exact values (${stats[key].length} observed)</summary><div class="table-scroll"><table><thead><tr><th>Pattern</th><th>Draws</th></tr></thead><tbody>${stats[key].map(r=>`<tr><td>${label(r.value)}</td><td>${r.count}</td></tr>`).join('')}</tbody></table></div>${stats[key].length?'':'<p>No comparisons available.</p>'}</details></article>`;
       }).join('');
+      updateAdvanced(draws);
     }catch(error){$('stats-error').textContent=error.message;$('stats-body').hidden=true;draws=[];detailNumber=null;renderDetail();renderHistory();$('period-count').textContent='Invalid date range';$('period-description').textContent='';}}
   const selectedPools=()=>new Set([...document.querySelectorAll('input[name=pool]:checked')].map(e=>e.value));
   function clearMatches() {matches=null;matchPage=1;$('checker-results').innerHTML='';const none=!selectedPools().size;$('check-button').disabled=none;$('checker-message').textContent=none?'Select at least one draw pool.':'Choose your numbers, then check the archive.';}

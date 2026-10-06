@@ -47,3 +47,8 @@ node --test tests/*.test.mjs
 
 The default input is the sibling `../lotto-update-20261006/lottery_results_lotto_max_updated.xlsx`. Extraction is read-only; each record, worksheet extra-draw count and footer total is validated before export replacement. Failed validation leaves the previous JSON/JS exports intact. File replacement failures restore the previous bytes. Source notes are retained in `dist/data/lotto-draws.json` and its browser script. A source-retrieval date must be updated in the builder when a new verified workbook is introduced; it is not the build timestamp.
 
+# Interactive main-draw charts
+
+The Lotto Max statistics page now includes jackpot history with separate Maxmillions/Max Plus count overlays, drag-to-zoom/reset and date zoom controls; main winning numbers appear on hover, focus or tap. Hit/miss supports session pins and number/frequency/current-miss sorting. The exact sum bell curve switches between counts and percentages and supports a separate seven-number entry with a show/hide/remove sum highlight. All three charts follow the statistics date period; they do not alter the full-archive number checker. Accessible data tables accompany both line charts.
+
+Jackpot values come from the local workbook and are included when rebuilding the static draw export. The workbook itself is unchanged. These controls run locally in the browser; refreshing source data still requires the existing data rebuild workflow.

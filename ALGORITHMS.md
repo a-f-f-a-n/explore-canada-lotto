@@ -38,3 +38,10 @@ Appearance gaps (`dist/lotto-charts.mjs`): sort selected main draws, retain each
 Rule-period evidence: [historical BCLC conditions (1–49)](https://corporate.bclc.com/content/dam/bclccorporate/documents/terms-and-conditions/rules-and-regulations/lotto/lotto-max-game-conditions2014-december24.PDF), [May 14, 2019 changes (1–50)](https://corporate.bclc.com/articles/our-business/2019/lotto-max-enters-new-era--record-jackpots-of-up-to--70m-and-draw.html), and [OLG current rules (1–52)](https://www.olg.ca/en/frequently-asked-questions/lottery-games/lotto-max.html).
 
 Measured on the full 8,884-record local archive: index construction about 20 ms; exact query about 0.35 ms; partial query about 13–28 ms including sorting. These are development-machine samples, not a latency guarantee.
+# Advanced main-draw charts
+
+The bell curve uses exact combination-sum dynamic programming, not a normal approximation. Descending chosen-count and sum loops count each distinct combination once; distributions are cached by number range. Work is O(maximum × 7 × maximumSum), with O(7 × maximumSum) memory. Mixed rule periods are weighted by their selected draw counts. Observed and expected percentages both use the selected main-draw count as denominator. A personal seven-number entry highlights its sum only; it is not a winning-odds prediction or a ticket check.
+
+Hit/miss scans selected main draws chronologically for each of 52 numbers, excludes bonuses, and skips ineligible rule periods. Miss counters start at the selected period boundary; visible columns show only the requested latest 20/50/100 draws. A Set holds session pins; deterministic sorting puts pinned rows first, then the selected frequency/streak order, then number order.
+
+Jackpot metadata joins the workbook’s `max` rows to main draws by date, converting millions into integer dollars. Extra-pool records are counted by date in a Map and rendered as independent optional overlays on a separate count axis. Tooltips contain main numbers only. Drag zoom maps horizontal coordinates to actual date timestamps, selects enclosed draws and ignores tiny gestures; date controls provide an accessible alternative.

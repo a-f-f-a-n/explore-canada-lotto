@@ -10,6 +10,7 @@ export function validateDataset(dataset) {
     if(!Number.isInteger(r.drawNo)||(r.pool==='main'?r.drawNo!==0:r.drawNo<1))throw new Error('Invalid draw number.');
     if(r.pool==='main' ? !Number.isInteger(r.bonus)||r.bonus<1||r.bonus>eraMaximum(r.date)||r.numbers.includes(r.bonus) : r.bonus!==null)throw new Error('Invalid bonus.');
     if(r.pool==='maxplus'&&r.date<'2026-04-14')throw new Error('Max Plus predates its launch.');
+    if(r.jackpot!==undefined&&r.jackpot!==null&&(!Number.isSafeInteger(r.jackpot)||r.jackpot<=0||r.pool!=='main'))throw new Error('Invalid jackpot amount.');
   }
   if(dataset.lastDraw!==undefined&&dataset.lastDraw!==dataset.records.map(r=>r.date).sort().at(-1))throw new Error('Archive coverage mismatch.');
 }

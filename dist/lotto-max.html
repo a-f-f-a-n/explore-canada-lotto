@@ -5,7 +5,7 @@
   <title>Lotto Max Stats & Number Checker</title>
   <meta name="description" content="Explore historical Lotto Max main-draw statistics and check combinations against main, Maxmillions and Max Plus archives.">
   <script src="theme.js"></script>
-  <link rel="stylesheet" href="styles.css"><link rel="stylesheet" href="lotto-max.css"><link rel="stylesheet" href="theme.css">
+  <link rel="stylesheet" href="styles.css"><link rel="stylesheet" href="lotto-max.css"><link rel="stylesheet" href="theme.css"><link rel="stylesheet" href="lotto-advanced.css">
   <script src="data/lotto-draws.js" defer></script><script type="module" src="lotto-page.mjs"></script>
 </head>
 <body class="lotto-page">
@@ -33,6 +33,7 @@
           <section id="number-detail" class="number-detail" aria-live="polite" hidden></section>
           <h3>Numbers drawn together</h3><p class="muted">Top 15 observed groups per category. Ties use latest appearance, then number order.</p><div id="combinations" class="combination-grid"></div>
           <h3>Main-draw patterns</h3><div id="patterns" class="combination-grid"></div>
+          <div id="advanced-charts"></div>
         </div>
       </section>
       <section id="checker" class="lotto-panel" aria-labelledby="checker-heading"><p class="eyebrow">SEARCH THE FULL ARCHIVE</p><h2 id="checker-heading">Have these numbers appeared before?</h2><p>Enter seven different numbers from 1 to 52. This search ignores the statistics period above. Older draws only contained numbers eligible under their rules.</p>
