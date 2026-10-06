@@ -351,6 +351,54 @@
       "name": "lt-141800-olg-instant-top-up-game-pages-thumbnail-180x253.png",
       "path": "C:\\Users\\affan\\Documents\\Codex\\2026-09-18\\i-wa\\outputs\\olg-prize-finder\\dist\\assets\\tickets\\76280051266c64f5.webp",
       "url": "https://www.olg.ca/content/dam/olg/web/product/instants/product/instant-top-up/lt-141800-olg-instant-top-up-game-pages-thumbnail-180x253.png"
+    },
+    {
+      "contentType": "image/jpeg",
+      "id": "406090244ee74f87",
+      "kind": "image",
+      "name": "IN-2581-30-Totally-90s-ticket-crop-single-thumbnail-180x253.jpg",
+      "path": "C:\\Users\\affan\\Documents\\Codex\\2026-09-18\\i-wa\\outputs\\olg-prize-finder\\dist\\assets\\tickets\\406090244ee74f87.jpg",
+      "url": "https://www.olg.ca/content/dam/olg/web/product/instants/product/2026/october/in-2581-totally-90s/IN-2581-30-Totally-90s-ticket-crop-single-thumbnail-180x253.jpg"
+    },
+    {
+      "contentType": "image/jpeg",
+      "id": "4982dcf26cfc9c3f",
+      "kind": "image",
+      "name": "IN-2590-5-Wild-Side-ticket-crop-single-thumbnail-180x253.jpg",
+      "path": "C:\\Users\\affan\\Documents\\Codex\\2026-09-18\\i-wa\\outputs\\olg-prize-finder\\dist\\assets\\tickets\\4982dcf26cfc9c3f.jpg",
+      "url": "https://www.olg.ca/content/dam/olg/web/product/instants/product/2026/october/in-2590-wild-side/IN-2590-5-Wild-Side-ticket-crop-single-thumbnail-180x253.jpg"
+    },
+    {
+      "contentType": "image/jpeg",
+      "id": "aa9b25bf42c8890b",
+      "kind": "image",
+      "name": "IN-2605-3-Fast-100-ticket-crop-single-thumbnail-180x253.jpg",
+      "path": "C:\\Users\\affan\\Documents\\Codex\\2026-09-18\\i-wa\\outputs\\olg-prize-finder\\dist\\assets\\tickets\\aa9b25bf42c8890b.jpg",
+      "url": "https://www.olg.ca/content/dam/olg/web/product/instants/product/2026/october/in-2605-fast-100/IN-2605-3-Fast-100-ticket-crop-single-thumbnail-180x253.jpg"
+    },
+    {
+      "contentType": "image/jpeg",
+      "id": "040cf777af1975aa",
+      "kind": "image",
+      "name": "IN-2606-10-Toronto-Maple-Leafs-ticket-crop-single-thumbnail.jpg",
+      "path": "C:\\Users\\affan\\Documents\\Codex\\2026-09-18\\i-wa\\outputs\\olg-prize-finder\\dist\\assets\\tickets\\040cf777af1975aa.jpg",
+      "url": "https://www.olg.ca/content/dam/olg/web/product/instants/product/2026/october/in-2606-maple-leafs/IN-2606-10-Toronto-Maple-Leafs-ticket-crop-single-thumbnail.jpg"
+    },
+    {
+      "contentType": "image/jpeg",
+      "id": "99bc076273944d3c",
+      "kind": "image",
+      "name": "IN-2587-20-Jumbo-Bucks-ticket-crop-single-thumbnail-180x253.jpg",
+      "path": "C:\\Users\\affan\\Documents\\Codex\\2026-09-18\\i-wa\\outputs\\olg-prize-finder\\dist\\assets\\tickets\\99bc076273944d3c.jpg",
+      "url": "https://www.olg.ca/content/dam/olg/web/product/instants/product/2026/september/in-2587-jumbo-bucks/IN-2587-20-Jumbo-Bucks-ticket-crop-single-thumbnail-180x253.jpg"
+    },
+    {
+      "contentType": "image/jpeg",
+      "id": "b605180afcc2b61a",
+      "kind": "image",
+      "name": "IN-3311-5-Crossword-Tripler-ticket-crop-single-thumbnail-180x253.jpg",
+      "path": "C:\\Users\\affan\\Documents\\Codex\\2026-09-18\\i-wa\\outputs\\olg-prize-finder\\dist\\assets\\tickets\\b605180afcc2b61a.jpg",
+      "url": "https://www.olg.ca/content/dam/olg/web/product/instants/product/2026/september/in-3311-5-crossword-tripler/IN-3311-5-Crossword-Tripler-ticket-crop-single-thumbnail-180x253.jpg"
     }
   ],
   "failures": []
