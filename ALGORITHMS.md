@@ -33,6 +33,8 @@ Implemented in `dist/lotto-stats.mjs`, tested in `tests/lotto-stats.test.mjs`. M
 
 Pagination and HTML escaping are in `dist/lotto-view.mjs`, tested in `tests/lotto-view.test.mjs`.
 
+Appearance gaps (`dist/lotto-charts.mjs`): sort selected main draws, retain each appearance’s draw index, and subtract adjacent appearance indices minus one. This counts strictly intervening main draws; UTC date subtraction supplies elapsed days. Compute before pagination so page boundaries retain correct gaps. Complexity O(N log N) sorting, O(N) scan; tested in `tests/lotto-visuals.test.mjs`. Sum-chart buckets use a Map keyed by the lower multiple of ten, O(K) over observed sums. Exact-value tables remain unbinned.
+
 Rule-period evidence: [historical BCLC conditions (1–49)](https://corporate.bclc.com/content/dam/bclccorporate/documents/terms-and-conditions/rules-and-regulations/lotto/lotto-max-game-conditions2014-december24.PDF), [May 14, 2019 changes (1–50)](https://corporate.bclc.com/articles/our-business/2019/lotto-max-enters-new-era--record-jackpots-of-up-to--70m-and-draw.html), and [OLG current rules (1–52)](https://www.olg.ca/en/frequently-asked-questions/lottery-games/lotto-max.html).
 
 Measured on the full 8,884-record local archive: index construction about 20 ms; exact query about 0.35 ms; partial query about 13–28 ms including sorting. These are development-machine samples, not a latency guarantee.

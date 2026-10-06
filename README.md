@@ -31,6 +31,10 @@ The refresh makes two page visits—one to the prize report and one to the game 
 The exact scheduler should be wired when a hosting provider is chosen. No Git repository, GitHub project, or deployment has been created.
 # Lotto Max statistics and checker
 
+Deployment checklist: enable Brotli or Gzip for HTML, CSS, JavaScript and JSON on the host/CDN; configure cache headers with revalidation/versioning for draw data. The development server is intentionally not compressed. Previously measured Lotto-page transfer: about 1.18 MB raw, 147 KB Gzip / 106 KB Brotli before the theme/chart additions. Remeasure when deploying. Do not cache a changing draw archive indefinitely under the same URL.
+
+Both pages share the saved `lottery-theme` browser preference and initially follow the device theme. Theme choice stays local. Appearance gaps exclude both endpoint draws and use the selected main-draw period; calendar-day gaps use UTC dates. Chart sums are grouped into bins of ten, with exact values available below the chart.
+
 Open `http://127.0.0.1:4173/lotto-max.html` after starting the existing server. Statistics use main draws only; the historical checker independently selects main, Maxmillions and Max Plus pools. The checker uses exact canonical-key Map lookup and partial set-intersection scanning; see `ALGORITHMS.md`.
 
 Draw exports are static and do not update automatically. Rebuild after updating the workbook:

@@ -3,3 +3,40 @@
 .lotto-page .group-date{display:block;color:#526476;font-size:.76rem}.lotto-page .ball{position:relative}.match-mark{position:absolute;bottom:-5px;right:-3px;background:white;border-radius:50%;font-size:11px;line-height:14px;width:14px;text-align:center;border:1px solid #72b28c}
 .lotto-page .number-inputs .field span{white-space:normal}
 @media(max-width:780px){.lotto-page .number-inputs{grid-template-columns:repeat(4,minmax(0,1fr));gap:12px}.lotto-page .number-inputs .field span{font-size:.8rem}}
+
+/* Compact records; do not stretch short values across an entire wide card. */
+.lotto-page main{max-width:1440px;padding-top:38px}
+.lotto-page #frequency-table table{width:max-content;max-width:none;min-width:650px}
+.lotto-page th,.lotto-page td{padding:9px 14px}
+.lotto-page #frequency-table th:not(:first-child),.lotto-page #frequency-table td:not(:first-child){text-align:right}
+.lotto-page .group-row{display:grid;grid-template-columns:minmax(0,145px) max-content;justify-content:start;gap:14px;align-items:start;padding:7px 0}
+.lotto-page .group-row>span:last-child{font-weight:650;font-variant-numeric:tabular-nums}
+.lotto-page .combination-grid{grid-template-columns:repeat(3,minmax(0,1fr));align-items:start;gap:18px}
+.lotto-page .combination-card{padding:18px}
+.lotto-page .combination-card h4{font-size:1rem;color:var(--navy)}
+.lotto-page .group-date{font-size:.8rem}
+.lotto-page .date-list{display:grid;grid-template-columns:repeat(auto-fit,minmax(155px,1fr));gap:12px;max-width:1000px;align-items:start}
+.appearance-step{display:flex;flex-direction:column;gap:8px;min-width:0}
+.date-list .appearance-date{text-align:center;padding:9px 12px;font-weight:650;background:var(--paper);border-color:var(--line)}
+.date-list .gap-badge{font-size:.83rem;text-align:center;background:var(--blue-soft);color:var(--navy);border:1px dashed #a1b7c9;padding:7px 10px;border-radius:8px}
+.gap-badge small{display:block;color:var(--muted);font-size:.77rem;margin-top:2px}
+.chart-frame{overflow-x:auto;border:1px solid var(--line);border-radius:10px;background:var(--paper);padding:12px 6px 4px}
+.chart-frame svg{display:block;width:100%;min-width:280px;height:auto;font-family:inherit;overflow:visible}
+.chart-wide svg{min-width:1100px}
+.chart-grid{stroke:var(--chart-grid);stroke-width:1;stroke-dasharray:3 4}
+.chart-axis,.chart-tick{fill:var(--muted);font-size:12px}
+.chart-axis{font-weight:650}
+.chart-bar{fill:var(--chart-bar)}
+.chart-column{outline:none}
+.chart-column[role=button]{cursor:pointer}
+.chart-column:hover .chart-bar,.chart-column:focus .chart-bar{fill:var(--navy-2);stroke:var(--yellow);stroke-width:2}
+.chart-tooltip{fill:var(--ink);font-size:12px;font-weight:800;opacity:0}
+.chart-column:hover .chart-tooltip,.chart-column:focus .chart-tooltip{opacity:1}
+.chart-frame:not(.chart-wide) .chart-axis{font-size:20px}
+.chart-frame:not(.chart-wide) .chart-tick,.chart-frame:not(.chart-wide) .chart-tooltip{font-size:18px}
+.chart-frame:not(.chart-wide) svg{min-width:340px}
+.pattern-card .muted{min-height:50px;font-size:.85rem}
+.pattern-card details{margin-top:12px}
+@media(min-width:781px) and (max-width:1099px){.lotto-page .combination-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:780px){.lotto-page .combination-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.lotto-page .pattern-card{grid-column:1/-1}.lotto-page .combination-card{padding:14px}.lotto-page .group-row{grid-template-columns:minmax(0,1fr) max-content;gap:8px}.lotto-page .group-row>span{font-size:.82rem}.lotto-page .group-date{font-size:.72rem}.lotto-page .date-list{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:540px){.lotto-page .combination-grid{grid-template-columns:1fr}.lotto-page .group-row{grid-template-columns:minmax(0,145px) max-content;gap:14px}}
