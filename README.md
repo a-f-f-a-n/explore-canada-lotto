@@ -49,6 +49,8 @@ The default input is the sibling `../lotto-update-20261006/lottery_results_lotto
 
 # Interactive main-draw charts
 
+Algorithm optimizations: bounded statistics caching, prefix frequency/eligibility counts, top-15 bounded selection, lazy inverted-index partial matching, cached hit/miss windows and binary-search jackpot/date navigation. See `ALGORITHMS.md`. Run `node scripts/benchmark-lotto.mjs` for calculation-only baseline comparisons; no network, initial indexing or rendering costs are included.
+
 The Lotto Max statistics page now includes jackpot history with separate Maxmillions/Max Plus count overlays, drag-to-zoom/reset and date zoom controls; main winning numbers appear on hover, focus or tap. Hit/miss supports session pins and number/frequency/current-miss sorting. The exact sum bell curve switches between counts and percentages and supports a separate seven-number entry with a show/hide/remove sum highlight. All three charts follow the statistics date period; they do not alter the full-archive number checker. Accessible data tables accompany both line charts.
 
 Jackpot values come from the local workbook and are included when rebuilding the static draw export. The workbook itself is unchanged. These controls run locally in the browser; refreshing source data still requires the existing data rebuild workflow.

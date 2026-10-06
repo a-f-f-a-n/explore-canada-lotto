@@ -1,5 +1,5 @@
 import {validateSelection,buildExactIndex,findMatches} from './lotto-checker.mjs';
-import {selectMainDraws,calculateStatistics} from './lotto-stats.mjs';
+import {createStatisticsEngine} from './lotto-stats.mjs';
 import {paginate,escapeHtml as esc} from './lotto-view.mjs';
 import {validateDataset} from './lotto-data-validation.mjs';
 import {appearanceGaps,barChart,sumBuckets} from './lotto-charts.mjs';
@@ -11,6 +11,7 @@ function init(data) {
   if(data?.version!==1)throw new Error('Invalid archive');
   validateDataset(data);
   const records=data.records,index=buildExactIndex(records);let draws=[],stats,historyPage=1,matchPage=1,matches=null,detailNumber=null,detailPage=1;
+  const statisticsEngine=createStatisticsEngine(records);
   const updateAdvanced=setupAdvancedCharts($('advanced-charts'),records);
   $('data-state').hidden=true;$('lotto-content').hidden=false;
   $('latest-draw').textContent=date(data.lastDraw);$('data-date').textContent=date(data.retrievedAt);$('archive-count').textContent=fmt(records.filter(r=>r.pool==='main').length);
@@ -35,7 +36,7 @@ function init(data) {
       b.onclick=open;if(b.tagName.toLowerCase()==='g')b.onkeydown=e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();open();}};
     });
   }
-  function renderStats() {try {draws=selectMainDraws(records,{period:$('period').value,from:$('from').value,to:$('to').value});stats=calculateStatistics(draws);$('stats-error').textContent='';$('stats-body').hidden=!draws.length;$('period-count').textContent=`${fmt(draws.length)} main draws`;$('period-description').textContent=draws.length?`${date(draws[0].date)}–${date(draws.at(-1).date)} · Bonuses and extra draws excluded.`:'No main draws in this period.';historyPage=1;detailNumber=null;renderDetail();renderHistory();if(!draws.length)return;
+  function renderStats() {try {({draws,stats}=statisticsEngine.get({period:$('period').value,from:$('from').value,to:$('to').value}));$('stats-error').textContent='';$('stats-body').hidden=!draws.length;$('period-count').textContent=`${fmt(draws.length)} main draws`;$('period-description').textContent=draws.length?`${date(draws[0].date)}–${date(draws.at(-1).date)} · Bonuses and extra draws excluded.`:'No main draws in this period.';historyPage=1;detailNumber=null;renderDetail();renderHistory();if(!draws.length)return;
       const eligible=stats.frequencies.filter(r=>r.eligibleDraws);const most=[...eligible].sort((a,b)=>b.count-a.count||a.number-b.number).slice(0,5),least=[...eligible].sort((a,b)=>a.count-b.count||a.number-b.number).slice(0,5);
       $('frequency-summary').innerHTML=`<article><span>Most frequent numbers</span><strong>${most.map(r=>r.number).join(' · ')}</strong><small>Ranked by appearance count</small></article><article><span>Least frequent numbers</span><strong>${least.map(r=>r.number).join(' · ')}</strong><small>Among eligible numbers, including zero appearances</small></article><article><span>What these figures mean</span><strong>History, not a forecast</strong><small>More or fewer past appearances do not change the next draw’s odds.</small></article>`;
       renderFrequency();$('combinations').innerHTML=[['pairs','Common pairs'],['triplets','Common triplets'],['quadruplets','Common quadruplets'],['consecutivePairs','Consecutive pairs'],['consecutiveTriplets','Consecutive triplets'],['consecutiveQuadruplets','Consecutive quadruplets']].map(([key,title])=>`<article class="combination-card"><h4>${title}</h4>${stats[key].map(r=>`<div class="group-row"><span>${r.numbers.join(' · ')}<small class="group-date">Last: ${date(r.lastDate)}</small></span><span>${r.count} draws</span></div>`).join('')||'<p class="muted">None observed for this date range.</p>'}</article>`).join('');

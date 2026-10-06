@@ -1,4 +1,14 @@
 import {eraMaximum} from './lotto-stats.mjs';
+import {boundedMemo} from './lotto-performance.mjs';
+export function createAdvancedEngine(records){
+  // Draw arrays are immutable snapshots supplied by the statistics engine.
+  // Weak keys release period results when the bounded statistics cache evicts them.
+  const summaries=new WeakMap(),hits=new WeakMap();
+  return {
+    summary(draws){if(!summaries.has(draws))summaries.set(draws,{series:jackpotSeries(draws,records),bell:bellData(draws)});return summaries.get(draws);},
+    hit(draws,window){if(!hits.has(draws))hits.set(draws,boundedMemo(3));return hits.get(draws).get(window,()=>hitMissData(draws,window));}
+  };
+}
 const distributionCache=new Map();
 export function sumDistribution(maximum,choose=7) {
   if(!Number.isInteger(maximum)||maximum<choose||maximum>52||!Number.isInteger(choose)||choose<1||choose>7)throw new Error('Invalid combination range.');
