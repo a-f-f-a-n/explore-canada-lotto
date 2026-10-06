@@ -35,7 +35,7 @@ Deployment checklist: enable Brotli or Gzip for HTML, CSS, JavaScript and JSON o
 
 Both pages share the saved `lottery-theme` browser preference and initially follow the device theme. Theme choice stays local. Appearance gaps exclude both endpoint draws and use the selected main-draw period; calendar-day gaps use UTC dates. Chart sums are grouped into bins of ten, with exact values available below the chart.
 
-Open `http://127.0.0.1:4173/lotto-max.html` after starting the existing server. Statistics use main draws only; the historical checker independently selects main, Maxmillions and Max Plus pools. The checker uses exact canonical-key Map lookup and partial set-intersection scanning; see `ALGORITHMS.md`.
+Open `http://127.0.0.1:4173/lotto-max.html` after starting the existing server. Statistics use main draws only; the checker independently selects main, Maxmillions and Max Plus pools. It uses lazy per-pool exact Maps and inverted-index candidates verified by set intersection; see `ALGORITHMS.md`.
 
 Draw exports are static and do not update automatically. Rebuild after updating the workbook:
 
@@ -45,7 +45,9 @@ node scripts/build-lotto-data.mjs 'path/to/lottery_results_lotto_max_updated.xls
 node --test tests/*.test.mjs
 ```
 
-The default input is the sibling `../lotto-update-20261006/lottery_results_lotto_max_updated.xlsx`. Extraction is read-only; each record, worksheet extra-draw count and footer total is validated before export replacement. Failed validation leaves the previous JSON/JS exports intact. File replacement failures restore the previous bytes. Source notes are retained in `dist/data/lotto-draws.json` and its browser script. A source-retrieval date must be updated in the builder when a new verified workbook is introduced; it is not the build timestamp.
+The default input is the sibling `../lotto-update-20261006/lottery_results_lotto_max_updated.xlsx`. Extraction is read-only; records/counts/footer totals and workbook hash are checked. The build publishes three pool shards and seven precomputed summaries under immutable snapshot filenames, then replaces `dist/data/lotto-manifest.json` last. Failure preserves old manifest data and restores compatibility JSON/JS bytes. Older snapshot files remain intentionally retained. Deploy referenced immutable files before switching the manifest; no deployment is performed here. Revalidate the manifest, while immutable payloads can be cached long-term. Source notes remain in the manifest and full exports. Update source-retrieval date in the builder when introducing a new verified workbook; it is not the build timestamp.
+
+Startup downloads manifest/main/current only. Additional preset summaries load on selection; Maxmillions/Max Plus records only on selected checker submissions. Failed optional summaries fall back to main-data calculation with a notice. Failed primary data or selected checker pools offer retry. Lower sections render near the viewport; closed exact-value tables and hidden frequency SVGs are not built. Run `node scripts/benchmark-lotto.mjs` for current raw/Gzip/Brotli payload sizes, separately from calculation timings. The preview remains uncompressed; enable compression when choosing hosting.
 
 # Interactive main-draw charts
 

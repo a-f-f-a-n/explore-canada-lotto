@@ -14,11 +14,11 @@ Build cost: O(7N) time and posting entries. Query: O(N + P + 7C + R log R), wher
 
 Sort seven numbers and join them with commas to create a canonical key. Build a JavaScript Map from each key to all historical records containing that combination. Retain multiple dates and draw pools. Search one key, then filter its occurrences by the selected pools.
 
-Cost: O(N) index entries with fixed-size seven-number keys; average O(1) key lookup plus processing the matching occurrences. Build once per dataset load.
+Cost: O(N) index entries with fixed-size seven-number keys; average O(1) key lookup plus processing the matching occurrences. Build lazily per pool on its first exact search.
 
 ### Implementation tracking
 
-The exact index is built once when `dist/lotto-page.mjs` loads the archive. Search-control changes invalidate rendered results. Tests cover unordered input, exact and partial thresholds, pool selection including none, repeated combinations, and bonus exclusion.
+`dist/lotto-runtime.mjs` builds exact and partial indexes independently when each search type first needs an immutable pool shard. Queries run per selected pool and merge using the same global comparator. Checkbox changes alone fetch nothing. Search-control changes invalidate rendered results and in-flight generations. Tests cover unordered input, all thresholds, pool selection including none, repeated combinations, and bonus exclusion.
 
 Bitmasks and subset hash indexes are not selected. The inverted index is now implemented. Existing exact matching remains the canonical-key Map lookup.
 
@@ -29,7 +29,7 @@ Implemented in `dist/lotto-stats.mjs`, tested in `tests/lotto-stats.test.mjs`. M
 - Per-number counting: a prefix index stores cumulative appearances, eligible-draw counts and last-seen draw positions for each of 52 numbers. Any contiguous selected range uses endpoint subtraction; last positions before its start are discarded. Eligibility uses 1–49 before May 14, 2019; 1–50 before April 14, 2026; 1–52 thereafter. Build O(52N), range lookup O(52), memory O(52N), approximately 0.76 MiB of typed-array storage for the current 1,275 main draws. Last-seen gaps count subsequent selected draws, not elapsed days.
 - Combination enumeration: choose all pairs, triplets and quadruplets from each seven-number result (21 + 35 + 35 groups), accumulate canonical-key Maps. Consecutive groups are filtered from the complete maps before ranking. A bounded sorted top-K selection keeps at most 15 rows instead of fully sorting every distinct group: O(MK) time and O(K) selection space for M groups and fixed K=15. Tie order remains count descending, latest date descending, numeric lexicographic order. This is bounded insertion, not a heap.
 - Histograms: odd counts, seven-number sums and set-membership overlap with the preceding selected main draw. The first selected draw has no predecessor comparison.
-- Period selection: main draws sorted once per statistics engine. Lower/upper-bound binary searches find inclusive custom-date and rule-period boundaries in O(log N); extracting D selected draws costs O(D). Last-N selection uses slicing. A least-recently-used Map cache holds at most 12 selected ranges; equivalent periods reuse the same frozen statistics and draw-array results. Cache misses still enumerate the selected draws’ combinations. Revisited ranges avoid counting/ranking work, but the page still renders its controls, tables and charts.
+- Period selection: main draws sorted once per statistics engine. Lower/upper-bound binary searches find inclusive custom-date and rule-period boundaries in O(log N); extracting D selected draws costs O(D). Last-N selection uses slicing. A least-recently-used Map cache holds at most 12 ranges; equivalent periods reuse frozen statistics and draw-array results. Presets consume validated build-time results without enumeration; custom/fallback misses enumerate combinations. The prefix index is built lazily on the first custom/fallback calculation. Initialized sections still update their DOM.
 
 Pagination and HTML escaping are in `dist/lotto-view.mjs`, tested in `tests/lotto-view.test.mjs`.
 
@@ -47,6 +47,31 @@ Hit/miss scans selected main draws chronologically for each of 52 numbers, exclu
 Jackpot metadata joins the workbook’s `max` rows to main draws by date, converting millions into integer dollars. Extra-pool records are counted by date in a Map and rendered as independent optional overlays on a separate count axis. Tooltips contain main numbers only. Date zoom and drag selection use lower/upper-bound searches on sorted dates/timestamps. Hover uses nearest-point binary search, choosing the earlier point on an equal-distance tie: O(log D) instead of an O(D) scan per pointer movement. Timestamps are computed once per chart render; unchanged point selections skip repeated detail text updates. Drag zoom ignores tiny gestures; date controls provide an accessible alternative.
 
 ## Performance verification (October 6, 2026)
+
+## Build-time summaries and split loading
+
+Implemented in `scripts/lotto-export.mjs`, `dist/lotto-contract.mjs`, `dist/lotto-loader.mjs` and `dist/lotto-runtime.mjs`.
+
+- Partition validated records into main, Maxmillions and Max Plus shards using O(N) scans. SHA-256 of source data/metadata and contract versions identifies immutable filenames. Calculate seven presets using the same statistics algorithms at build time. Retain full JSON/JS compatibility downloads.
+- Validate/stage payloads before publication; write immutable files first, compatibility files next, and atomically rename the manifest last. Failure preserves the previous manifest/referenced data and restores compatibility bytes. Existing immutable filenames must match their bytes; retain older snapshots.
+- Startup loads only manifest, main and current summary. Other summaries load on period selection; extras only on checker submission. Main metadata includes per-date extra counts without their winning numbers. Max Plus is null before launch. Charts join those counts by date in a Map; no extra-shard fetch is needed for overlays.
+- Cache successful/in-flight promises by resource identity, sharing concurrent calls. Evict failures for retry. Recursively freeze accepted payloads. One validated manifest governs the page session; reject schema/snapshot/path/pool/count/coverage mismatches. Empty extras and empty era summaries are valid.
+- Optional-summary failure calculates from validated main draws with a notice. Main/manifest failure exposes retry. A failed selected checker pool rejects the whole search, never incomplete matches.
+- Independent generation counters implement latest-request-wins for statistics and checker operations. Input changes invalidate old successes and errors in O(1). Completed obsolete downloads may remain cached without replacing current UI.
+
+## Lazy rendering
+
+`dist/lotto-lazy.mjs` retains the latest section state. IntersectionObserver initializes combinations, patterns and each advanced chart independently with a 250px pre-entry margin, then disconnects. Controls force initialization; unsupported observers use eager fallback. Frequency SVG is created only in chart view. Headings/controls/placeholders remain available before content.
+
+Disclosure controllers create exact-value rows only while open, refresh immediately on period/zoom/overlay/highlight changes, and clear closed stale rows. Pattern open-state survives period changes. Replaced listeners are detached. Jackpot, bell and hit/miss calculations use independent caches rather than a joint eager summary. Empty/invalid periods hide stale content.
+
+Tradeoffs: several small requests replace one full archive request. Checking all pools eventually downloads all winning-number data. Build output/storage grows; custom ranges and initialized sections still cost calculation/rendering. Retained snapshots need a future retention policy. Compression is still a hosting setting, not enabled by this pass.
+
+## Reproducible calculation benchmarks
+
+The current data-only startup payload (manifest + main + current summary) measures 251,644 bytes raw, 31,452 Gzip or 22,639 Brotli, versus the full archive’s 1,163,104 / 134,195 / 95,217 bytes. That is 78.4% / 76.6% / 76.2% smaller. Each response is compressed separately; HTML/CSS/modules/headers are excluded. Preview compression is not enabled. Real-loader integration verifies exactly three startup resources without extras; browser automation did not expose Performance resource entries, so no browser network trace or page-load timing is claimed.
+
+Browser DOM inspection measured 963 elements and no SVGs/combination cards/closed-table rows at top startup; after visiting lower sections, 3,836 elements, five SVGs and nine cards, still no closed-table rows. Viewport and active state affect these counts. Regression suite: 54 tests passing; workbook extraction preserves its hash.
 
 Run `node scripts/benchmark-lotto.mjs`. It compares the retained test-only baseline with current algorithms and asserts equivalent all-history statistics and partial matches before reporting timings. Regression tests in `tests/lotto-performance.test.mjs` cover binary boundaries, nearest-point ties, cache reuse/eviction, prefix eligibility and last-seen boundaries, top-K tie order, all match thresholds/pools, mixed eras and baseline parity.
 

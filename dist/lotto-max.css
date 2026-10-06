@@ -40,3 +40,7 @@
 @media(min-width:781px) and (max-width:1099px){.lotto-page .combination-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(max-width:780px){.lotto-page .combination-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.lotto-page .pattern-card{grid-column:1/-1}.lotto-page .combination-card{padding:14px}.lotto-page .group-row{grid-template-columns:minmax(0,1fr) max-content;gap:8px}.lotto-page .group-row>span{font-size:.82rem}.lotto-page .group-date{font-size:.72rem}.lotto-page .date-list{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(max-width:540px){.lotto-page .combination-grid{grid-template-columns:1fr}.lotto-page .group-row{grid-template-columns:minmax(0,145px) max-content;gap:14px}}
+[hidden] { display: none !important; }
+.lazy-placeholder { min-height: 120px; display: flex; align-items: center; }
+.advanced-plot:has(.lazy-placeholder) { min-height: 250px; }
+.hit-matrix:has(.lazy-placeholder) { min-height: 610px; }

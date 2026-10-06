@@ -24,8 +24,8 @@ export function buildFrequencyIndex(draws){
 }
 function freezeStatistics(value){if(value&&typeof value==='object'){for(const child of Object.values(value))freezeStatistics(child);Object.freeze(value);}return value;}
 export function createStatisticsEngine(records){
-  const main=records.filter(r=>r.pool==='main').sort((a,b)=>a.date.localeCompare(b.date)),index=buildFrequencyIndex(main),cache=boundedMemo(12);
-  return {get(filter={period:'current'}){const draws=selectSorted(main,filter),start=draws.length?lowerBound(main,draws[0].date,r=>r.date):0,end=start+draws.length;return cache.get(`${start}:${end}`,()=>({draws:Object.freeze(draws),stats:freezeStatistics(calculateStatistics(draws,index.range(start,end)))}));}};
+  const main=records.filter(r=>r.pool==='main').sort((a,b)=>a.date.localeCompare(b.date)),cache=boundedMemo(12);let index;
+  return {get(filter={period:'current'},precomputed){const draws=selectSorted(main,filter),start=draws.length?lowerBound(main,draws[0].date,r=>r.date):0,end=start+draws.length;return cache.get(`${start}:${end}`,()=>{if(!precomputed)index??=buildFrequencyIndex(main);return {draws:Object.freeze(draws),stats:freezeStatistics(precomputed||calculateStatistics(draws,index.range(start,end)))};});}};
 }
 export function calculateStatistics(input,precomputedFrequencies) {
   const draws=input.filter(r=>r.pool==='main').sort((a,b)=>a.date.localeCompare(b.date));

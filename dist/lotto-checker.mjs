@@ -7,6 +7,7 @@ export function validateSelection(values) {
 }
 export const canonicalKey = numbers => [...numbers].sort((a,b)=>a-b).join(',');
 const partialIndexes=new WeakMap();
+export const compareMatches=(a,b)=>b.matchCount-a.matchCount || b.date.localeCompare(a.date) || a.pool.localeCompare(b.pool) || a.drawNo-b.drawNo;
 export function buildPartialIndex(records){
   const postings=Array.from({length:53},()=>[]);
   records.forEach((record,id)=>{for(const number of new Set(record.numbers))postings[number].push(id);});
@@ -36,5 +37,5 @@ export function findMatches(records,index,numbers,pools,minimum,partialIndex) {
     const matchedNumbers=record.numbers.filter(n=>query.has(n));
     if(matchedNumbers.length>=minimum)matches.push({...record,matchedNumbers,matchCount:matchedNumbers.length});
   }
-  return matches.sort((a,b)=>b.matchCount-a.matchCount || b.date.localeCompare(a.date) || a.pool.localeCompare(b.pool) || a.drawNo-b.drawNo);
+  return matches.sort(compareMatches);
 }
