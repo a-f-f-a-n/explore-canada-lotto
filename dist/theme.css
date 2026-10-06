@@ -1,42 +1,73 @@
 :root { color-scheme: light; --chart-bar:#36769b; --chart-grid:#dbe4ed; }
 :root[data-theme="dark"] {
-  color-scheme:dark; --ink:#e5edf5; --muted:#a9bacb; --navy:#a5d2f1; --navy-2:#8bc2e7;
-  --paper:#182330; --canvas:#101923; --line:#344457; --blue-soft:#23374b;
-  --yellow-soft:#38321f; --green:#8cd9ad; --shadow:0 12px 30px #0003;
-  --chart-bar:#80bce0; --chart-grid:#344457;
+  color-scheme:dark;
+  --ink:#ecebe8; --muted:#b0b0ad; --navy:#ecebe8; --navy-2:#8cb8df;
+  --paper:#202020; --canvas:#171717; --line:#3c3c3c; --blue-soft:#2a2a2a;
+  --yellow:#d3b15d; --yellow-soft:#302d24; --green:#9ac7a8; --shadow:none;
+  --chart-bar:#719bbd; --chart-grid:#3c3c3c; --accent:#8cb8df;
 }
 .header-inner { flex-wrap:wrap; padding-block:12px; gap:14px; }
 .theme-toggle { width:auto; min-height:44px; padding:9px 14px; border:1px solid #ffffff65; border-radius:8px; background:#ffffff12; color:white; font:inherit; font-weight:650; cursor:pointer; white-space:nowrap; }
-:root[data-theme="dark"] .site-header { background:#142c43; }
-:root[data-theme="dark"] .brand-mark { color:#142c43; }
-:root[data-theme="dark"] .filters { background:#152c41; }
-:root[data-theme="dark"] input,:root[data-theme="dark"] select { color:var(--ink); background:#121e2b; border-color:#52667b; }
-:root[data-theme="dark"] input::placeholder { color:#9aafc2; }
-:root[data-theme="dark"] .site-nav a[aria-current="page"] { background:#2c455c; color:#e7f3fc; }
-:root[data-theme="dark"] .ticket-wrap { background:linear-gradient(145deg,#243443,#18232e); }
-:root[data-theme="dark"] .game-actions { background:#14202c; }
-:root[data-theme="dark"] .prize-highlight span { color:#e3d195; }
-:root[data-theme="dark"] .prize-highlight strong { color:#fff0b8; }
+:root[data-theme="dark"] .site-header { background:#202020; border-top-width:2px; border-bottom:1px solid var(--line); }
+:root[data-theme="dark"] .brand-mark { color:#202020; }
+:root[data-theme="dark"] .brand small,:root[data-theme="dark"] .source-status p { color:var(--muted); }
+:root[data-theme="dark"] .filters { background:var(--paper); border:1px solid var(--line); border-radius:8px; }
+:root[data-theme="dark"] input,:root[data-theme="dark"] select { color:var(--ink); background:#1a1a1a; border-color:#666; border-radius:5px; }
+:root[data-theme="dark"] input::placeholder { color:#ababaa; }
+:root[data-theme="dark"] .site-nav a { color:#ccc; border-radius:4px; }
+:root[data-theme="dark"] .site-nav a[aria-current="page"] { background:#303030; color:var(--ink); box-shadow:inset 0 -2px var(--accent); }
+:root[data-theme="dark"] .ticket-wrap { background:#262626; }
+:root[data-theme="dark"] .game-actions { background:#202020; }
+:root[data-theme="dark"] .prize-highlight span { color:#cbbd93; }
+:root[data-theme="dark"] .prize-highlight strong { color:#e2d5ac; }
 :root[data-theme="dark"] .quick-sorts button,:root[data-theme="dark"] .detail-controls button,:root[data-theme="dark"] .image-error button,:root[data-theme="dark"] .empty-state { background:var(--paper); color:var(--ink); border-color:var(--line); }
-:root[data-theme="dark"] .quick-sorts button.active { background:#2c526f; border-color:#8bc2e7; }
+:root[data-theme="dark"] .quick-sorts button.active { background:#293947; border-color:#7e9cb5; }
 :root[data-theme="dark"] td { border-color:var(--line); }
-:root[data-theme="dark"] th,:root[data-theme="dark"] .detail-icon { background:#29465f; color:#edf5fc; }
-:root[data-theme="dark"] .lotto-panel { background:var(--paper); border-color:var(--line); }
-:root[data-theme="dark"] .lotto-notice { background:#302b1e; color:#ebddbb; }
-:root[data-theme="dark"] .count-badge,:root[data-theme="dark"] .mini-grid>article,:root[data-theme="dark"] .number-detail { background:#213247; color:var(--ink); }
-:root[data-theme="dark"] .mini-grid strong,:root[data-theme="dark"] .provenance a { color:var(--navy); }
-:root[data-theme="dark"] .section-nav a,:root[data-theme="dark"] .lotto-page button { color:var(--ink); background:#223447; border-color:#45596e; }
-:root[data-theme="dark"] .lotto-page button:hover { background:#304a62; }
-:root[data-theme="dark"] .lotto-page #check-button { background:#285d83; color:white; }
-:root[data-theme="dark"] .lotto-page .theme-toggle { background:#ffffff12; border-color:#ffffff65; color:white; }
+:root[data-theme="dark"] th,:root[data-theme="dark"] .detail-icon { background:#2b2b2b; color:var(--ink); }
+:root[data-theme="dark"] .lotto-panel { background:transparent; border:0; border-top:1px solid var(--line); border-radius:0; padding:28px 0; }
+:root[data-theme="dark"] .lotto-notice { background:#211f19; color:#d2c9b3; border-left-color:#9c8553; }
+:root[data-theme="dark"] .count-badge { background:#292929; color:var(--muted); border-radius:4px; font-size:.9rem; font-weight:600; }
+:root[data-theme="dark"] .mini-grid>article { background:transparent; border-left:1px solid var(--line); border-radius:0; padding:12px 18px; }
+:root[data-theme="dark"] .mini-grid strong { color:var(--ink); font-size:1.2rem; font-weight:650; }
+:root[data-theme="dark"] .provenance a,:root[data-theme="dark"] .game-actions a { color:var(--accent); }
+:root[data-theme="dark"] .number-detail { background:var(--paper); border-left:2px solid #6d8da8; border-radius:4px; }
+:root[data-theme="dark"] .section-nav a,:root[data-theme="dark"] .lotto-page button { color:var(--ink); background:#282828; border-color:#656565; border-radius:5px; }
+:root[data-theme="dark"] .lotto-page button:hover { background:#343434; }
+:root[data-theme="dark"] .lotto-page #check-button { background:#345772; color:#fff; border-color:#7295af; }
+:root[data-theme="dark"] .theme-toggle,:root[data-theme="dark"] .lotto-page .theme-toggle { background:transparent; border-color:#737373; color:var(--ink); border-radius:5px; }
 :root[data-theme="dark"] .muted,:root[data-theme="dark"] .group-date,:root[data-theme="dark"] .bonus,:root[data-theme="dark"] .result-meta small,:root[data-theme="dark"] .pool-controls small,:root[data-theme="dark"] .lotto-footer { color:var(--muted); }
 :root[data-theme="dark"] .combination-card,:root[data-theme="dark"] .group-row,:root[data-theme="dark"] .result-row,:root[data-theme="dark"] .pool-controls label,:root[data-theme="dark"] .lotto-page td { border-color:var(--line); }
-:root[data-theme="dark"] .lotto-page th { background:#23374a; color:#d0dfec; }
-:root[data-theme="dark"] .lotto-page tbody tr:hover { background:#223144; }
-:root[data-theme="dark"] .ball { background:#25394d; color:#e1edf6; border-color:#465c71; }
-:root[data-theme="dark"] .ball.matched { background:#204536; color:#b5f2cd; border-color:#6baa88; }
-:root[data-theme="dark"] .match-mark { background:#182330; }
-:root[data-theme="dark"] .lotto-page #checker-message,:root[data-theme="dark"] .lotto-page #stats-error { color:#e6c580; }
-:root[data-theme="dark"] .date-list .appearance-date { background:#17283a; border-color:var(--line); }
-:root[data-theme="dark"] .gap-badge { background:#2b3e51; color:#c7dbea; border-color:#52677b; }
+:root[data-theme="dark"] .lotto-page th { background:#292929; color:#c5c5c2; font-weight:600; }
+:root[data-theme="dark"] .lotto-page tbody tr:hover { background:#252525; }
+:root[data-theme="dark"] .ball { background:#2a2a2a; color:var(--ink); border-color:#616161; }
+:root[data-theme="dark"] .ball.matched { background:#2b4033; color:#c6e6d0; border-color:#7da68a; }
+:root[data-theme="dark"] .match-mark { background:#202020; }
+:root[data-theme="dark"] .lotto-page #checker-message { color:var(--muted); }
+:root[data-theme="dark"] .lotto-page #stats-error { color:#e2bfa0; }
+:root[data-theme="dark"] .date-list .appearance-date { background:#252525; border-color:#505050; border-radius:4px; }
+:root[data-theme="dark"] .gap-badge { background:transparent; color:#bdbdb9; border-color:#5c5c5c; border-radius:4px; }
+
+/* A restrained, data-first dark layout. Light mode keeps its existing styling. */
+:root[data-theme="dark"] h1 { color:var(--ink); font-size:clamp(2.15rem,3.3vw,3.2rem); line-height:1.08; letter-spacing:-.025em; }
+:root[data-theme="dark"] .eyebrow,:root[data-theme="dark"] .filters .eyebrow { color:var(--muted); font-weight:600; letter-spacing:.055em; }
+:root[data-theme="dark"] .lotto-page h2 { font-size:1.55rem; letter-spacing:-.015em; }
+:root[data-theme="dark"] .lotto-page h3 { font-size:1.15rem; font-weight:650; }
+:root[data-theme="dark"] .summary-grid article { background:transparent; border:0; border-left:2px solid var(--line); border-radius:0; box-shadow:none; }
+:root[data-theme="dark"] .summary-grid strong { color:var(--ink); font-weight:650; }
+:root[data-theme="dark"] .game-card { border-radius:8px; box-shadow:none; }
+:root[data-theme="dark"] .pill,:root[data-theme="dark"] .prize-highlight,:root[data-theme="dark"] .info-note { border-radius:5px; }
+:root[data-theme="dark"] .quick-sorts button,:root[data-theme="dark"] .detail-controls button { border-radius:5px; }
+:root[data-theme="dark"] .source-panel { background:#202020; border:1px solid var(--line); border-radius:8px; }
+:root[data-theme="dark"] .source-panel .eyebrow,:root[data-theme="dark"] .source-panel>p { color:var(--muted); }
+:root[data-theme="dark"] .field-help,:root[data-theme="dark"] .info-note p { color:#bdbdb9; }
+:root[data-theme="dark"] .combination-card { background:transparent; border:0; border-top:1px solid var(--line); border-radius:0; padding:18px 0; }
+:root[data-theme="dark"] .combination-card h4 { color:var(--ink); font-weight:650; }
+:root[data-theme="dark"] .pool-controls label { background:#202020; border-radius:5px; border-color:#656565; }
+:root[data-theme="dark"] input[type=checkbox] { accent-color:#719bbd; }
+:root[data-theme="dark"] .chart-frame { background:transparent; border:0; border-radius:0; padding:10px 0 0; }
+:root[data-theme="dark"] .chart-grid { stroke-dasharray:none; opacity:.65; }
+:root[data-theme="dark"] .chart-axis { font-weight:500; }
+:root[data-theme="dark"] .chart-bar { rx:0; }
+:root[data-theme="dark"] .chart-column:hover .chart-bar,:root[data-theme="dark"] .chart-column:focus .chart-bar { fill:#9bc0dc; }
+:root[data-theme="dark"] .chart-help { min-height:0; margin:10px 0; }
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{scroll-behavior:auto!important}}
