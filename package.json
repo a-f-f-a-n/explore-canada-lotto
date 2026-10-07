@@ -4,6 +4,8 @@
   "private": true,
   "type": "module",
   "scripts": {
+    "format": "prettier --write \"dist/*.{js,mjs,css,html}\" \"scripts/*.mjs\" \"tests/**/*.mjs\" package.json .prettierrc.json",
+    "format:check": "prettier --check \"dist/*.{js,mjs,css,html}\" \"scripts/*.mjs\" \"tests/**/*.mjs\" package.json .prettierrc.json",
     "build:lotto": "node scripts/build-lotto-data.mjs",
     "build:data": "node scripts/build-data.mjs",
     "refresh": "node scripts/refresh-data.mjs",
@@ -12,7 +14,8 @@
     "validate:images": "node scripts/validate-images.mjs"
   },
   "devDependencies": {
-    "playwright": "^1.55.0"
+    "playwright": "^1.55.0",
+    "prettier": "3.9.9"
   },
   "dependencies": {
     "sharp": "^0.35.5"

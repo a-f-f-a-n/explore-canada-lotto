@@ -1,1 +1,206 @@
-.advanced-section{border-top:1px solid var(--line);margin-top:32px;padding-top:24px}.advanced-controls{display:flex;flex-wrap:wrap;align-items:center;gap:16px;margin:16px 0}.advanced-controls label{display:flex;gap:8px;align-items:center}.advanced-controls input[type=checkbox]{width:20px;min-height:20px;height:20px}.advanced-plot{overflow-x:auto;border:1px solid var(--line);border-radius:6px}.advanced-plot svg{display:block;width:100%;min-width:760px;height:auto;color:var(--ink)}.advanced-plot text{fill:currentColor;font-size:13px}.advanced-grid{stroke:var(--line)}.jackpot-line,.expected-line{fill:none;stroke:var(--chart-bar,#719bbd);stroke-width:2.5;pointer-events:none}.millions-line{stroke:#a680c4;stroke-dasharray:7 4}.plus-line{stroke:#72a78b;stroke-dasharray:3 3}.main-point{fill:var(--chart-bar,#719bbd);stroke:var(--paper);cursor:pointer}.main-point:hover,.main-point:focus{r:6;stroke:#c3a360;stroke-width:3;outline:none}.jackpot-svg{touch-action:pan-y;user-select:none;cursor:crosshair}.drag-brush{fill:#719bbd33;stroke:#719bbd;pointer-events:none}.point-detail{padding:12px 0;min-height:54px}.advanced-legend{display:flex;gap:18px;flex-wrap:wrap;font-size:.9rem}.legend-main{color:var(--chart-bar,#719bbd)}.legend-millions{color:#a680c4}.legend-plus{color:#72a78b}.legend-sum{color:#a08036}.hit-matrix{overflow:auto;max-height:610px;border:1px solid var(--line)}.hit-matrix table{width:max-content;min-width:100%;border-collapse:separate;border-spacing:0}.hit-matrix th,.hit-matrix td{padding:6px 8px;min-width:42px;text-align:center;font-size:.82rem}.hit-matrix thead th{position:sticky;top:0;background:var(--paper);z-index:3}.hit-matrix tr>:first-child{position:sticky;left:0;background:var(--paper);z-index:2}.hit-matrix thead tr>:first-child{z-index:4}.hit-matrix .date-heading{writing-mode:vertical-rl;height:116px}.hit-matrix button{min-height:44px;min-width:62px;padding:4px 8px}.hit-cell{background:#d9e9f3;color:#18486a;font-weight:700}.miss-cell{color:var(--muted)}.na-cell{background:var(--canvas);color:var(--muted)}.pinned-row>:first-child{box-shadow:inset 3px 0 #719bbd}.observed-bar{fill:#8da1b0;opacity:.8}.bell-point:focus .observed-bar,.bell-point:hover .observed-bar{fill:#719bbd;opacity:1}.highlight-sum-line{stroke:#a08036;stroke-width:3;stroke-dasharray:6 4;pointer-events:none}.highlight-sum-label{fill:#a08036!important;font-weight:700}.highlight-sum-row{background:var(--blue-soft)}.bell-form .number-inputs{margin:16px 0}[data-theme=dark] .hit-cell{background:#293e4f;color:#dbe8f1}[data-theme=dark] .advanced-plot{border-radius:0}[data-theme=dark] .highlight-sum-line{stroke:#e2c582}[data-theme=dark] .highlight-sum-label{fill:#e2c582!important}@media(max-width:600px){.advanced-controls{gap:12px}.advanced-controls label{flex-wrap:wrap}.advanced-controls input[type=date]{max-width:165px}}
+.advanced-section {
+  border-top: 1px solid var(--line);
+  margin-top: 32px;
+  padding-top: 24px;
+}
+.advanced-controls {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 16px;
+  margin: 16px 0;
+}
+.advanced-controls label {
+  display: flex;
+  gap: 8px;
+  align-items: center;
+}
+.advanced-controls input[type="checkbox"] {
+  width: 20px;
+  min-height: 20px;
+  height: 20px;
+}
+.advanced-plot {
+  overflow-x: auto;
+  border: 1px solid var(--line);
+  border-radius: 6px;
+}
+.advanced-plot svg {
+  display: block;
+  width: 100%;
+  min-width: 760px;
+  height: auto;
+  color: var(--ink);
+}
+.advanced-plot text {
+  fill: currentColor;
+  font-size: 13px;
+}
+.advanced-grid {
+  stroke: var(--line);
+}
+.jackpot-line,
+.expected-line {
+  fill: none;
+  stroke: var(--chart-bar, #719bbd);
+  stroke-width: 2.5;
+  pointer-events: none;
+}
+.millions-line {
+  stroke: #a680c4;
+  stroke-dasharray: 7 4;
+}
+.plus-line {
+  stroke: #72a78b;
+  stroke-dasharray: 3 3;
+}
+.main-point {
+  fill: var(--chart-bar, #719bbd);
+  stroke: var(--paper);
+  cursor: pointer;
+}
+.main-point:hover,
+.main-point:focus {
+  r: 6;
+  stroke: #c3a360;
+  stroke-width: 3;
+  outline: none;
+}
+.jackpot-svg {
+  touch-action: pan-y;
+  user-select: none;
+  cursor: crosshair;
+}
+.drag-brush {
+  fill: #719bbd33;
+  stroke: #719bbd;
+  pointer-events: none;
+}
+.point-detail {
+  padding: 12px 0;
+  min-height: 54px;
+}
+.advanced-legend {
+  display: flex;
+  gap: 18px;
+  flex-wrap: wrap;
+  font-size: 0.9rem;
+}
+.legend-main {
+  color: var(--chart-bar, #719bbd);
+}
+.legend-millions {
+  color: #a680c4;
+}
+.legend-plus {
+  color: #72a78b;
+}
+.legend-sum {
+  color: #a08036;
+}
+.hit-matrix {
+  overflow: auto;
+  max-height: 610px;
+  border: 1px solid var(--line);
+}
+.hit-matrix table {
+  width: max-content;
+  min-width: 100%;
+  border-collapse: separate;
+  border-spacing: 0;
+}
+.hit-matrix th,
+.hit-matrix td {
+  padding: 6px 8px;
+  min-width: 42px;
+  text-align: center;
+  font-size: 0.82rem;
+}
+.hit-matrix thead th {
+  position: sticky;
+  top: 0;
+  background: var(--paper);
+  z-index: 3;
+}
+.hit-matrix tr > :first-child {
+  position: sticky;
+  left: 0;
+  background: var(--paper);
+  z-index: 2;
+}
+.hit-matrix thead tr > :first-child {
+  z-index: 4;
+}
+.hit-matrix .date-heading {
+  writing-mode: vertical-rl;
+  height: 116px;
+}
+.hit-matrix button {
+  min-height: 44px;
+  min-width: 62px;
+  padding: 4px 8px;
+}
+.hit-cell {
+  background: #d9e9f3;
+  color: #18486a;
+  font-weight: 700;
+}
+.miss-cell {
+  color: var(--muted);
+}
+.na-cell {
+  background: var(--canvas);
+  color: var(--muted);
+}
+.pinned-row > :first-child {
+  box-shadow: inset 3px 0 #719bbd;
+}
+.observed-bar {
+  fill: #8da1b0;
+  opacity: 0.8;
+}
+.bell-point:focus .observed-bar,
+.bell-point:hover .observed-bar {
+  fill: #719bbd;
+  opacity: 1;
+}
+.highlight-sum-line {
+  stroke: #a08036;
+  stroke-width: 3;
+  stroke-dasharray: 6 4;
+  pointer-events: none;
+}
+.highlight-sum-label {
+  fill: #a08036 !important;
+  font-weight: 700;
+}
+.highlight-sum-row {
+  background: var(--blue-soft);
+}
+.bell-form .number-inputs {
+  margin: 16px 0;
+}
+[data-theme="dark"] .hit-cell {
+  background: #293e4f;
+  color: #dbe8f1;
+}
+[data-theme="dark"] .advanced-plot {
+  border-radius: 0;
+}
+[data-theme="dark"] .highlight-sum-line {
+  stroke: #e2c582;
+}
+[data-theme="dark"] .highlight-sum-label {
+  fill: #e2c582 !important;
+}
+@media (max-width: 600px) {
+  .advanced-controls {
+    gap: 12px;
+  }
+  .advanced-controls label {
+    flex-wrap: wrap;
+  }
+  .advanced-controls input[type="date"] {
+    max-width: 165px;
+  }
+}

@@ -1,7 +1,7 @@
 import { readFile, writeFile } from "node:fs/promises";
 import { basename, dirname, extname, resolve } from "node:path";
 import { fileURLToPath } from "node:url";
-import { normalizeAssets } from './image-assets.mjs';
+import { normalizeAssets } from "./image-assets.mjs";
 
 const scriptDirectory = dirname(fileURLToPath(import.meta.url));
 const projectDirectory = resolve(scriptDirectory, "..");
@@ -15,7 +15,7 @@ try {
   // A refresh can still use OLG-hosted images when a local cached copy is unavailable.
 }
 
-manifest = await normalizeAssets(manifest, resolve(projectDirectory, 'dist', 'assets', 'tickets'));
+manifest = await normalizeAssets(manifest, resolve(projectDirectory, "dist", "assets", "tickets"));
 const localImageByUrl = new Map(
   manifest.assets.map((asset) => [
     asset.url,
@@ -24,7 +24,10 @@ const localImageByUrl = new Map(
 );
 
 const cleanNumber = (value) => Number(String(value).replace(/[^0-9.]/g, "")) || 0;
-const normalize = (value) => String(value).toUpperCase().replace(/[^A-Z0-9]/g, "");
+const normalize = (value) =>
+  String(value)
+    .toUpperCase()
+    .replace(/[^A-Z0-9]/g, "");
 
 const friendlyNames = new Map([
   ["250FRENZY", "$250 FRENZY"],
@@ -82,9 +85,7 @@ const games = snapshot.prizes.map((game) => {
     sourceName: game.name,
     price: cleanNumber(details[0]?.price),
     gameNumbers,
-    image: catalogMatch
-      ? localImageByUrl.get(catalogMatch.image) || catalogMatch.image
-      : null,
+    image: catalogMatch ? localImageByUrl.get(catalogMatch.image) || catalogMatch.image : null,
     olgUrl: catalogMatch?.href || "https://www.olg.ca/en/instants/in-store.html",
     totalPrizes,
     unclaimedPrizes,
@@ -110,4 +111,6 @@ await writeFile(
   "utf8",
 );
 
-console.log(`Prepared ${games.length} games and ${games.reduce((sum, game) => sum + game.details.length, 0)} prize rows.`);
+console.log(
+  `Prepared ${games.length} games and ${games.reduce((sum, game) => sum + game.details.length, 0)} prize rows.`,
+);

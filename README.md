@@ -2,6 +2,13 @@
 
 A calm, readable explorer for OLG's public INSTANT unclaimed-prize report.
 
+## Code maintenance
+
+`npm run format` formats handwritten web code, scripts, and tests;
+`npm run format:check` verifies formatting without editing. Generated data and
+assets are excluded. Run `npm test` after refactoring. See [CODE_STYLE.md](CODE_STYLE.md)
+for the naming, template, comment, and verification conventions.
+
 ## Preview locally
 
 ```powershell

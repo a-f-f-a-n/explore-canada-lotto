@@ -42,8 +42,26 @@ function escapeHtml(value) {
 
 function populatePriceOptions() {
   const prices = [...new Set(data.games.map((game) => game.price))].sort((a, b) => a - b);
-  elements.priceMin.innerHTML = `<option value="0">Any</option>${prices.map((price) => `<option value="${price}">$${price}</option>`).join("")}`;
-  elements.priceMax.innerHTML = `<option value="Infinity">Any</option>${prices.map((price) => `<option value="${price}">$${price}</option>`).join("")}`;
+  elements.priceMin.innerHTML = /* HTML */ `
+    <option value="0">Any</option>
+    ${prices
+      .map(
+        (price) => /* HTML */ `
+          <option value="${price}">$${price}</option>
+        `,
+      )
+      .join("")}
+  `;
+  elements.priceMax.innerHTML = /* HTML */ `
+    <option value="Infinity">Any</option>
+    ${prices
+      .map(
+        (price) => /* HTML */ `
+          <option value="${price}">$${price}</option>
+        `,
+      )
+      .join("")}
+  `;
 }
 
 function resetFilters() {
@@ -64,16 +82,25 @@ function getFilteredGames() {
   const maxPrize = elements.prizeMax.value === "" ? Infinity : Number(elements.prizeMax.value);
 
   const filtered = data.games.filter((game) => {
-    const matchesSearch = !query || `${game.name} ${game.sourceName} ${game.gameNumbers.join(" ")}`.toLowerCase().includes(query);
+    const matchesSearch =
+      !query ||
+      `${game.name} ${game.sourceName} ${game.gameNumbers.join(" ")}`.toLowerCase().includes(query);
     const matchesPrice = game.price >= minPrice && game.price <= maxPrice;
-    const matchesPrize = game.details.some((row) => row.unclaimed > 0 && row.prizeValue >= minPrize && row.prizeValue <= maxPrize);
+    const matchesPrize = game.details.some(
+      (row) => row.unclaimed > 0 && row.prizeValue >= minPrize && row.prizeValue <= maxPrize,
+    );
     return matchesSearch && matchesPrice && matchesPrize;
   });
 
   const sorters = {
-    unclaimed: (a, b) => b.unclaimedPrizes - a.unclaimedPrizes || b.highestAvailablePrizeValue - a.highestAvailablePrizeValue,
-    percent: (a, b) => b.availablePercent - a.availablePercent || b.unclaimedPrizes - a.unclaimedPrizes,
-    prize: (a, b) => b.highestAvailablePrizeValue - a.highestAvailablePrizeValue || b.unclaimedPrizes - a.unclaimedPrizes,
+    unclaimed: (a, b) =>
+      b.unclaimedPrizes - a.unclaimedPrizes ||
+      b.highestAvailablePrizeValue - a.highestAvailablePrizeValue,
+    percent: (a, b) =>
+      b.availablePercent - a.availablePercent || b.unclaimedPrizes - a.unclaimedPrizes,
+    prize: (a, b) =>
+      b.highestAvailablePrizeValue - a.highestAvailablePrizeValue ||
+      b.unclaimedPrizes - a.unclaimedPrizes,
     price: (a, b) => a.price - b.price || a.name.localeCompare(b.name),
     name: (a, b) => a.name.localeCompare(b.name),
   };
@@ -82,17 +109,42 @@ function getFilteredGames() {
 
 function gameCard(game) {
   const image = game.image
-    ? `<img src="${escapeHtml(game.image)}" alt="${escapeHtml(game.name)} ticket" loading="lazy" width="180" height="253"><div class="image-error" hidden><span role="status">Image unavailable</span><button type="button" aria-label="Retry ${escapeHtml(game.name)} ticket image">Retry image</button></div>`
-    : `<div class="no-image" aria-label="Ticket image unavailable">No image</div>`;
-  const rows = game.details.map((row) => `
-    <tr>
-      <td>${escapeHtml(row.prize)}</td>
-      <td>${integer.format(row.total)}</td>
-      <td><strong>${integer.format(row.unclaimed)}</strong></td>
-      <td><strong class="good">${percent.format(row.total ? (row.unclaimed / row.total) * 100 : 0)}%</strong></td>
-    </tr>`).join("");
+    ? /* HTML */ `
+        <img
+          src="${escapeHtml(game.image)}"
+          alt="${escapeHtml(game.name)} ticket"
+          loading="lazy"
+          width="180"
+          height="253"
+        />
+        <div class="image-error" hidden>
+          <span role="status">Image unavailable</span>
+          <button type="button" aria-label="Retry ${escapeHtml(game.name)} ticket image">
+            Retry image
+          </button>
+        </div>
+      `
+    : /* HTML */ `
+        <div class="no-image" aria-label="Ticket image unavailable">No image</div>
+      `;
+  const rows = game.details
+    .map(
+      (row) => /* HTML */ `
+        <tr>
+          <td>${escapeHtml(row.prize)}</td>
+          <td>${integer.format(row.total)}</td>
+          <td><strong>${integer.format(row.unclaimed)}</strong></td>
+          <td>
+            <strong class="good">
+              ${percent.format(row.total ? (row.unclaimed / row.total) * 100 : 0)}%
+            </strong>
+          </td>
+        </tr>
+      `,
+    )
+    .join("");
 
-  return `
+  return /* HTML */ `
     <article class="game-card">
       <div class="game-card-top">
         <div class="ticket-wrap">${image}</div>
@@ -155,7 +207,9 @@ function render() {
   elements.grid.innerHTML = games.map(gameCard).join("");
   elements.grid.hidden = games.length === 0;
   elements.empty.hidden = games.length !== 0;
-  elements.quickSorts.forEach((button) => button.classList.toggle("active", button.dataset.sort === elements.sort.value));
+  elements.quickSorts.forEach((button) =>
+    button.classList.toggle("active", button.dataset.sort === elements.sort.value),
+  );
   wireDetails();
   wireTicketImages(elements.grid);
   updateDetailControls();
@@ -163,26 +217,51 @@ function render() {
 
 function initialize() {
   if (!data?.games?.length) {
-    elements.grid.innerHTML = `<div class="empty-state"><strong>Prize data could not be loaded.</strong><p>Run the data build and refresh this page.</p></div>`;
+    elements.grid.innerHTML = /* HTML */ `
+      <div class="empty-state">
+        <strong>Prize data could not be loaded.</strong>
+        <p>Run the data build and refresh this page.</p>
+      </div>
+    `;
     return;
   }
   populatePriceOptions();
   const retrieved = new Date(data.retrievedAt);
-  elements.retrievedDate.textContent = retrieved.toLocaleDateString("en-CA", { year: "numeric", month: "short", day: "numeric" });
+  elements.retrievedDate.textContent = retrieved.toLocaleDateString("en-CA", {
+    year: "numeric",
+    month: "short",
+    day: "numeric",
+  });
   elements.gameCount.textContent = integer.format(data.games.length);
-  elements.prizeCount.textContent = integer.format(data.games.reduce((sum, game) => sum + game.unclaimedPrizes, 0));
-  const largest = data.games.reduce((best, game) => game.highestAvailablePrizeValue > best.highestAvailablePrizeValue ? game : best, data.games[0]);
-  elements.largestPrize.textContent = largest.highestAvailablePrizeLabel || currency.format(largest.highestAvailablePrizeValue);
+  elements.prizeCount.textContent = integer.format(
+    data.games.reduce((sum, game) => sum + game.unclaimedPrizes, 0),
+  );
+  const largest = data.games.reduce(
+    (best, game) =>
+      game.highestAvailablePrizeValue > best.highestAvailablePrizeValue ? game : best,
+    data.games[0],
+  );
+  elements.largestPrize.textContent =
+    largest.highestAvailablePrizeLabel || currency.format(largest.highestAvailablePrizeValue);
 
-  [elements.search, elements.priceMin, elements.priceMax, elements.prizeMin, elements.prizeMax, elements.sort].forEach((control) => {
+  [
+    elements.search,
+    elements.priceMin,
+    elements.priceMax,
+    elements.prizeMin,
+    elements.prizeMax,
+    elements.sort,
+  ].forEach((control) => {
     control.addEventListener(control.tagName === "INPUT" ? "input" : "change", render);
   });
   elements.clear.addEventListener("click", resetFilters);
   elements.emptyClear.addEventListener("click", resetFilters);
-  elements.quickSorts.forEach((button) => button.addEventListener("click", () => {
-    elements.sort.value = button.dataset.sort;
-    render();
-  }));
+  elements.quickSorts.forEach((button) =>
+    button.addEventListener("click", () => {
+      elements.sort.value = button.dataset.sort;
+      render();
+    }),
+  );
   elements.openAllDetails.addEventListener("click", () => setAllDetails(true));
   elements.collapseAllDetails.addEventListener("click", () => setAllDetails(false));
   render();
