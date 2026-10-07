@@ -42,6 +42,8 @@ export function sumDistribution(maximum, choose = 7) {
   const key = `${maximum}:${choose}`;
   if (distributionCache.has(key)) return distributionCache.get(key);
   const maximumSum = (choose * (2 * maximum - choose + 1)) / 2;
+  // Dynamic programming (DP): combinationCounts[count][sum] counts distinct
+  // ways to choose `count` numbers with this sum from the numbers processed so far.
   const combinationCounts = Array.from({ length: choose + 1 }, () => Array(maximumSum + 1).fill(0));
   combinationCounts[0][0] = 1;
 

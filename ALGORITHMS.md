@@ -1,5 +1,26 @@
 # Algorithm decisions
 
+## Algorithm names after the readability cleanup
+
+Descriptive variable/helper names do not replace the underlying algorithm names.
+Inline comments identify the following techniques; the cleanup changed names and
+structure, not their calculations or matching behavior.
+
+| Code / renamed identifier | Algorithm and meaning |
+|---|---|
+| `sumDistribution`: `dp` → `combinationCounts`, `maxSum` → `maximumSum` | Exact combination-sum dynamic programming (DP). `combinationCounts[count][sum]` stores the number of distinct combinations of `count` processed numbers totaling `sum`. The base case `[0][0] = 1` represents the one empty combination. The transition adds `[count - 1][sum - number]`; descending updates prevent reusing a number. |
+| `findPartialCandidates`: `counts` → `matchCounts`, `touched` → `touchedIndexes` | Inverted-index posting-list candidate counting. Each counter records how many query numbers occur in a draw; touched positions avoid scanning every counter afterward. Candidates are then verified by set intersection. |
+| `findMatches`: `index` → `exactIndex` | Canonical-key hash-map lookup for exact seven-number matches; sort/join makes the key independent of input order. |
+| `selectSorted` → `selectSortedMainDraws` | Lower/upper-bound binary searches select inclusive date ranges from chronologically sorted main draws. |
+| `combinations` → `visitCombinations` | Recursive combination enumeration with increasing indices, rather than enumerating permutations. |
+| Pool-checker cache: `indexes` → `indexesByRecords`; extracted `searchShard` | Lazy memoization of exact and partial indexes by immutable record-array identity using a WeakMap. Each selected pool is searched independently, then results are merged and sorted. |
+
+Other cleanup names, such as `fetchJson`, `formatDate`, `renderPaginated`, and
+`validateCoverage`, describe loading, presentation, or validation responsibilities;
+they are not new algorithms. Existing prefix sums, bounded top-K selection,
+LRU/promise caches, request-generation guards, and lazy rendering remain documented
+in the sections below.
+
 ## Historical number checker
 
 Status: implemented. Source: `dist/lotto-checker.mjs`; regression tests: `tests/lotto-checker.test.mjs`.

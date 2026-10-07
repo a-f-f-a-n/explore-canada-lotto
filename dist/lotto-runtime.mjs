@@ -29,6 +29,7 @@ export function createPeriodService(loader) {
   };
 }
 export function createPoolChecker(loader) {
+  // Lazy memoization by immutable record-array identity, not by a copy of its contents.
   const indexesByRecords = new WeakMap();
 
   function searchShard(shard, numbers, minimum) {

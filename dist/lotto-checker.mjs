@@ -24,6 +24,7 @@ export function buildPartialIndex(records) {
   return index;
 }
 export function buildExactIndex(records) {
+  // Canonical-key hash-map indexing: number order does not affect an exact match.
   const index = new Map();
   for (const record of records) {
     const key = canonicalKey(record.numbers);
@@ -37,6 +38,7 @@ function findPartialCandidates(records, query, pools, minimum, partialIndex) {
     throw new Error("Partial index belongs to a different archive.");
   }
 
+  // Inverted-index candidate counting: posting lists identify draws sharing query numbers.
   // A draw contains at most seven query numbers, so a byte is enough for its count.
   const matchCounts = new Uint8Array(records.length);
   const touchedIndexes = [];
@@ -72,6 +74,7 @@ export function findMatches(records, exactIndex, numbers, pools, minimum, partia
   const matches = [];
   for (const record of candidates) {
     if (!pools.has(record.pool)) continue;
+    // Set-intersection verification also supplies the numbers highlighted in the results.
     const matchedNumbers = record.numbers.filter((n) => query.has(n));
     if (matchedNumbers.length >= minimum)
       matches.push({ ...record, matchedNumbers, matchCount: matchedNumbers.length });

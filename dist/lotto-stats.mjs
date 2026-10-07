@@ -15,6 +15,7 @@ export function selectMainDraws(records, filter = { period: "current" }) {
   );
 }
 function selectSortedMainDraws(draws, filter) {
+  // Lower/upper-bound binary searches locate date boundaries in the sorted main draws.
   const period = filter.period;
   const dateOfDraw = (r) => r.date;
   if (period === "custom") {
@@ -36,6 +37,7 @@ function selectSortedMainDraws(draws, filter) {
   return draws;
 }
 function visitCombinations(numbers, size, visit, start = 0, prefix = []) {
+  // Recursive combination enumeration: increasing indices avoid permutations and repeats.
   if (prefix.length === size) {
     visit(prefix);
     return;
