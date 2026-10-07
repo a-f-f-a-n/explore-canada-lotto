@@ -2,6 +2,9 @@
 
 A calm, readable explorer for OLG's public INSTANT unclaimed-prize report.
 
+See [CHANGELOG.md](CHANGELOG.md) for the reconstructed development history,
+including superseded designs, verification evidence, and discussed-only features.
+
 ## Code maintenance
 
 `npm run format` formats handwritten web code, scripts, and tests;
