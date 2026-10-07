@@ -21,3 +21,5 @@ export function sumBuckets(rows) {
   const min=Math.min(...buckets.keys()),max=Math.max(...buckets.keys());
   return Array.from({length:(max-min)/10+1},(_,i)=>{const start=min+i*10;return {label:`${start}–${start+9}`,value:buckets.get(start)||0};});
 }
+// Label every $10m step; keep zero as the baseline for older, smaller jackpots.
+export function jackpotAxis(top=35,bottom=440){const position=amount=>bottom-amount/90000000*(bottom-top);return {position,ticks:Array.from({length:9},(_,i)=>({value:(i+1)*10,y:position((i+1)*10000000)}))};}

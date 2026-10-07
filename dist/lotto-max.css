@@ -44,3 +44,11 @@
 .lazy-placeholder { min-height: 120px; display: flex; align-items: center; }
 .advanced-plot:has(.lazy-placeholder) { min-height: 250px; }
 .hit-matrix:has(.lazy-placeholder) { min-height: 610px; }
+.lotto-page .summary-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+#clear-numbers{margin-top:12px}
+.lotto-page .result-row{display:grid;grid-template-columns:minmax(170px,1fr) auto;gap:16px;align-items:center}
+.draw-numbers{display:grid;grid-template-columns:261px 85px;gap:12px;align-items:center}
+.draw-numbers .balls{display:grid;grid-template-columns:repeat(7,33px);gap:5px}
+.draw-numbers .bonus{margin-left:0;font-variant-numeric:tabular-nums;white-space:nowrap}
+@media(max-width:780px){.lotto-page .result-row{grid-template-columns:1fr}.draw-numbers{grid-template-columns:minmax(0,1fr);gap:8px}.draw-numbers .balls{width:min(261px,100%);grid-template-columns:repeat(7,minmax(0,33px));gap:5px}.draw-numbers .ball{width:100%;height:auto;aspect-ratio:1;min-height:26px}}
+@media(max-width:540px){.lotto-page .summary-grid{grid-template-columns:1fr}}
