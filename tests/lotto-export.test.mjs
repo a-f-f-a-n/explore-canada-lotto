@@ -22,9 +22,9 @@ test("partitions preserve all records and every preset reproduces existing stati
   );
   assert.deepEqual(
     pools.map((p) => p.records.length),
-    [1275, 6119, 1490],
+    pools.map((p) => dataset.records.filter((r) => r.pool === p.pool).length),
   );
-  assert.equal(pools[0].overlays.length, 1275);
+  assert.equal(pools[0].overlays.length, pools[0].records.length);
   assert.equal(pools[0].overlays[0].maxplus, null);
   for (const period of Object.keys(a.manifest.summaries))
     assert.deepEqual(

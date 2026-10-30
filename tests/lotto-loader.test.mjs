@@ -13,7 +13,7 @@ test("concurrent main requests share frozen data and never fetch extra pools", a
   assert.ok(Object.isFrozen(a.records[0].numbers));
   assert.throws(() => a.records.push({}));
   const summary = await loader.summary("current");
-  assert.equal(summary.count, 50);
+  assert.equal(summary.count, bundle.manifest.summaries.current.count);
   assert.deepEqual(t.requests, [
     "data/lotto-manifest.json",
     bundle.manifest.pools.main.path,

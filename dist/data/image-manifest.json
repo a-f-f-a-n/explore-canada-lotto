@@ -399,6 +399,62 @@
       "name": "IN-3311-5-Crossword-Tripler-ticket-crop-single-thumbnail-180x253.jpg",
       "path": "C:\\Users\\affan\\Documents\\Codex\\2026-09-18\\i-wa\\outputs\\olg-prize-finder\\dist\\assets\\tickets\\b605180afcc2b61a.jpg",
       "url": "https://www.olg.ca/content/dam/olg/web/product/instants/product/2026/september/in-3311-5-crossword-tripler/IN-3311-5-Crossword-Tripler-ticket-crop-single-thumbnail-180x253.jpg"
+    },
+    {
+      "contentType": "image/webp",
+      "id": "8d9be09118767ad0",
+      "kind": "image",
+      "name": "IN-3089-10-Bingo-Multiplier-ticket-crop-single-thumbnail.jpg",
+      "path": "C:\\Users\\affan\\Documents\\Codex\\2026-09-18\\i-wa\\outputs\\olg-prize-finder\\dist\\assets\\tickets\\8d9be09118767ad0.webp",
+      "url": "https://www.olg.ca/content/dam/olg/web/product/instants/product/2026/october/in-3089-10-bingo-multiplier/IN-3089-10-Bingo-Multiplier-ticket-crop-single-thumbnail.jpg"
+    },
+    {
+      "contentType": "image/webp",
+      "id": "965439c824004539",
+      "kind": "image",
+      "name": "IN-2598-24-Days-ticket-crop-single-thumbnail.jpg",
+      "path": "C:\\Users\\affan\\Documents\\Codex\\2026-09-18\\i-wa\\outputs\\olg-prize-finder\\dist\\assets\\tickets\\965439c824004539.webp",
+      "url": "https://www.olg.ca/content/dam/olg/web/product/instants/product/2026/october/in-2598-24-days-to-celebrate/IN-2598-24-Days-ticket-crop-single-thumbnail.jpg"
+    },
+    {
+      "contentType": "image/webp",
+      "id": "17139772e9308b51",
+      "kind": "image",
+      "name": "IN-2602-Winter-Wonderland-ticket-crop-single-thumbnail.jpg",
+      "path": "C:\\Users\\affan\\Documents\\Codex\\2026-09-18\\i-wa\\outputs\\olg-prize-finder\\dist\\assets\\tickets\\17139772e9308b51.webp",
+      "url": "https://www.olg.ca/content/dam/olg/web/product/instants/product/2026/november/in-2602-winter-wonderland/IN-2602-Winter-Wonderland-ticket-crop-single-thumbnail.jpg"
+    },
+    {
+      "contentType": "image/webp",
+      "id": "420225d9d1cfa1e8",
+      "kind": "image",
+      "name": "IN-1185-Mega-Cash-For-ticket-crop-single-thumbnail.jpg",
+      "path": "C:\\Users\\affan\\Documents\\Codex\\2026-09-18\\i-wa\\outputs\\olg-prize-finder\\dist\\assets\\tickets\\420225d9d1cfa1e8.webp",
+      "url": "https://www.olg.ca/content/dam/olg/web/product/instants/product/2026/october/in-1185-cash-for-life/IN-1185-Mega-Cash-For-ticket-crop-single-thumbnail.jpg"
+    },
+    {
+      "contentType": "image/webp",
+      "id": "20462beed796d62f",
+      "kind": "image",
+      "name": "IN-3359-10-Crossword-Deluxe-ticket-crop-single-thumbnail.jpg",
+      "path": "C:\\Users\\affan\\Documents\\Codex\\2026-09-18\\i-wa\\outputs\\olg-prize-finder\\dist\\assets\\tickets\\20462beed796d62f.webp",
+      "url": "https://www.olg.ca/content/dam/olg/web/product/instants/product/2026/october/in-3359-crossword-deluxe/IN-3359-10-Crossword-Deluxe-ticket-crop-single-thumbnail.jpg"
+    },
+    {
+      "contentType": "image/webp",
+      "id": "0b8f31f1ea6336e3",
+      "kind": "image",
+      "name": "IN-2613-Bingo-Supreme-ticket-crop-single-thumbnail-180x253.jpg",
+      "path": "C:\\Users\\affan\\Documents\\Codex\\2026-09-18\\i-wa\\outputs\\olg-prize-finder\\dist\\assets\\tickets\\0b8f31f1ea6336e3.webp",
+      "url": "https://www.olg.ca/content/dam/olg/web/product/instants/product/2026/october/in-2613-bingo-supreme/IN-2613-Bingo-Supreme-ticket-crop-single-thumbnail-180x253.jpg"
+    },
+    {
+      "contentType": "image/webp",
+      "id": "0da3ea16eb0a3e5c",
+      "kind": "image",
+      "name": "IN-2599-Stocking-ticket-crop-single-thumbnail.jpg",
+      "path": "C:\\Users\\affan\\Documents\\Codex\\2026-09-18\\i-wa\\outputs\\olg-prize-finder\\dist\\assets\\tickets\\0da3ea16eb0a3e5c.webp",
+      "url": "https://www.olg.ca/content/dam/olg/web/product/instants/product/2026/october/in-2599-stocking-stuffer/IN-2599-Stocking-ticket-crop-single-thumbnail.jpg"
     }
   ],
   "failures": []
