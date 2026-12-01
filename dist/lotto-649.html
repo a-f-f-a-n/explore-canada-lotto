@@ -1,0 +1,176 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta
+      name="description"
+      content="Explore Lotto 6/49 Classic draw history and check six numbers against past draws."
+    />
+    <title>Lotto 6/49 Classic Stats &amp; Number Checker</title>
+    <script src="theme.js"></script>
+    <link rel="stylesheet" href="styles.css" />
+    <link rel="stylesheet" href="lotto-max.css" />
+    <link rel="stylesheet" href="lotto-advanced.css" />
+    <link rel="stylesheet" href="theme.css" />
+    <script type="module" src="lotto-649.mjs"></script>
+  </head>
+  <body class="lotto-page">
+    <header class="site-header">
+      <div class="header-inner">
+        <a class="brand" href="index.html">
+          <span class="brand-mark" aria-hidden="true">$</span>
+          <span>
+            <strong>Ontario Lottery Explorer</strong>
+            <small>Public data, made clearer</small>
+          </span>
+        </a>
+        <nav class="site-nav" aria-label="Main navigation">
+          <a href="index.html">Instant Prizes</a>
+          <a href="lotto-max.html">Lotto Max Stats</a>
+          <a href="lotto-649.html" aria-current="page">Lotto 6/49 Stats</a>
+        </nav>
+        <button type="button" class="theme-toggle" data-theme-toggle aria-pressed="false">
+          Dark mode
+        </button>
+      </div>
+    </header>
+    <main>
+      <section class="intro">
+        <div>
+          <p class="eyebrow">Lotto 6/49 · Classic draw</p>
+          <h1>Lotto 6/49, by the numbers</h1>
+          <p class="intro-copy">
+            Explore the Classic archive and see how your six numbers match past draws.
+          </p>
+        </div>
+      </section>
+      <p class="lotto-notice">
+        Past draws do not predict future results. This is a history explorer, not an official ticket
+        validator.
+      </p>
+      <p id="classic-status" role="status">Loading Classic draw archive…</p>
+      <button id="classic-retry" type="button" hidden>Retry loading</button>
+      <div id="classic-content" hidden>
+        <nav class="section-nav" aria-label="On this page">
+          <a href="#checker">Check my numbers</a>
+          <a href="#statistics">Statistics</a>
+          <a href="#hit-miss">Hit or miss</a>
+          <a href="#history">Draw history</a>
+        </nav>
+        <section id="checker" class="lotto-panel">
+          <h2>Check my numbers</h2>
+          <p>Enter six distinct numbers from 1 to 49. The bonus is shown for reference.</p>
+          <form id="classic-check">
+            <div class="number-inputs" id="classic-numbers"></div>
+            <div class="checker-actions">
+              <label class="field">
+                <span>Minimum matches</span>
+                <select id="classic-minimum">
+                  <option value="6">6 (exact)</option>
+                  <option value="5">5</option>
+                  <option value="4">4</option>
+                  <option value="3">3</option>
+                  <option value="2">2</option>
+                  <option value="1">1</option>
+                </select>
+              </label>
+              <button type="submit">Check numbers</button>
+              <button type="reset">Clear numbers</button>
+            </div>
+          </form>
+          <p id="classic-match-status" role="status"></p>
+          <div id="classic-matches"></div>
+          <div id="classic-match-pages"></div>
+        </section>
+        <section id="statistics" class="lotto-panel">
+          <h2>Classic draw statistics</h2>
+          <form id="classic-period" class="custom-dates">
+            <label>
+              From
+              <input type="date" id="classic-from" required />
+            </label>
+            <label>
+              To
+              <input type="date" id="classic-to" required />
+            </label>
+            <button type="submit">Apply dates</button>
+            <button type="reset">All dates</button>
+          </form>
+          <p id="classic-period-status" role="status"></p>
+          <h3>Number frequency</h3>
+          <div id="classic-frequency-chart"></div>
+          <details>
+            <summary>Number frequency table</summary>
+            <div id="classic-frequency" class="table-scroll"></div>
+          </details>
+          <div class="classic-combination-section">
+            <h3>Numbers drawn together</h3>
+            <label>
+              <input type="checkbox" id="classic-hide-numbering" />
+              Hide numbering
+            </label>
+            <div id="classic-combinations" class="combination-grid"></div>
+          </div>
+        </section>
+        <section id="hit-miss" class="lotto-panel">
+          <h2>Hit or miss</h2>
+          <p>Latest 20 draws in the selected period. A dash marks a miss.</p>
+          <div class="hit-matrix" id="classic-hit"></div>
+        </section>
+        <section id="history" class="lotto-panel">
+          <h2>Classic draw history</h2>
+          <label class="field">
+            <span>Draw history range</span>
+            <select id="classic-history-limit">
+              <option value="10">Last 10</option>
+              <option value="20">Last 20</option>
+              <option value="50">Last 50</option>
+              <option value="100">Last 100</option>
+              <option value="all" selected>All</option>
+            </select>
+          </label>
+          <p>
+            <strong>Six grey circles</strong>
+            show the main winning numbers.
+            <strong>The gold-coloured circle</strong>
+            at the end shows the Classic bonus number, which counts toward some prize tiers. The
+            separate
+            <a href="https://www.olg.ca/en/lottery/play-lotto-649-encore/goldball.html">
+              Gold Ball Draw
+            </a>
+            uses a 10-digit ticket number.
+          </p>
+          <p class="muted">
+            The limit applies to the selected date range. Prize details are shown where available.
+            Gold Ball jackpot amounts between published wins follow the
+            <a href="https://www.olg.ca/en/lottery/play-lotto-649-encore/goldball.html">
+              OLG jackpot rules
+            </a>
+            .
+          </p>
+          <div id="classic-history"></div>
+          <div id="classic-history-pages"></div>
+        </section>
+        <section class="lotto-panel provenance">
+          <h2>Draw sources</h2>
+          <p>
+            <a href="https://loteries.lotoquebec.com/en/lotteries/lotto-6-49?outil=anterieurs">
+              Loto-Québec annual archive
+            </a>
+            ·
+            <a href="https://ca.lottonumbers.com/lotto-649/numbers/2026">2026 numbers archive</a>
+            ·
+            <a href="https://ontario.games/lotto-649/winners/">Jackpot winners archive</a>
+            ·
+            <a
+              href="https://loteries.lotoquebec.com/en/lotteries/game/draw-based/lotto-6-49/results"
+            >
+              Official recent results
+            </a>
+          </p>
+        </section>
+      </div>
+    </main>
+  </body>
+</html>

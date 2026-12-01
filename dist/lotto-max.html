@@ -28,6 +28,7 @@
         <nav class="site-nav" aria-label="Main navigation">
           <a href="index.html">Instant Prizes</a>
           <a href="lotto-max.html" aria-current="page">Lotto Max Stats</a>
+          <a href="lotto-649.html">Lotto 6/49 Stats</a>
         </nav>
         <button type="button" class="theme-toggle" data-theme-toggle aria-pressed="false">
           Dark mode
@@ -213,8 +214,21 @@
               <span>Search date or number</span>
               <input id="history-search" type="search" placeholder="2026-10 or 23" />
             </label>
+            <label class="field">
+              <span>Draw history range</span>
+              <select id="history-limit">
+                <option value="10">Last 10</option>
+                <option value="20">Last 20</option>
+                <option value="50">Last 50</option>
+                <option value="100">Last 100</option>
+                <option value="all" selected>All</option>
+              </select>
+            </label>
           </div>
-          <p class="muted">A single number searches the seven main numbers, not the bonus.</p>
+          <p class="muted">
+            The limit applies to matching draws in the selected period. A single number searches the
+            seven main numbers, not the bonus.
+          </p>
           <div id="history-results"></div>
         </section>
         <section class="lotto-panel provenance">

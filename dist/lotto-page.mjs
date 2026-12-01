@@ -2,7 +2,7 @@ import { validateSelection } from "./lotto-checker.mjs";
 import { createLottoLoader } from "./lotto-loader.mjs";
 import { createPeriodService, createPoolChecker, createLatestRequest } from "./lotto-runtime.mjs";
 import { deferSection, deferDisclosure } from "./lotto-lazy.mjs";
-import { paginate, historyRow, drawNumbers } from "./lotto-view.mjs";
+import { paginate, historyRow, drawNumbers, limitHistory } from "./lotto-view.mjs";
 import { appearanceGaps, barChart, sumBuckets } from "./lotto-charts.mjs";
 import { setupAdvancedCharts } from "./lotto-advanced-page.mjs";
 const getElement = (id) => document.getElementById(id),
@@ -93,7 +93,7 @@ function init(data, main) {
       );
     renderPaginated(
       getElement("history-results"),
-      filtered,
+      limitHistory(filtered, getElement("history-limit").value),
       historyPage,
       (rows) =>
         rows.length
@@ -577,10 +577,12 @@ function init(data, main) {
     getElement("frequency-sort").onchange = () => {
       if (stats) renderFrequency();
     };
-    getElement("history-search").oninput = () => {
+    const resetHistoryPage = () => {
       historyPage = 1;
       renderHistory();
     };
+    getElement("history-search").oninput = resetHistoryPage;
+    getElement("history-limit").onchange = resetHistoryPage;
     getElement("frequency-toggle").onclick = () => {
       const chart = getElement("frequency-chart").hidden;
       getElement("frequency-chart").hidden = !chart;

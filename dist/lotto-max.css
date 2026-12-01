@@ -204,11 +204,6 @@
   border-color: #72b28c;
   color: #164c2c;
 }
-.bonus {
-  font-size: 0.85rem;
-  color: #607084;
-  margin-left: 12px;
-}
 .number-detail {
   padding: 20px;
   background: #eff5fa;
@@ -228,31 +223,6 @@
   background: white;
   border: 1px solid #dae3ec;
   border-radius: 6px;
-}
-.frequency-bars {
-  display: grid;
-  grid-template-columns: repeat(13, minmax(0, 1fr));
-  gap: 8px;
-  padding: 16px 0;
-}
-.frequency-bar {
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  gap: 6px;
-  padding: 8px !important;
-  font-size: 0.8rem !important;
-}
-.bar-track {
-  height: 90px;
-  width: 20px;
-  background: #edf1f6;
-  display: flex;
-  align-items: end;
-}
-.bar-fill {
-  width: 100%;
-  background: #467799;
 }
 .number-inputs {
   display: grid;
@@ -367,9 +337,6 @@
   .combination-grid {
     grid-template-columns: 1fr;
   }
-  .frequency-bars {
-    grid-template-columns: repeat(7, minmax(0, 1fr));
-  }
   .number-inputs {
     gap: 6px;
   }
@@ -464,6 +431,14 @@
   grid-template-columns: repeat(3, minmax(0, 1fr));
   align-items: start;
   gap: 18px;
+}
+.lotto-page #classic-combinations {
+  column-gap: 9px;
+  margin-top: 12px;
+}
+.classic-combination-section:has(#classic-hide-numbering:checked) ol {
+  list-style: none;
+  padding-inline-start: 0;
 }
 .lotto-page .combination-card {
   padding: 18px;
@@ -648,39 +623,53 @@
   align-items: center;
 }
 .draw-numbers {
-  display: grid;
-  grid-template-columns: 261px 85px;
-  gap: 12px;
-  align-items: center;
+  width: 299px;
+  max-width: 100%;
+  min-width: 0;
 }
 .draw-numbers .balls {
   display: grid;
   grid-template-columns: repeat(7, 33px);
   gap: 5px;
 }
-.draw-numbers .bonus {
-  margin-left: 0;
+.draw-numbers .balls.has-bonus {
+  grid-template-columns: repeat(8, 33px);
+}
+.lotto-page .ball.bonus-ball {
+  background: #f5e6c4;
+  border-color: #b99445;
+  color: #604510;
   font-variant-numeric: tabular-nums;
+}
+.history-meta {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 4px 16px;
+  min-width: 0;
+}
+.history-meta .history-jackpot {
+  margin-top: 0;
   white-space: nowrap;
 }
 @media (max-width: 780px) {
   .lotto-page .result-row {
-    grid-template-columns: 1fr;
-  }
-  .draw-numbers {
     grid-template-columns: minmax(0, 1fr);
-    gap: 8px;
   }
   .draw-numbers .balls {
     width: min(261px, 100%);
     grid-template-columns: repeat(7, minmax(0, 33px));
     gap: 5px;
   }
+  .draw-numbers .balls.has-bonus {
+    width: min(299px, 100%);
+    grid-template-columns: repeat(8, minmax(0, 33px));
+  }
   .draw-numbers .ball {
     width: 100%;
     height: auto;
     aspect-ratio: 1;
-    min-height: 26px;
+    min-height: 0;
   }
 }
 @media (max-width: 540px) {

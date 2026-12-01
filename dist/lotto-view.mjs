@@ -14,14 +14,31 @@ export function escapeHtml(value) {
     (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" })[c],
   );
 }
+export function limitHistory(newestFirst, limit) {
+  return limit === "all" ? newestFirst : newestFirst.slice(0, Number(limit));
+}
+
 export function drawNumbers(numbers, bonus, matched = []) {
   const numberMarkup = numbers.map((number) => renderNumberBall(number, matched)).join("");
-  const bonusLabel = bonus === null ? "" : `Bonus: ${escapeHtml(bonus)}`;
+  const bonusMarkup = renderBonusBall(bonus);
   return /* HTML */ `
     <div class="draw-numbers">
-      <span class="balls">${numberMarkup}</span>
-      <span class="bonus">${bonusLabel}</span>
+      <span class="balls${bonus == null ? "" : " has-bonus"}">${numberMarkup}${bonusMarkup}</span>
     </div>
+  `;
+}
+
+function renderBonusBall(bonus) {
+  if (bonus == null) return "";
+  return /* HTML */ `
+    <span
+      class="ball bonus-ball"
+      role="img"
+      aria-label="Bonus: ${escapeHtml(bonus)}"
+      title="Bonus: ${escapeHtml(bonus)}"
+    >
+      ${escapeHtml(bonus)}
+    </span>
   `;
 }
 function renderNumberBall(number, matchedNumbers) {
@@ -40,9 +57,9 @@ export function historyRow(record, label) {
   const jackpotLabel = `Jackpot: ${jackpot}`;
   return /* HTML */ `
     <div class="result-row">
-      <div class="result-meta">
+      <div class="result-meta history-meta">
         <strong>${escapeHtml(label)}</strong>
-        <small>${jackpotLabel}</small>
+        <small class="history-jackpot">${jackpotLabel}</small>
       </div>
       ${drawNumbers(record.numbers, record.bonus)}
     </div>

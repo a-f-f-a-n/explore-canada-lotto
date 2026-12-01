@@ -171,7 +171,6 @@
 }
 :root[data-theme="dark"] .muted,
 :root[data-theme="dark"] .group-date,
-:root[data-theme="dark"] .bonus,
 :root[data-theme="dark"] .result-meta small,
 :root[data-theme="dark"] .pool-controls small,
 :root[data-theme="dark"] .lotto-footer {
@@ -201,6 +200,11 @@
   background: #2b4033;
   color: #c6e6d0;
   border-color: #7da68a;
+}
+:root[data-theme="dark"] .ball.bonus-ball {
+  background: #51462e;
+  border-color: #a18b59;
+  color: #f4e6c5;
 }
 :root[data-theme="dark"] .match-mark {
   background: #202020;
