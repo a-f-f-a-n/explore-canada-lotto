@@ -206,6 +206,13 @@
   border-color: #a18b59;
   color: #f4e6c5;
 }
+:root[data-theme="dark"] .result-row.jackpot-won {
+  outline-color: #79c6aa;
+}
+:root[data-theme="dark"] .result-row.gold-jackpot-won {
+  background: #362c17;
+  box-shadow: inset 4px 0 #e2b85a;
+}
 :root[data-theme="dark"] .match-mark {
   background: #202020;
 }

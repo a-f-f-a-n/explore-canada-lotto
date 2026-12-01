@@ -436,9 +436,22 @@
   column-gap: 9px;
   margin-top: 12px;
 }
-.classic-combination-section:has(#classic-hide-numbering:checked) ol {
-  list-style: none;
-  padding-inline-start: 0;
+.combination-sort {
+  max-width: 20rem;
+}
+#classic-patterns .pattern-card {
+  text-align: center;
+}
+#classic-patterns .chart-frame svg {
+  min-width: 0;
+  max-width: 440px;
+  margin-inline: auto;
+}
+.history-legend {
+  padding-inline-start: 1.25rem;
+}
+.history-legend li + li {
+  margin-top: 0.25rem;
 }
 .lotto-page .combination-card {
   padding: 18px;
@@ -621,6 +634,19 @@
   grid-template-columns: minmax(170px, 1fr) auto;
   gap: 16px;
   align-items: center;
+}
+.lotto-page #history .result-row {
+  padding-inline: 12px;
+}
+.lotto-page .result-row.jackpot-won {
+  border-radius: 8px;
+  outline: 2px solid #28775f;
+  outline-offset: -2px;
+}
+.lotto-page .result-row.gold-jackpot-won {
+  border-radius: 8px;
+  background: #fff2c7;
+  box-shadow: inset 4px 0 #a77718;
 }
 .draw-numbers {
   width: 299px;

@@ -35,7 +35,7 @@
         </button>
       </div>
     </header>
-    <main>
+    <main id="top">
       <section class="intro">
         <div>
           <p class="eyebrow">Lotto 6/49 · Classic draw</p>
@@ -49,23 +49,40 @@
         Past draws do not predict future results. This is a history explorer, not an official ticket
         validator.
       </p>
-      <p id="classic-status" role="status">Loading Classic draw archive…</p>
-      <button id="classic-retry" type="button" hidden>Retry loading</button>
+      <div id="data-state" role="status">
+        <span id="classic-status">Loading Classic draw archive…</span>
+        <button id="classic-retry" type="button" hidden>Retry loading</button>
+      </div>
       <div id="classic-content" hidden>
-        <nav class="section-nav" aria-label="On this page">
+        <section class="summary-grid" aria-label="Archive coverage">
+          <article>
+            <span>Latest included draw</span>
+            <strong id="classic-latest"></strong>
+          </article>
+          <article>
+            <span>Classic draws in archive</span>
+            <strong id="classic-count"></strong>
+          </article>
+        </section>
+        <nav class="section-nav" aria-label="Page sections">
           <a href="#checker">Check my numbers</a>
-          <a href="#statistics">Statistics</a>
+          <a href="#statistics">Classic draw statistics</a>
           <a href="#hit-miss">Hit or miss</a>
           <a href="#history">Draw history</a>
         </nav>
-        <section id="checker" class="lotto-panel">
-          <h2>Check my numbers</h2>
+        <section id="checker" class="lotto-panel" aria-labelledby="classic-checker-heading">
+          <p class="eyebrow">SEARCH THE FULL ARCHIVE</p>
+          <h2 id="classic-checker-heading">Have these numbers appeared before?</h2>
           <p>Enter six distinct numbers from 1 to 49. The bonus is shown for reference.</p>
           <form id="classic-check">
-            <div class="number-inputs" id="classic-numbers"></div>
+            <fieldset>
+              <legend>Your six numbers</legend>
+              <div class="number-inputs" id="classic-numbers"></div>
+              <button type="reset">Clear numbers</button>
+            </fieldset>
             <div class="checker-actions">
               <label class="field">
-                <span>Minimum matches</span>
+                <span>Minimum numbers matched</span>
                 <select id="classic-minimum">
                   <option value="6">6 (exact)</option>
                   <option value="5">5</option>
@@ -76,78 +93,124 @@
                 </select>
               </label>
               <button type="submit">Check numbers</button>
-              <button type="reset">Clear numbers</button>
             </div>
           </form>
           <p id="classic-match-status" role="status"></p>
           <div id="classic-matches"></div>
           <div id="classic-match-pages"></div>
         </section>
-        <section id="statistics" class="lotto-panel">
-          <h2>Classic draw statistics</h2>
-          <form id="classic-period" class="custom-dates">
-            <label>
-              From
-              <input type="date" id="classic-from" required />
+        <section id="statistics" class="lotto-panel" aria-labelledby="classic-stats-heading">
+          <div class="panel-heading">
+            <div>
+              <p class="eyebrow">CLASSIC MAIN NUMBERS ONLY</p>
+              <h2 id="classic-stats-heading">Explore the statistics</h2>
+            </div>
+            <span class="count-badge" id="classic-period-status" role="status"></span>
+          </div>
+          <form id="classic-period" class="period-controls">
+            <label class="field">
+              <span>Draw period</span>
+              <select id="classic-period-preset">
+                <option value="all">All Classic draws</option>
+                <option value="last20">Last 20 draws</option>
+                <option value="last50">Last 50 draws</option>
+                <option value="last100">Last 100 draws</option>
+                <option value="custom">Custom date range</option>
+              </select>
             </label>
-            <label>
-              To
-              <input type="date" id="classic-to" required />
-            </label>
-            <button type="submit">Apply dates</button>
-            <button type="reset">All dates</button>
+            <div class="custom-dates" id="classic-custom-dates" hidden>
+              <label class="field">
+                <span>From (inclusive)</span>
+                <input type="date" id="classic-from" required />
+              </label>
+              <label class="field">
+                <span>To (inclusive)</span>
+                <input type="date" id="classic-to" required />
+              </label>
+              <button type="submit">Apply dates</button>
+            </div>
           </form>
-          <p id="classic-period-status" role="status"></p>
-          <h3>Number frequency</h3>
-          <div id="classic-frequency-chart"></div>
-          <details>
-            <summary>Number frequency table</summary>
-            <div id="classic-frequency" class="table-scroll"></div>
-          </details>
+          <div class="panel-heading">
+            <h3>Number frequency</h3>
+            <div class="view-controls">
+              <label class="field">
+                <span>Sort numbers</span>
+                <select id="classic-frequency-sort">
+                  <option value="number">Number order</option>
+                  <option value="most">Most frequent</option>
+                  <option value="least">Least frequent</option>
+                </select>
+              </label>
+              <button type="button" id="classic-frequency-toggle" aria-pressed="false">
+                Show chart
+              </button>
+            </div>
+          </div>
+          <p class="muted">
+            Share of draws is the percentage of selected draws containing each main number.
+          </p>
+          <div id="classic-frequency-chart" hidden></div>
+          <div id="classic-frequency" class="table-scroll"></div>
           <div class="classic-combination-section">
             <h3>Numbers drawn together</h3>
-            <label>
-              <input type="checkbox" id="classic-hide-numbering" />
-              Hide numbering
+            <p class="muted">Up to 25 groups per category in the selected period.</p>
+            <label class="field combination-sort">
+              <span>Sort combinations</span>
+              <select id="classic-combination-sort">
+                <option value="frequency">Most frequent</option>
+                <option value="recent">Most recent appearance</option>
+              </select>
             </label>
             <div id="classic-combinations" class="combination-grid"></div>
           </div>
+          <h3>Classic draw patterns</h3>
+          <div id="classic-patterns" class="combination-grid"></div>
         </section>
         <section id="hit-miss" class="lotto-panel">
           <h2>Hit or miss</h2>
           <p>Latest 20 draws in the selected period. A dash marks a miss.</p>
           <div class="hit-matrix" id="classic-hit"></div>
         </section>
-        <section id="history" class="lotto-panel">
-          <h2>Classic draw history</h2>
-          <label class="field">
-            <span>Draw history range</span>
-            <select id="classic-history-limit">
-              <option value="10">Last 10</option>
-              <option value="20">Last 20</option>
-              <option value="50">Last 50</option>
-              <option value="100">Last 100</option>
-              <option value="all" selected>All</option>
-            </select>
-          </label>
-          <p>
-            <strong>Six grey circles</strong>
-            show the main winning numbers.
-            <strong>The gold-coloured circle</strong>
-            at the end shows the Classic bonus number, which counts toward some prize tiers. The
-            separate
-            <a href="https://www.olg.ca/en/lottery/play-lotto-649-encore/goldball.html">
-              Gold Ball Draw
-            </a>
-            uses a 10-digit ticket number.
-          </p>
+        <section id="history" class="lotto-panel" aria-labelledby="classic-history-heading">
+          <div class="panel-heading">
+            <div>
+              <p class="eyebrow">SELECTED STATISTICS PERIOD</p>
+              <h2 id="classic-history-heading">Classic draw history</h2>
+            </div>
+            <label class="field">
+              <span>Search date or number</span>
+              <input id="classic-history-search" type="search" placeholder="2026-11 or 23" />
+            </label>
+            <label class="field">
+              <span>Draw history range</span>
+              <select id="classic-history-limit">
+                <option value="10">Last 10</option>
+                <option value="20">Last 20</option>
+                <option value="50">Last 50</option>
+                <option value="100">Last 100</option>
+                <option value="all" selected>All</option>
+              </select>
+            </label>
+          </div>
+          <ul class="history-legend">
+            <li>
+              <strong>Six grey circles</strong>
+              show the main winning numbers.
+            </li>
+            <li>
+              <strong>The gold-coloured circle</strong>
+              shows the Classic bonus number.
+            </li>
+            <li>
+              The separate
+              <a href="https://www.olg.ca/en/lottery/play-lotto-649-encore/goldball.html">
+                Gold Ball Draw
+              </a>
+              uses a 10-digit ticket number.
+            </li>
+          </ul>
           <p class="muted">
             The limit applies to the selected date range. Prize details are shown where available.
-            Gold Ball jackpot amounts between published wins follow the
-            <a href="https://www.olg.ca/en/lottery/play-lotto-649-encore/goldball.html">
-              OLG jackpot rules
-            </a>
-            .
           </p>
           <div id="classic-history"></div>
           <div id="classic-history-pages"></div>

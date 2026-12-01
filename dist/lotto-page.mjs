@@ -2,7 +2,13 @@ import { validateSelection } from "./lotto-checker.mjs";
 import { createLottoLoader } from "./lotto-loader.mjs";
 import { createPeriodService, createPoolChecker, createLatestRequest } from "./lotto-runtime.mjs";
 import { deferSection, deferDisclosure } from "./lotto-lazy.mjs";
-import { paginate, historyRow, drawNumbers, limitHistory } from "./lotto-view.mjs";
+import {
+  paginate,
+  historyRow,
+  drawNumbers,
+  limitHistory,
+  renderCombinationCards,
+} from "./lotto-view.mjs";
 import { appearanceGaps, barChart, sumBuckets } from "./lotto-charts.mjs";
 import { setupAdvancedCharts } from "./lotto-advanced-page.mjs";
 const getElement = (id) => document.getElementById(id),
@@ -22,6 +28,7 @@ function init(data, main) {
   let draws = [],
     stats,
     historyPage = 1,
+    jackpotWinners = {},
     matchPage = 1,
     matches = null,
     detailNumber = null,
@@ -97,7 +104,7 @@ function init(data, main) {
       historyPage,
       (rows) =>
         rows.length
-          ? rows.map((r) => historyRow(r, formatDate(r.date))).join("")
+          ? rows.map((r) => historyRow(r, formatDate(r.date), jackpotWinners?.[r.date])).join("")
           : "<p>No main draws match this search in the selected period.</p>",
       (p) => {
         historyPage = p;
@@ -253,38 +260,7 @@ function init(data, main) {
       getElement("combinations").textContent = "";
       return;
     }
-    const stats = value;
-    getElement("combinations").innerHTML = [
-      ["pairs", "Common pairs"],
-      ["triplets", "Common triplets"],
-      ["quadruplets", "Common quadruplets"],
-      ["consecutivePairs", "Consecutive pairs"],
-      ["consecutiveTriplets", "Consecutive triplets"],
-      ["consecutiveQuadruplets", "Consecutive quadruplets"],
-    ]
-      .map(
-        ([key, title]) => /* HTML */ `
-          <article class="combination-card">
-            <h4>${title}</h4>
-            ${
-              stats[key]
-                .map(
-                  (r) => /* HTML */ `
-                    <div class="group-row">
-                      <span>
-                        ${r.numbers.join(" · ")}
-                        <small class="group-date">Last: ${formatDate(r.lastDate)}</small>
-                      </span>
-                      <span>${r.count} draws</span>
-                    </div>
-                  `,
-                )
-                .join("") || '<p class="muted">None observed for this date range.</p>'
-            }
-          </article>
-        `,
-      )
-      .join("");
+    getElement("combinations").innerHTML = renderCombinationCards(value, formatDate);
   }
   function renderPatterns(value) {
     const openPatterns = new Set(
@@ -595,6 +571,17 @@ function init(data, main) {
 
   bindCheckerControls();
   bindStatisticsControls();
+  deferSection(getElement("history"), async () => {
+    try {
+      const response = await fetch("./data/lotto-max-winners.json", { cache: "no-cache" });
+      if (!response.ok) return;
+      const results = await response.json();
+      jackpotWinners = results.winnersByDate;
+      if (stats) renderHistory();
+    } catch {
+      // Draw history can still be shown when the optional outcomes file is missing.
+    }
+  }).update(true);
   renderStats().then(() => {
     const anchor = location.hash.slice(1);
     if (["statistics", "checker", "history"].includes(anchor))

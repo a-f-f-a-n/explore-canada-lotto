@@ -13,7 +13,7 @@ export function appearanceGaps(input, number) {
       : null,
   }));
 }
-export function barChart(rows, { title, xLabel, yLabel, wide = false } = {}) {
+export function barChart(rows, { title, xLabel, yLabel, wide = false, maxXTicks } = {}) {
   if (!rows.length) return '<p class="muted">No observations in this period.</p>';
   const width = wide ? 1200 : 400,
     height = 270,
@@ -25,6 +25,12 @@ export function barChart(rows, { title, xLabel, yLabel, wide = false } = {}) {
   const max = Math.max(1, ...rows.map((r) => r.value)),
     ceiling = Math.max(1, Math.ceil(max / 4) * 4),
     step = (width - left - right) / rows.length;
+  const tickStride = maxXTicks
+    ? Math.ceil(rows.length / maxXTicks)
+    : rows.length <= 12 || wide
+      ? 1
+      : Math.ceil(rows.length / 10);
+  const plotCenter = left + (width - left - right) / 2;
   const ticks = Array.from({ length: 5 }, (_, i) => {
     const value = (ceiling * i) / 4,
       y = height - bottom - (value / ceiling) * plotHeight;
@@ -66,7 +72,7 @@ export function barChart(rows, { title, xLabel, yLabel, wide = false } = {}) {
                   ${r.value}
                 </text>
                 ${
-                  rows.length <= 12 || wide || i % Math.ceil(rows.length / 10) === 0
+                  i % tickStride === 0
                     ? /* HTML */ `
                         <text
                           x="${x + w / 2}"
@@ -83,7 +89,7 @@ export function barChart(rows, { title, xLabel, yLabel, wide = false } = {}) {
             `;
           })
           .join("")}
-        <text x="${(width + left) / 2}" y="${height - 9}" text-anchor="middle" class="chart-axis">
+        <text x="${plotCenter}" y="${height - 9}" text-anchor="middle" class="chart-axis">
           ${esc(xLabel)}
         </text>
       </svg>

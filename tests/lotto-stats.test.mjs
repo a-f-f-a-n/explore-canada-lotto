@@ -20,6 +20,22 @@ test("main frequencies, combinations and patterns reconcile", () => {
   assert.deepEqual(s.overlapDistribution, [{ value: 3, count: 1 }]);
   assert.deepEqual(s.oddEven, [{ value: 4, count: 2 }]);
 });
+test("combination recency ranks the full set before applying the result limit", () => {
+  const classic = [
+    { date: "2026-11-28", numbers: [21, 22, 23, 24, 25, 26] },
+    { date: "2026-11-21", numbers: [1, 2, 3, 4, 5, 6] },
+    { date: "2026-11-25", numbers: [1, 2, 3, 4, 5, 6] },
+  ];
+  const recent = api.calculateCombinationStatistics(classic, { limit: 25, sort: "recent" });
+  const frequent = api.calculateCombinationStatistics(classic, { limit: 25 });
+  for (const key of ["pairs", "triplets", "quadruplets"]) {
+    assert.equal(recent[key].length, 25);
+    assert.equal(recent[key][0].lastDate, "2026-11-28");
+    assert.equal(recent[key][0].count, 1);
+    assert.equal(frequent[key][0].lastDate, "2026-11-25");
+    assert.equal(frequent[key][0].count, 2);
+  }
+});
 test("eligible denominators and unavailable values respect rule eras", () => {
   assert.equal(typeof api.calculateStatistics, "function");
   const s = api.calculateStatistics([{ ...draws[0], date: "2018-01-05" }, draws[1]]);

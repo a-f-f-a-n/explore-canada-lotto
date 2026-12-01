@@ -45,15 +45,15 @@ function visitCombinations(numbers, size, visit, start = 0, prefix = []) {
   for (let i = start; i <= numbers.length - size + prefix.length; i++)
     visitCombinations(numbers, size, visit, i + 1, [...prefix, numbers[i]]);
 }
-function rank(rows) {
-  return topK(
-    rows,
-    15,
-    (a, b) =>
-      b.count - a.count ||
-      b.lastDate.localeCompare(a.lastDate) ||
-      a.numbers.reduce((difference, n, i) => difference || n - b.numbers[i], 0),
-  );
+function rank(rows, limit, sort) {
+  return topK(rows, limit, (a, b) => {
+    const frequency = b.count - a.count;
+    const recency = b.lastDate.localeCompare(a.lastDate);
+    return (
+      (sort === "recent" ? recency || frequency : frequency || recency) ||
+      a.numbers.reduce((difference, n, i) => difference || n - b.numbers[i], 0)
+    );
+  });
 }
 export function buildFrequencyIndex(draws) {
   const columns = Array.from({ length: 52 }, () => ({
@@ -126,10 +126,8 @@ export function createStatisticsEngine(records) {
     },
   };
 }
-export function calculateStatistics(input, precomputedFrequencies) {
-  const draws = input.filter((r) => r.pool === "main").sort((a, b) => a.date.localeCompare(b.date));
-  const frequencies = precomputedFrequencies || buildFrequencyIndex(draws).range(0, draws.length);
-  const result = { frequencies };
+export function calculateCombinationStatistics(draws, { limit = 15, sort = "frequency" } = {}) {
+  const result = {};
   for (const [size, name] of [
     [2, "Pairs"],
     [3, "Triplets"],
@@ -141,14 +139,30 @@ export function calculateStatistics(input, precomputedFrequencies) {
         const key = numbers.join(",");
         const row = map.get(key) || { numbers, count: 0, lastDate: null };
         row.count++;
-        row.lastDate = draw.date;
+        if (row.lastDate === null || draw.date > row.lastDate) row.lastDate = draw.date;
         map.set(key, row);
       });
-    result[name.toLowerCase()] = rank(map.values());
+    result[name.toLowerCase()] = rank(map.values(), limit, sort);
     result[`consecutive${name}`] = rank(
       [...map.values()].filter((r) => r.numbers.every((n, i) => !i || n === r.numbers[i - 1] + 1)),
+      limit,
+      sort,
     );
   }
+  return result;
+}
+
+export function calculateStatistics(
+  input,
+  precomputedFrequencies,
+  { includeCombinations = true } = {},
+) {
+  const draws = input.filter((r) => r.pool === "main").sort((a, b) => a.date.localeCompare(b.date));
+  const frequencies = precomputedFrequencies || buildFrequencyIndex(draws).range(0, draws.length);
+  const result = {
+    frequencies,
+    ...(includeCombinations ? calculateCombinationStatistics(draws) : {}),
+  };
   const histogram = (values) => {
     const counts = new Map();
     for (const v of values) counts.set(v, (counts.get(v) || 0) + 1);

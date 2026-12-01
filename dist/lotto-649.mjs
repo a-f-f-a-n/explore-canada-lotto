@@ -1,6 +1,12 @@
-import { barChart } from "./lotto-charts.mjs";
-import { calculateStatistics, validDate } from "./lotto-stats.mjs";
-import { drawNumbers, escapeHtml, limitHistory, paginate } from "./lotto-view.mjs";
+import { barChart, sumBuckets } from "./lotto-charts.mjs";
+import { calculateCombinationStatistics, calculateStatistics, validDate } from "./lotto-stats.mjs";
+import {
+  drawNumbers,
+  escapeHtml,
+  limitHistory,
+  paginate,
+  renderCombinationCards,
+} from "./lotto-view.mjs";
 
 const get = (id) => document.getElementById(`classic-${id}`);
 const dateLabel = new Intl.DateTimeFormat("en-CA", { dateStyle: "medium", timeZone: "UTC" });
@@ -14,6 +20,7 @@ const currency = new Intl.NumberFormat("en-CA", {
 let archive = [];
 let selectedDraws = [];
 let prizes = {};
+let frequencies = [];
 
 function isClassicDraw(draw) {
   if (!validDate(draw.date) || !Array.isArray(draw.numbers) || draw.numbers.length !== 6)
@@ -54,12 +61,18 @@ function historyPrizes(date) {
     <small>Gold Ball winning ticket number: ${code}</small>`;
 }
 
+function jackpotClasses(date) {
+  const { classic, gold } = prizes?.[date] ?? {};
+  const classicWon = Number.isSafeInteger(classic?.winners) && classic.winners > 0;
+  return `${classicWon ? " jackpot-won" : ""}${gold?.won === true ? " gold-jackpot-won" : ""}`;
+}
+
 function renderRows(items, results, pages, emptyMessage, page = 1) {
   const view = paginate(items, page);
   results.innerHTML = view.items
     .map(
       (draw) => `
-    <div class="result-row">
+    <div class="result-row${draw.matched ? "" : jackpotClasses(draw.date)}">
       <div class="result-meta"><strong>${escapeHtml(formatDate(draw.date))}</strong>
       ${draw.matched ? `<small>${draw.matched.length} of 6 matched</small>` : historyPrizes(draw.date)}</div>
       ${drawNumbers(draw.numbers, draw.bonus, draw.matched)}
@@ -90,50 +103,86 @@ function renderRows(items, results, pages, emptyMessage, page = 1) {
   }
 }
 
-function renderStatistics(draws) {
-  const frequencies = Array(50).fill(0);
-  for (const draw of draws) for (const number of draw.numbers) frequencies[number]++;
-  const chartRows = draws.length
-    ? numberRange.map((number) => ({ label: String(number), value: frequencies[number] }))
+function renderFrequency() {
+  const numbers = [...numberRange];
+  const sort = get("frequency-sort").value;
+  if (sort === "most") numbers.sort((a, b) => frequencies[b] - frequencies[a] || a - b);
+  if (sort === "least") numbers.sort((a, b) => frequencies[a] - frequencies[b] || a - b);
+  const chartRows = selectedDraws.length
+    ? numbers.map((number) => ({ label: String(number), value: frequencies[number] }))
     : [];
-  get("frequency-chart").innerHTML = barChart(chartRows, {
-    title: "Classic number frequency",
-    xLabel: "Number",
-    yLabel: "Draws",
-    wide: true,
-  });
-  get("frequency").innerHTML = draws.length
+  if (!get("frequency-chart").hidden) {
+    get("frequency-chart").innerHTML = barChart(chartRows, {
+      title: "Classic number frequency",
+      xLabel: "Number",
+      yLabel: "Draws",
+      wide: true,
+    });
+  }
+  get("frequency").innerHTML = selectedDraws.length
     ? `<table><caption>Classic number frequency</caption>
     <thead><tr><th scope="col">Number</th><th scope="col">Draws</th><th scope="col">Share of draws</th></tr></thead>
-    <tbody>${numberRange
+    <tbody>${numbers
       .map(
         (number) => `<tr><th scope="row">${number}</th><td>${frequencies[number]}</td>
-      <td>${((100 * frequencies[number]) / draws.length).toFixed(1)}%</td></tr>`,
+      <td>${((100 * frequencies[number]) / selectedDraws.length).toFixed(1)}%</td></tr>`,
       )
       .join("")}</tbody></table>`
     : "No draws in this date range.";
+}
+
+function renderCombinations() {
+  const stats = calculateCombinationStatistics(selectedDraws, {
+    limit: 25,
+    sort: get("combination-sort").value,
+  });
+  get("combinations").innerHTML = renderCombinationCards(stats, formatDate);
+}
+
+function renderStatistics(draws) {
+  frequencies = Array(50).fill(0);
+  for (const draw of draws) for (const number of draw.numbers) frequencies[number]++;
+  renderFrequency();
   const stats = calculateStatistics(
     draws.map((draw) => ({ ...draw, pool: "main" })),
     [],
+    { includeCombinations: false },
   );
-  get("combinations").innerHTML = [
-    ["pairs", "Pairs"],
-    ["triplets", "Triples"],
-    ["quadruplets", "Quadruples"],
-  ]
+  renderCombinations();
+  const histogram = (rows, detail) =>
+    rows.map(({ value, count }) => ({
+      label: String(value),
+      value: count,
+      detail: detail(value),
+    }));
+  const patterns = [
+    [
+      "Odd / even balance",
+      "Odd numbers in a draw",
+      histogram(stats.oddEven, (n) => `${n} odd · ${6 - n} even`),
+    ],
+    [
+      "Sum of six numbers",
+      "Start of each 10-point sum range",
+      sumBuckets(stats.sumDistribution).map((row) => ({
+        ...row,
+        tickLabel: row.label.split("–")[0],
+      })),
+      6,
+    ],
+    [
+      "Repeated from previous draw",
+      "Repeated main numbers",
+      histogram(stats.overlapDistribution, (n) => `${n} repeated`),
+    ],
+  ];
+  get("patterns").innerHTML = patterns
     .map(
-      ([key, label]) => `
-    <article class="combination-card"><h4>${label}</h4>${
-      stats[key].length
-        ? `<ol>${stats[key]
-            .slice(0, 10)
-            .map(
-              (group) => `
-      <li>${group.numbers.join(" · ")} <small>(${group.count} draws)</small></li>`,
-            )
-            .join("")}</ol>`
-        : "<p>None observed in this date range.</p>"
-    }</article>`,
+      ([title, xLabel, rows, maxXTicks]) => `
+    <article class="combination-card pattern-card">
+      <h4>${title}</h4>
+      ${barChart(rows, { title, xLabel, yLabel: "Draw count", maxXTicks })}
+    </article>`,
     )
     .join("");
 }
@@ -161,23 +210,38 @@ function renderHitMiss(draws) {
 }
 
 function renderHistory() {
+  const query = get("history-search").value.trim().toLowerCase();
+  const filtered = [...selectedDraws]
+    .reverse()
+    .filter(
+      (draw) =>
+        !query ||
+        (/^\d{1,2}$/.test(query)
+          ? draw.numbers.includes(Number(query))
+          : draw.date.includes(query) || formatDate(draw.date).toLowerCase().includes(query)),
+    );
   renderRows(
-    limitHistory([...selectedDraws].reverse(), get("history-limit").value),
+    limitHistory(filtered, get("history-limit").value),
     get("history"),
     get("history-pages"),
-    "No draws in this date range.",
+    "No Classic draws match this search in the selected period.",
   );
 }
 
 function renderPeriod() {
-  const from = get("from").value;
-  const to = get("to").value;
-  if (!validDate(from) || !validDate(to) || from > to) {
-    get("period-status").textContent =
-      "Choose a valid date range with the start on or before the end.";
-    return;
+  const preset = get("period-preset").value;
+  if (preset === "custom") {
+    const from = get("from").value;
+    const to = get("to").value;
+    if (!validDate(from) || !validDate(to) || from > to) {
+      get("period-status").textContent =
+        "Choose a valid date range with the start on or before the end.";
+      return;
+    }
+    selectedDraws = archive.filter((draw) => draw.date >= from && draw.date <= to);
+  } else {
+    selectedDraws = preset === "all" ? archive : archive.slice(-Number(preset.slice(4)));
   }
-  selectedDraws = archive.filter((draw) => draw.date >= from && draw.date <= to);
   get("period-status").textContent =
     `${selectedDraws.length.toLocaleString("en-CA")} Classic draws in this date range.`;
   renderStatistics(selectedDraws);
@@ -223,11 +287,25 @@ get("period").addEventListener("submit", (event) => {
   renderPeriod();
 });
 get("history-limit").addEventListener("change", renderHistory);
-get("period").addEventListener("reset", (event) => {
-  event.preventDefault();
-  get("from").value = archive[0].date;
-  get("to").value = archive.at(-1).date;
+get("history-search").addEventListener("input", renderHistory);
+get("combination-sort").addEventListener("change", renderCombinations);
+get("period-preset").addEventListener("change", () => {
+  const isCustom = get("period-preset").value === "custom";
+  get("custom-dates").hidden = !isCustom;
+  if (isCustom) {
+    get("from").focus();
+    return;
+  }
   renderPeriod();
+});
+get("frequency-sort").addEventListener("change", renderFrequency);
+get("frequency-toggle").addEventListener("click", () => {
+  const showChart = get("frequency-chart").hidden;
+  get("frequency-chart").hidden = !showChart;
+  get("frequency").hidden = showChart;
+  get("frequency-toggle").textContent = showChart ? "Show table" : "Show chart";
+  get("frequency-toggle").setAttribute("aria-pressed", String(showChart));
+  renderFrequency();
 });
 
 async function loadArchive() {
@@ -264,7 +342,12 @@ async function loadArchive() {
     renderPeriod();
     get("status").textContent =
       `${archive.length.toLocaleString("en-CA")} Classic draws · ${formatDate(archive[0].date)} to ${formatDate(archive.at(-1).date)}`;
+    get("latest").textContent = formatDate(archive.at(-1).date);
+    get("count").textContent = archive.length.toLocaleString("en-CA");
     get("content").hidden = false;
+    const section = location.hash.slice(1);
+    if (["checker", "statistics", "hit-miss", "history"].includes(section))
+      document.getElementById(section).scrollIntoView();
   } catch (error) {
     console.error(error);
     get("status").textContent = "The Classic draw archive could not be loaded.";
