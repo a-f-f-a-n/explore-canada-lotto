@@ -1,0 +1,73 @@
+name: Refresh lottery draws
+
+on:
+  schedule:
+    - cron: "0 3 * * 0,2-6"
+      timezone: "America/Toronto"
+  workflow_dispatch:
+    inputs:
+      dry_run:
+        description: Check all archives without writing or pushing changes
+        type: boolean
+        default: true
+
+concurrency:
+  group: lottery-draw-refresh
+  cancel-in-progress: false
+
+permissions:
+  contents: write
+
+jobs:
+  refresh:
+    runs-on: ubuntu-latest
+    timeout-minutes: 35
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          ref: main
+      - uses: actions/setup-node@v6
+        with:
+          node-version: 24
+          cache: npm
+      - run: npm ci
+      - run: npx playwright install --with-deps chromium
+      - name: Verify and rebuild the draw archives
+        id: draw-refresh
+        env:
+          MANUAL_RUN: ${{ github.event_name == 'workflow_dispatch' }}
+          DRY_RUN: ${{ github.event_name == 'workflow_dispatch' && inputs.dry_run }}
+        run: |
+          args=()
+          if [[ "$MANUAL_RUN" == "true" ]]; then args+=(--all-games); fi
+          if [[ "$DRY_RUN" == "true" ]]; then args+=(--dry-run); fi
+          node scripts/refresh-draws.mjs "${args[@]}"
+      - name: Test the updated archives
+        run: npm test
+      - name: Commit verified changes
+        if: github.event_name != 'workflow_dispatch' || !inputs.dry_run
+        run: |
+          git add -u -- dist/data
+          if ! git diff --cached --quiet -- dist/data/lotto-manifest.json; then
+            node --input-type=module -e '
+              import { readFileSync } from "node:fs";
+              const manifest = JSON.parse(readFileSync("dist/data/lotto-manifest.json", "utf8"));
+              for (const { path } of [...Object.values(manifest.pools), ...Object.values(manifest.summaries)]) {
+                if (!/^data\/lotto-[a-f0-9]{64}-[a-z0-9]+\.json$/.test(path)) throw Error("Unexpected shard path");
+                console.log("dist/" + path);
+              }' > "$RUNNER_TEMP/lotto-shards"
+            while IFS= read -r shard; do git add -f -- "$shard"; done < "$RUNNER_TEMP/lotto-shards"
+          fi
+          if git diff --cached --quiet; then
+            echo "No published draw changes."
+            exit 0
+          fi
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git commit -m 'Refresh verified lottery draw results'
+          git push origin HEAD:main
+      - name: Flag results that could not be verified
+        if: always() && steps.draw-refresh.outputs.incomplete == 'true'
+        run: |
+          echo "::error::One or more draws could not be verified. Other verified results were processed."
+          exit 1

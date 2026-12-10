@@ -4,6 +4,7 @@ import { deferSection } from "./lotto-lazy.mjs";
 import { calculateCombinationStatistics, calculateStatistics } from "./lotto-stats.mjs";
 import {
   drawNumbers,
+  escapeHtml,
   historyMatcher,
   limitHistory,
   paginate,
@@ -136,7 +137,8 @@ main.insertAdjacentHTML(
         <a href="https://lottizen.com">Lottizen</a> ·
         <a href="https://huggingface.co/datasets/lottizen/canada-lottery-draw-history">Canada Lottery Draw History</a>
         (<a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>, reformatted for this site) ·
-        <a href="https://lottery.ca/results/${id}/">Recent results cross-check</a>
+        <a href="https://lottocan.net/${id}/past-results">Canada Lotto Results</a>
+        ${earlyBird || id === "ontario-49" ? ` · <a href="https://www.calotteries.com/${id}">CAlotteries</a>` : ""}
         ${id === "daily-grand" ? ' · <a href="https://www.wclc.com/display-on/display-on-downloads/daily-grand-since-inception.htm?channel=print">WCLC since-inception archive</a>' : ""}
         ${id === "ontario-49" ? ' · <a href="https://www.lotterycanada.com/ontario-49">Lottery Canada archive</a>' : ""}</p>
     </section>
@@ -168,6 +170,12 @@ function historyDetails(draw) {
         : "";
   return `
     ${jackpot ? `<small>Jackpot: ${jackpot}${outcome}</small>` : ""}
+    ${grandMaximum && draw.topPrize ? `<small>Top prize: ${escapeHtml(draw.topPrize)}${outcome}</small>` : ""}
+    ${
+      grandMaximum && draw.secondPrize && Number.isSafeInteger(draw.secondPrizeWinners)
+        ? `<small>Second prize: ${escapeHtml(draw.secondPrize)} · ${draw.secondPrizeWinners} winning ${draw.secondPrizeWinners === 1 ? "ticket" : "tickets"}</small>`
+        : ""
+    }
     ${draw.earlyBird ? `<small>Early Bird: ${draw.earlyBird.join(" · ")}</small>` : ""}
   `;
 }

@@ -55,7 +55,7 @@ function init(data, main) {
       .filter((r) => r.pool === "main")
       .map((r) => r.date)
       .sort()[0],
-  )}–${formatDate(data.lastDraw)}. Source data retrieved ${formatDate(data.retrievedAt)}. The archive is a local snapshot; new draws appear after a data rebuild, not automatically.`;
+  )}–${formatDate(data.lastDraw)}. Source data retrieved ${formatDate(data.retrievedAt)}. New draws appear after verification and publication.`;
   getElement("to").value = data.lastDraw;
   getElement("number-inputs").innerHTML = Array.from(
     { length: 7 },
