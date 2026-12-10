@@ -2,15 +2,18 @@ import { validateSelection } from "./lotto-checker.mjs";
 import { createLottoLoader } from "./lotto-loader.mjs";
 import { createPeriodService, createPoolChecker, createLatestRequest } from "./lotto-runtime.mjs";
 import { deferSection, deferDisclosure } from "./lotto-lazy.mjs";
+import { calculateCombinationStatistics, eraMaximum, selectMainDraws } from "./lotto-stats.mjs";
 import {
   paginate,
   historyRow,
   drawNumbers,
   limitHistory,
+  historyMatcher,
   renderCombinationCards,
 } from "./lotto-view.mjs";
 import { appearanceGaps, barChart, sumBuckets } from "./lotto-charts.mjs";
 import { setupAdvancedCharts } from "./lotto-advanced-page.mjs";
+import { setupExtraHitChart } from "./lotto-extra-hit-page.mjs";
 const getElement = (id) => document.getElementById(id),
   poolLabels = { main: "Main draw", maxmillions: "Maxmillions", maxplus: "Max Plus" };
 const formatNumber = (n) => n.toLocaleString("en-CA"),
@@ -25,6 +28,9 @@ const loader = createLottoLoader(),
   checker = createPoolChecker(loader);
 function init(data, main) {
   const records = main.records;
+  const mainArchive = selectMainDraws(records, { period: "all" });
+  const newestFirst = [...mainArchive].reverse();
+  const combinationsByPeriod = new Map();
   let draws = [],
     stats,
     historyPage = 1,
@@ -37,6 +43,7 @@ function init(data, main) {
   const periodRequest = createLatestRequest(),
     checkerRequest = createLatestRequest();
   const updateAdvanced = setupAdvancedCharts(getElement("advanced-charts"), records, main.overlays);
+  const updateExtraHits = setupExtraHitChart(getElement("extra-hit-chart"), loader);
   getElement("data-state").hidden = true;
   getElement("lotto-content").hidden = false;
   getElement("latest-draw").textContent = formatDate(data.lastDraw);
@@ -87,17 +94,9 @@ function init(data, main) {
     container.querySelector("[data-page=next]").onclick = () => onPage(p.page + 1);
   }
   function renderHistory() {
-    const query = getElement("history-search").value.trim();
-    const filtered = [...draws]
-      .reverse()
-      .filter(
-        (r) =>
-          !query ||
-          (/^\d{1,2}$/.test(query)
-            ? r.numbers.includes(Number(query))
-            : r.date.includes(query) ||
-              formatDate(r.date).toLowerCase().includes(query.toLowerCase())),
-      );
+    const filtered = newestFirst.filter(
+      historyMatcher(getElement("history-search").value, formatDate),
+    );
     renderPaginated(
       getElement("history-results"),
       limitHistory(filtered, getElement("history-limit").value),
@@ -105,7 +104,7 @@ function init(data, main) {
       (rows) =>
         rows.length
           ? rows.map((r) => historyRow(r, formatDate(r.date), jackpotWinners?.[r.date])).join("")
-          : "<p>No main draws match this search in the selected period.</p>",
+          : "<p>No main draws match this search.</p>",
       (p) => {
         historyPage = p;
         renderHistory();
@@ -255,12 +254,36 @@ function init(data, main) {
           };
       });
   }
-  function renderCombinations(value) {
-    if (!value) {
+  function renderCombinations(periodStats) {
+    const period = getElement("combination-period").value;
+    let combinationStats = periodStats;
+    let combinationDraws = draws;
+    if (period !== "selected") {
+      if (!combinationsByPeriod.has(period)) {
+        const maxima = period.split(",").map(Number);
+        const selected =
+          period === "all"
+            ? mainArchive
+            : mainArchive.filter((draw) => maxima.includes(eraMaximum(draw.date)));
+        combinationsByPeriod.set(period, {
+          draws: selected,
+          stats: calculateCombinationStatistics(selected),
+        });
+      }
+      const selection = combinationsByPeriod.get(period);
+      combinationStats = selection.stats;
+      combinationDraws = selection.draws;
+    }
+    if (!combinationStats) {
       getElement("combinations").textContent = "";
       return;
     }
-    getElement("combinations").innerHTML = renderCombinationCards(value, formatDate);
+    renderCombinationCards(
+      getElement("combinations"),
+      combinationStats,
+      combinationDraws,
+      formatDate,
+    );
   }
   function renderPatterns(value) {
     const openPatterns = new Set(
@@ -363,7 +386,7 @@ function init(data, main) {
     getElement("period-count").textContent = "Loading…";
     draws = [];
     stats = null;
-    getElement("history-results").textContent = "Loading selected draws…";
+    updateExtraHits(draws);
     return periodRequest.run(
       () => periodService.get(filter),
       (result) => {
@@ -375,13 +398,12 @@ function init(data, main) {
           (draws.length
             ? `${formatDate(draws[0].date)}–${formatDate(draws.at(-1).date)} · Bonuses and extra draws excluded.`
             : "No main draws in this period.") + (result.notice ? " " + result.notice : "");
-        historyPage = 1;
         detailNumber = null;
         renderDetail();
-        renderHistory();
         combinationsLazy.update(draws.length ? stats : null);
         patternsLazy.update(draws.length ? stats : null);
         updateAdvanced(draws);
+        updateExtraHits(draws);
         if (!draws.length) return;
         const eligible = stats.frequencies.filter((r) => r.eligibleDraws);
         const most = [...eligible]
@@ -418,9 +440,9 @@ function init(data, main) {
         combinationsLazy.update(null);
         patternsLazy.update(null);
         updateAdvanced(draws);
+        updateExtraHits(draws);
         detailNumber = null;
         renderDetail();
-        renderHistory();
         getElement("period-count").textContent = "Statistics unavailable";
         getElement("period-description").textContent = "";
       },
@@ -547,7 +569,6 @@ function init(data, main) {
         getElement("stats-body").hidden = true;
         draws = [];
         stats = null;
-        getElement("history-results").textContent = "Apply dates to view this range.";
         getElement("period-description").textContent = "Apply dates to view this range.";
       };
     getElement("frequency-sort").onchange = () => {
@@ -559,6 +580,7 @@ function init(data, main) {
     };
     getElement("history-search").oninput = resetHistoryPage;
     getElement("history-limit").onchange = resetHistoryPage;
+    getElement("combination-period").onchange = () => combinationsLazy.ensure();
     getElement("frequency-toggle").onclick = () => {
       const chart = getElement("frequency-chart").hidden;
       getElement("frequency-chart").hidden = !chart;
@@ -571,20 +593,21 @@ function init(data, main) {
 
   bindCheckerControls();
   bindStatisticsControls();
+  renderHistory();
   deferSection(getElement("history"), async () => {
     try {
       const response = await fetch("./data/lotto-max-winners.json", { cache: "no-cache" });
       if (!response.ok) return;
       const results = await response.json();
       jackpotWinners = results.winnersByDate;
-      if (stats) renderHistory();
+      renderHistory();
     } catch {
       // Draw history can still be shown when the optional outcomes file is missing.
     }
   }).update(true);
   renderStats().then(() => {
     const anchor = location.hash.slice(1);
-    if (["statistics", "checker", "history"].includes(anchor))
+    if (["statistics", "checker", "extra-hit-chart", "history"].includes(anchor))
       getElement(anchor).scrollIntoView({ block: "start", behavior: "instant" });
   });
   clearMatches();

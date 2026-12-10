@@ -136,7 +136,7 @@ function renderCombinations() {
     limit: 25,
     sort: get("combination-sort").value,
   });
-  get("combinations").innerHTML = renderCombinationCards(stats, formatDate);
+  renderCombinationCards(get("combinations"), stats, selectedDraws, formatDate);
 }
 
 function renderStatistics(draws) {

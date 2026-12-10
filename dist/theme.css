@@ -21,13 +21,8 @@
   --chart-grid: #3c3c3c;
   --accent: #8cb8df;
 }
-.header-inner {
-  flex-wrap: wrap;
-  padding-block: 12px;
-  gap: 14px;
-}
-.theme-toggle {
-  width: auto;
+.site-header .theme-toggle {
+  width: 8rem;
   min-height: 44px;
   padding: 9px 14px;
   border: 1px solid #ffffff65;
@@ -39,36 +34,132 @@
   cursor: pointer;
   white-space: nowrap;
 }
+
+/* The two palettes share the same dimensions, spacing, and typography. */
+:root .filters,
+:root .game-card,
+:root .source-panel {
+  border-radius: 8px;
+}
+:root .filters,
+:root .source-panel {
+  border: 1px solid var(--line);
+}
+:root .game-card {
+  box-shadow: none;
+}
+:root input,
+:root select,
+:root .section-nav a,
+:root .lotto-page main button,
+:root .pool-controls label,
+:root .pill,
+:root .prize-highlight,
+:root .info-note,
+:root .quick-sorts button,
+:root .detail-controls button {
+  border-radius: 5px;
+}
+:root .lotto-panel,
+:root .combination-card {
+  background: transparent;
+  border: 0;
+  border-top: 1px solid var(--line);
+  border-radius: 0;
+}
+:root .lotto-panel {
+  padding: 28px 0;
+}
+:root .combination-card {
+  padding: 18px 0;
+}
+:root .count-badge {
+  border-radius: 4px;
+  font-size: 0.9rem;
+  font-weight: 600;
+}
+:root .mini-grid > article,
+:root .summary-grid article {
+  background: transparent;
+  border: 0;
+  border-radius: 0;
+}
+:root .mini-grid > article {
+  border-left: 1px solid var(--line);
+  padding: 12px 18px;
+}
+:root .summary-grid article {
+  border-left: 2px solid var(--line);
+  box-shadow: none;
+}
+:root .mini-grid strong {
+  font-size: 1.2rem;
+  font-weight: 650;
+}
+:root .summary-grid strong {
+  font-weight: 650;
+}
+:root .number-detail {
+  border-left: 2px solid #6d8da8;
+}
+:root .number-detail,
+:root .date-list .appearance-date,
+:root .gap-badge {
+  border-radius: 4px;
+}
+:root .lotto-page th {
+  font-weight: 600;
+}
+:root .eyebrow,
+:root .filters .eyebrow {
+  font-weight: 600;
+  letter-spacing: 0.055em;
+}
+:root .chart-frame {
+  background: transparent;
+  border: 0;
+  border-radius: 0;
+  padding: 10px 0 0;
+}
+:root .chart-grid {
+  stroke-dasharray: none;
+  opacity: 0.65;
+}
+:root .chart-axis {
+  font-weight: 500;
+}
+:root .chart-bar {
+  rx: 0;
+}
+:root .chart-help {
+  min-height: 0;
+  margin: 10px 0;
+}
+
 :root[data-theme="dark"] .site-header {
   background: #202020;
-  border-top-width: 2px;
-  border-bottom: 1px solid var(--line);
+  border-bottom-color: var(--line);
 }
 :root[data-theme="dark"] .brand-mark {
   color: #202020;
 }
-:root[data-theme="dark"] .brand small,
-:root[data-theme="dark"] .source-status p {
+:root[data-theme="dark"] .brand small {
   color: var(--muted);
 }
 :root[data-theme="dark"] .filters {
   background: var(--paper);
-  border: 1px solid var(--line);
-  border-radius: 8px;
 }
 :root[data-theme="dark"] input,
 :root[data-theme="dark"] select {
   color: var(--ink);
   background: #1a1a1a;
   border-color: #666;
-  border-radius: 5px;
 }
 :root[data-theme="dark"] input::placeholder {
   color: #ababaa;
 }
 :root[data-theme="dark"] .site-nav a {
   color: #ccc;
-  border-radius: 4px;
 }
 :root[data-theme="dark"] .site-nav a[aria-current="page"] {
   background: #303030;
@@ -108,13 +199,6 @@
   background: #2b2b2b;
   color: var(--ink);
 }
-:root[data-theme="dark"] .lotto-panel {
-  background: transparent;
-  border: 0;
-  border-top: 1px solid var(--line);
-  border-radius: 0;
-  padding: 28px 0;
-}
 :root[data-theme="dark"] .lotto-notice {
   background: #211f19;
   color: #d2c9b3;
@@ -123,20 +207,9 @@
 :root[data-theme="dark"] .count-badge {
   background: #292929;
   color: var(--muted);
-  border-radius: 4px;
-  font-size: 0.9rem;
-  font-weight: 600;
-}
-:root[data-theme="dark"] .mini-grid > article {
-  background: transparent;
-  border-left: 1px solid var(--line);
-  border-radius: 0;
-  padding: 12px 18px;
 }
 :root[data-theme="dark"] .mini-grid strong {
   color: var(--ink);
-  font-size: 1.2rem;
-  font-weight: 650;
 }
 :root[data-theme="dark"] .provenance a,
 :root[data-theme="dark"] .game-actions a {
@@ -144,15 +217,12 @@
 }
 :root[data-theme="dark"] .number-detail {
   background: var(--paper);
-  border-left: 2px solid #6d8da8;
-  border-radius: 4px;
 }
 :root[data-theme="dark"] .section-nav a,
 :root[data-theme="dark"] .lotto-page button {
   color: var(--ink);
   background: #282828;
   border-color: #656565;
-  border-radius: 5px;
 }
 :root[data-theme="dark"] .lotto-page button:hover {
   background: #343434;
@@ -162,12 +232,10 @@
   color: #fff;
   border-color: #7295af;
 }
-:root[data-theme="dark"] .theme-toggle,
-:root[data-theme="dark"] .lotto-page .theme-toggle {
+:root[data-theme="dark"] .site-header .theme-toggle {
   background: transparent;
   border-color: #737373;
   color: var(--ink);
-  border-radius: 5px;
 }
 :root[data-theme="dark"] .muted,
 :root[data-theme="dark"] .group-date,
@@ -186,7 +254,6 @@
 :root[data-theme="dark"] .lotto-page th {
   background: #292929;
   color: #c5c5c2;
-  font-weight: 600;
 }
 :root[data-theme="dark"] .lotto-page tbody tr:hover {
   background: #252525;
@@ -225,64 +292,44 @@
 :root[data-theme="dark"] .date-list .appearance-date {
   background: #252525;
   border-color: #505050;
-  border-radius: 4px;
 }
 :root[data-theme="dark"] .gap-badge {
   background: transparent;
   color: #bdbdb9;
   border-color: #5c5c5c;
-  border-radius: 4px;
 }
 
-/* A restrained, data-first dark layout. Light mode keeps its existing styling. */
-:root[data-theme="dark"] h1 {
-  color: var(--ink);
+/* Keep heading metrics consistent when the colour theme changes. */
+:root h1,
+:root .intro h1 {
   font-size: clamp(2.15rem, 3.3vw, 3.2rem);
   line-height: 1.08;
   letter-spacing: -0.025em;
 }
-:root[data-theme="dark"] .eyebrow,
-:root[data-theme="dark"] .filters .eyebrow {
-  color: var(--muted);
-  font-weight: 600;
-  letter-spacing: 0.055em;
-}
-:root[data-theme="dark"] .lotto-page h2 {
+:root .lotto-page h2 {
   font-size: 1.55rem;
   letter-spacing: -0.015em;
 }
-:root[data-theme="dark"] .lotto-page h3 {
+:root .lotto-page h3 {
   font-size: 1.15rem;
   font-weight: 650;
 }
-:root[data-theme="dark"] .summary-grid article {
-  background: transparent;
-  border: 0;
-  border-left: 2px solid var(--line);
-  border-radius: 0;
-  box-shadow: none;
+:root .combination-card h4 {
+  font-weight: 650;
+}
+
+:root[data-theme="dark"] h1 {
+  color: var(--ink);
+}
+:root[data-theme="dark"] .eyebrow,
+:root[data-theme="dark"] .filters .eyebrow {
+  color: var(--muted);
 }
 :root[data-theme="dark"] .summary-grid strong {
   color: var(--ink);
-  font-weight: 650;
-}
-:root[data-theme="dark"] .game-card {
-  border-radius: 8px;
-  box-shadow: none;
-}
-:root[data-theme="dark"] .pill,
-:root[data-theme="dark"] .prize-highlight,
-:root[data-theme="dark"] .info-note {
-  border-radius: 5px;
-}
-:root[data-theme="dark"] .quick-sorts button,
-:root[data-theme="dark"] .detail-controls button {
-  border-radius: 5px;
 }
 :root[data-theme="dark"] .source-panel {
   background: #202020;
-  border: 1px solid var(--line);
-  border-radius: 8px;
 }
 :root[data-theme="dark"] .source-panel .eyebrow,
 :root[data-theme="dark"] .source-panel > p {
@@ -292,48 +339,19 @@
 :root[data-theme="dark"] .info-note p {
   color: #bdbdb9;
 }
-:root[data-theme="dark"] .combination-card {
-  background: transparent;
-  border: 0;
-  border-top: 1px solid var(--line);
-  border-radius: 0;
-  padding: 18px 0;
-}
 :root[data-theme="dark"] .combination-card h4 {
   color: var(--ink);
-  font-weight: 650;
 }
 :root[data-theme="dark"] .pool-controls label {
   background: #202020;
-  border-radius: 5px;
   border-color: #656565;
 }
 :root[data-theme="dark"] input[type="checkbox"] {
   accent-color: #719bbd;
 }
-:root[data-theme="dark"] .chart-frame {
-  background: transparent;
-  border: 0;
-  border-radius: 0;
-  padding: 10px 0 0;
-}
-:root[data-theme="dark"] .chart-grid {
-  stroke-dasharray: none;
-  opacity: 0.65;
-}
-:root[data-theme="dark"] .chart-axis {
-  font-weight: 500;
-}
-:root[data-theme="dark"] .chart-bar {
-  rx: 0;
-}
 :root[data-theme="dark"] .chart-column:hover .chart-bar,
 :root[data-theme="dark"] .chart-column:focus .chart-bar {
   fill: #9bc0dc;
-}
-:root[data-theme="dark"] .chart-help {
-  min-height: 0;
-  margin: 10px 0;
 }
 @media (prefers-reduced-motion: reduce) {
   *,

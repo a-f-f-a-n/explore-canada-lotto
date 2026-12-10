@@ -1,19 +1,3 @@
-.site-nav {
-  display: flex;
-  gap: 8px;
-  flex-wrap: wrap;
-}
-.site-nav a {
-  padding: 10px 14px;
-  border-radius: 8px;
-  color: inherit;
-  text-decoration: none;
-  font-weight: 650;
-}
-.site-nav a[aria-current="page"] {
-  background: #e7eef6;
-  color: #073763;
-}
 .lotto-page main {
   max-width: 1240px;
   margin: auto;
@@ -81,7 +65,7 @@
   flex: 1;
   max-width: 540px;
 }
-.lotto-page button {
+.lotto-page main button {
   padding: 11px 16px;
   border: 1px solid #bccbda;
   border-radius: 8px;
@@ -92,7 +76,7 @@
   cursor: pointer;
   min-height: 44px;
 }
-.lotto-page button:hover {
+.lotto-page main button:hover {
   background: #e1ebf5;
 }
 .lotto-page button:disabled {
@@ -323,10 +307,6 @@
   font-size: 1.6rem;
 }
 @media (max-width: 780px) {
-  .site-header .header-inner {
-    flex-wrap: wrap;
-    gap: 14px;
-  }
   .lotto-page main {
     padding: 0 14px;
   }
@@ -398,6 +378,10 @@
 }
 
 /* Compact records; do not stretch short values across an entire wide card. */
+.lotto-page #frequency-table {
+  width: fit-content;
+  max-width: 100%;
+}
 .lotto-page main {
   max-width: 1440px;
   padding-top: 38px;
@@ -423,9 +407,58 @@
   align-items: start;
   padding: 7px 0;
 }
-.lotto-page .group-row > span:last-child {
+.lotto-page .group-count {
   font-weight: 650;
   font-variant-numeric: tabular-nums;
+}
+.lotto-page .combination-card .group-row {
+  grid-template-columns: minmax(0, 145px) max-content 1fr;
+  align-items: center;
+  cursor: pointer;
+  list-style: none;
+  min-height: 44px;
+}
+.group-row::-webkit-details-marker {
+  display: none;
+}
+.group-toggle {
+  justify-self: end;
+  color: var(--navy-2);
+  font-size: 1.3rem;
+  line-height: 1;
+  padding-inline: 8px;
+}
+.group-toggle::before {
+  content: "+";
+}
+.group-appearances[open] .group-toggle::before {
+  content: "−";
+}
+.group-dates {
+  margin-block: 6px 12px;
+  padding: 10px 12px;
+  border: 1px solid var(--line);
+  border-radius: 5px;
+  background: var(--paper);
+}
+.group-dates.is-scrollable {
+  max-height: 19rem;
+  overflow-y: auto;
+  scrollbar-gutter: stable;
+}
+.group-dates ol {
+  display: grid;
+  gap: 8px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.group-dates time {
+  font-weight: 650;
+}
+.group-dates small {
+  display: block;
+  color: var(--muted);
 }
 .lotto-page .combination-grid {
   grid-template-columns: repeat(3, minmax(0, 1fr));
@@ -702,4 +735,32 @@
   .lotto-page .summary-grid {
     grid-template-columns: 1fr;
   }
+}
+
+.lotto-page [data-draw-game] {
+  --draw-ball-count: 7;
+}
+.lotto-page [data-draw-game="daily-grand"] {
+  --draw-ball-count: 6;
+}
+.lotto-page [data-draw-game] .draw-numbers .balls.has-bonus {
+  width: auto;
+  grid-template-columns: repeat(var(--draw-ball-count), minmax(0, 33px));
+}
+.draw-grand-filter {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+.draw-grand-filter input {
+  width: 20px;
+  height: 20px;
+  min-height: 0;
+}
+.lotto-page #draw-frequency:has(table) {
+  width: fit-content;
+  max-width: 100%;
+}
+.lotto-page #draw-frequency td {
+  text-align: right;
 }

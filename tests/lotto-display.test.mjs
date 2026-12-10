@@ -33,3 +33,17 @@ test("history row includes formatted jackpot and separates seven numbers from bo
     /&lt;unsafe&gt;/,
   );
 });
+
+test("bonus is an adjacent, separately labelled ball and never receives a main-match mark", async () => {
+  const { drawNumbers } = await import("../dist/lotto-view.mjs");
+  const html = drawNumbers([6, 10, 13, 22, 23, 43, 49], 17, [6, 17]);
+  assert.ok(
+    html.includes('class="ball bonus-ball"'),
+    "Bonus should use the same circular ball markup",
+  );
+  assert.ok(html.includes('aria-label="Bonus: 17"'));
+  assert.equal((html.match(/class="ball matched"/g) || []).length, 1);
+  assert.ok(!html.includes("bonus-ball matched"));
+  assert.ok(!drawNumbers([1, 2, 3, 4, 5, 6, 7], null).includes("bonus-ball"));
+  assert.ok(!drawNumbers([1, 2, 3, 4, 5, 6, 7], undefined).includes("bonus-ball"));
+});

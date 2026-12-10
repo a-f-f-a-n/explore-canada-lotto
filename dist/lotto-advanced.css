@@ -23,7 +23,6 @@
 .advanced-plot {
   overflow-x: auto;
   border: 1px solid var(--line);
-  border-radius: 6px;
 }
 .advanced-plot svg {
   display: block;
@@ -45,14 +44,6 @@
   stroke: var(--chart-bar, #719bbd);
   stroke-width: 2.5;
   pointer-events: none;
-}
-.millions-line {
-  stroke: #a680c4;
-  stroke-dasharray: 7 4;
-}
-.plus-line {
-  stroke: #72a78b;
-  stroke-dasharray: 3 3;
 }
 .main-point {
   fill: var(--chart-bar, #719bbd);
@@ -80,6 +71,11 @@
   padding: 12px 0;
   min-height: 54px;
 }
+#bell-detail,
+#jackpot-detail {
+  font-size: 1.125rem;
+  text-align: center;
+}
 .advanced-legend {
   display: flex;
   gap: 18px;
@@ -88,12 +84,6 @@
 }
 .legend-main {
   color: var(--chart-bar, #719bbd);
-}
-.legend-millions {
-  color: #a680c4;
-}
-.legend-plus {
-  color: #72a78b;
 }
 .legend-sum {
   color: #a08036;
@@ -155,6 +145,30 @@
 .pinned-row > :first-child {
   box-shadow: inset 3px 0 #719bbd;
 }
+.hit-matrix .miss-heading {
+  width: 1%;
+}
+.hit-matrix .sticky-pin > * {
+  position: sticky;
+  top: var(--pin-top);
+  background-color: var(--paper);
+  z-index: 1;
+}
+.hit-matrix .sticky-pin > .hit-cell {
+  background-color: #d9e9f3;
+}
+[data-theme="dark"] .hit-matrix .sticky-pin > .hit-cell {
+  background-color: #293e4f;
+}
+.bell-axis,
+.bell-axis-break {
+  fill: none;
+  stroke: var(--line);
+}
+.bell-axis-break {
+  stroke: currentColor;
+  stroke-width: 1.5;
+}
 .observed-bar {
   fill: #8da1b0;
   opacity: 0.8;
@@ -184,9 +198,6 @@
   background: #293e4f;
   color: #dbe8f1;
 }
-[data-theme="dark"] .advanced-plot {
-  border-radius: 0;
-}
 [data-theme="dark"] .highlight-sum-line {
   stroke: #e2c582;
 }
@@ -203,4 +214,248 @@
   .advanced-controls input[type="date"] {
     max-width: 165px;
   }
+}
+
+/* Extra pools: dates across columns, percentage-shaded balls with occurrence badges. */
+.extra-pool-switch {
+  display: inline-flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin-block: 8px;
+}
+.extra-view-controls {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+.extra-hit-matrix.is-full-height {
+  max-height: none;
+}
+.extra-hit-matrix .extra-gap-heading {
+  min-width: 64px;
+  white-space: nowrap;
+}
+.extra-gap-heading button {
+  min-width: 0;
+  max-width: none;
+  writing-mode: inherit;
+  white-space: nowrap;
+  line-height: 1.4;
+}
+.extra-gap-heading small {
+  display: block;
+  font-weight: 400;
+  color: var(--muted);
+}
+.extra-hit-matrix .extra-gap-cell {
+  background: var(--canvas);
+  border-inline: 1px dashed var(--line);
+}
+#extra-hit-chart:fullscreen {
+  width: 100%;
+  height: 100%;
+  max-width: none;
+  margin: 0;
+  padding: clamp(16px, 3vw, 40px);
+  overflow: auto;
+  background: var(--canvas);
+  color: var(--ink);
+}
+#extra-hit-chart:fullscreen > .panel-heading {
+  position: sticky;
+  top: 0;
+  z-index: 10;
+  padding-block: 12px;
+  background: var(--canvas);
+  border-bottom: 1px solid var(--line);
+}
+.extra-pool-switch button {
+  padding: 10px 18px;
+  border: 1px solid var(--line);
+  border-radius: 5px;
+  background: var(--paper);
+  color: var(--ink);
+  cursor: pointer;
+}
+.extra-pool-switch button[aria-pressed="true"] {
+  background: var(--ink);
+  color: var(--paper);
+  border-color: var(--ink);
+}
+:root[data-theme="dark"] .lotto-page .extra-pool-switch button[aria-pressed="true"] {
+  background: var(--ink);
+  color: var(--paper);
+  border-color: var(--ink);
+}
+:root[data-theme="dark"] .lotto-page .extra-date-cell {
+  background: transparent;
+}
+:root[data-theme="dark"] .lotto-page .extra-date-cell:hover {
+  background: var(--blue-soft);
+}
+.extra-hit-legend {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 12px 24px;
+  font-size: 0.87rem;
+}
+.extra-hit-legend > span {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+}
+.extra-legend-circle {
+  width: 22px;
+  height: 22px;
+  border-radius: 50%;
+  background: #cddce6;
+  border: 1px solid #7794a8;
+}
+.extra-shade-key > span {
+  width: 70px;
+  height: 12px;
+  background: linear-gradient(
+    to right,
+    #e6edf2 20%,
+    #cddce6 20% 40%,
+    #a9c2d3 40% 60%,
+    #6f97b1 60% 80%,
+    #315c78 80%
+  );
+  border: 1px solid #7794a8;
+}
+.extra-hit-matrix caption {
+  text-align: left;
+  padding: 12px;
+  color: var(--muted);
+  background: var(--paper);
+}
+.extra-hit-matrix {
+  --extra-count-height: 36px;
+}
+.extra-hit-matrix .extra-count-row th {
+  height: var(--extra-count-height);
+  writing-mode: horizontal-tb;
+  font-size: 0.76rem;
+  text-transform: none;
+  letter-spacing: normal;
+}
+.extra-hit-matrix .extra-count-row .extra-number-heading {
+  height: auto;
+}
+.extra-hit-matrix .extra-date-row th {
+  top: var(--extra-count-height);
+}
+.extra-hit-matrix .extra-date-row > :first-child {
+  /* Only the number column is sticky horizontally; dates scroll beneath it. */
+  left: auto;
+  z-index: 3;
+}
+.extra-hit-matrix th,
+.extra-hit-matrix td {
+  min-width: 64px;
+  padding: 8px 6px;
+}
+.extra-hit-matrix thead th {
+  color: var(--ink);
+}
+.extra-hit-matrix .date-heading,
+.extra-hit-matrix .extra-gap-heading {
+  height: 122px;
+  writing-mode: sideways-lr;
+  font-weight: 650;
+}
+.extra-hit-matrix .extra-date-cell {
+  display: grid;
+  place-items: center;
+  width: 100%;
+  min-width: 48px;
+  min-height: 48px;
+  border: 0;
+  background: transparent;
+  color: var(--ink);
+  padding: 0;
+  cursor: pointer;
+}
+.extra-hit-matrix tbody button {
+  /* Keep focused cells clear of the sticky, vertically labelled date header. */
+  scroll-margin-block: calc(var(--extra-count-height) + 150px) 12px;
+}
+.extra-hit-ball {
+  position: relative;
+  display: grid;
+  place-items: center;
+  width: 34px;
+  height: 34px;
+  border: 1px solid #7794a8;
+  border-radius: 50%;
+  color: #172c3a;
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+}
+.extra-hit-ball[data-level="1"] {
+  background: #e6edf2;
+}
+.extra-hit-ball[data-level="2"] {
+  background: #cddce6;
+}
+.extra-hit-ball[data-level="3"] {
+  background: #a9c2d3;
+}
+.extra-hit-ball[data-level="4"] {
+  background: #6f97b1;
+  color: #102331;
+}
+.extra-hit-ball[data-level="5"] {
+  background: #315c78;
+  color: #fff;
+}
+.extra-hit-multiplier {
+  position: absolute;
+  top: -9px;
+  right: -15px;
+  padding: 1px 4px;
+  border: 1px solid var(--line);
+  border-radius: 4px;
+  background: var(--paper);
+  color: var(--ink);
+  font-size: 0.75rem;
+  line-height: 1.25;
+  font-weight: 750;
+}
+.extra-miss-count,
+.extra-unavailable {
+  color: var(--muted);
+  font-variant-numeric: tabular-nums;
+}
+[data-theme="dark"] .extra-hit-ball[data-level="1"] {
+  background: #b7ccd8;
+  color: #101b23;
+}
+[data-theme="dark"] .extra-hit-ball[data-level="2"] {
+  background: #91adbf;
+  color: #101b23;
+}
+[data-theme="dark"] .extra-hit-ball[data-level="3"] {
+  background: #6f8fa5;
+  color: #101b23;
+}
+[data-theme="dark"] .extra-hit-ball[data-level="4"] {
+  background: #4d718b;
+  color: #fff;
+}
+[data-theme="dark"] .extra-hit-ball[data-level="5"] {
+  background: #2b4d66;
+  color: #fff;
+}
+[data-theme="dark"] .extra-shade-key > span {
+  background: linear-gradient(
+    to right,
+    #b7ccd8 20%,
+    #91adbf 20% 40%,
+    #6f8fa5 40% 60%,
+    #4d718b 60% 80%,
+    #2b4d66 80%
+  );
 }

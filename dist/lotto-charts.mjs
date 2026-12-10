@@ -1,17 +1,10 @@
 import { escapeHtml as esc } from "./lotto-view.mjs";
+import { combinationAppearanceGaps } from "./lotto-stats.mjs";
 export function appearanceGaps(input, number) {
-  const draws = input.filter((r) => r.pool === "main").sort((a, b) => a.date.localeCompare(b.date));
-  const appearances = draws
-    .map((r, index) => ({ ...r, index }))
-    .filter((r) => r.numbers.includes(number))
-    .reverse();
-  return appearances.map((r, i) => ({
-    ...r,
-    between: appearances[i + 1] ? r.index - appearances[i + 1].index - 1 : null,
-    days: appearances[i + 1]
-      ? (Date.parse(r.date) - Date.parse(appearances[i + 1].date)) / 86400000
-      : null,
-  }));
+  return combinationAppearanceGaps(
+    input.filter((draw) => draw.pool === "main"),
+    [number],
+  );
 }
 export function barChart(rows, { title, xLabel, yLabel, wide = false, maxXTicks } = {}) {
   if (!rows.length) return '<p class="muted">No observations in this period.</p>';

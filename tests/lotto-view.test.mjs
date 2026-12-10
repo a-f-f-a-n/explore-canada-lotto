@@ -23,6 +23,15 @@ test("history outlines only confirmed jackpot wins", () => {
   assert.doesNotMatch(rollover, /jackpot-won/);
   assert.doesNotMatch(api.historyRow(draw, "Nov 27, 2026"), /jackpot-won|not won/);
 });
+test("history search accepts day-first dates and keeps number searches on main balls", () => {
+  const draw = { date: "2026-11-07", numbers: [1, 2, 3, 4, 5, 6, 7], bonus: 8 };
+  for (const query of ["7/11", "07/11", "7/11/2026", "07.11.26", "2026-11", "2026-11-07", "07"]) {
+    assert.equal(api.historyMatcher(query)(draw), true, query);
+  }
+  for (const query of ["11/07", "07/11/2025", "2026-01", "08"]) {
+    assert.equal(api.historyMatcher(query)(draw), false, query);
+  }
+});
 test("rendered input is HTML escaped", () => {
   assert.equal(typeof api.escapeHtml, "function");
   assert.equal(api.escapeHtml('<script>"&'), "&lt;script&gt;&quot;&amp;");

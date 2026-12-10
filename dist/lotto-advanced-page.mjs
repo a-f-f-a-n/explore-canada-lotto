@@ -3,6 +3,7 @@ import { lowerBound, upperBound, nearestIndex, sliceDateRange } from "./lotto-pe
 import { validateSelection } from "./lotto-checker.mjs";
 import { deferSection, deferDisclosure } from "./lotto-lazy.mjs";
 import { jackpotAxis } from "./lotto-charts.mjs";
+import { setupStickyPins } from "./lotto-view.mjs";
 const formatNumber = (n) => n.toLocaleString("en-CA"),
   formatDate = (drawDate) =>
     new Date(drawDate + "T12:00:00Z").toLocaleDateString("en-CA", {
@@ -79,8 +80,8 @@ function hitMissSectionMarkup() {
         <button id="clear-pins" type="button" disabled>Clear pins</button>
       </div>
       <p class="muted">
-        Use the star beside a number to pin it above other rows. Pins last for this page session.
-        Streaks include earlier draws in the selected period, not just visible columns.
+        Use the star beside a number to pin it above other rows while scrolling. Streaks include
+        earlier draws in the selected period, not just visible columns.
       </p>
       <p id="hit-status" role="status"></p>
       <div id="hit-matrix" class="hit-matrix"></div>
@@ -94,7 +95,7 @@ function bellSectionMarkup() {
       <h3>Bell curve · sum of seven numbers</h3>
       <p class="muted">
         Observed draw sums compared with the exact theoretical distribution, weighted for the rule
-        periods in your date range. This is not a fitted normal curve.
+        periods in your date range.
       </p>
       <div class="advanced-controls">
         <label>
@@ -102,6 +103,13 @@ function bellSectionMarkup() {
           <select id="bell-units">
             <option value="count">Draw counts</option>
             <option value="percent">Percentages</option>
+          </select>
+        </label>
+        <label>
+          Sum range
+          <select id="bell-range">
+            <option value="full">Full possible range</option>
+            <option value="observed">Observed range</option>
           </select>
         </label>
       </div>
@@ -383,6 +391,7 @@ export function setupAdvancedCharts(container, records, overlays) {
       brush.setAttribute("width", 0);
     };
   }
+  const refreshHitPins = setupStickyPins(getElement("hit-matrix"));
   function renderHit() {
     const data = advancedEngine.hit(draws, Number(getElement("hit-window").value)),
       rows = sortHitRows(data.rows, getElement("hit-sort").value, pins);
@@ -397,7 +406,11 @@ export function setupAdvancedCharts(container, records, overlays) {
           <tr>
             <th>Number / pin</th>
             <th>Hits</th>
-            <th>Current misses</th>
+            <th class="miss-heading">
+              Current
+              <br />
+              misses
+            </th>
             ${data.dates
               .map(
                 (d) => /* HTML */ `
@@ -445,6 +458,7 @@ export function setupAdvancedCharts(container, records, overlays) {
         </tbody>
       </table>
     `;
+    refreshHitPins();
     getElement("hit-matrix").scrollTop = oldTop;
     getElement("hit-matrix").scrollLeft = oldLeft;
     getElement("hit-matrix")
@@ -471,37 +485,63 @@ export function setupAdvancedCharts(container, records, overlays) {
       right = 1075,
       top = 35,
       bottom = 285,
+      first = bell[0].sum,
       last = bell.at(-1).sum;
-    const x = (s) => left + ((s - 28) / (last - 28)) * (right - left),
-      max = Math.max(0.01, ...bell.flatMap((r) => [r[ak], r[ek]])) * 1.12,
+    const observedOnly = getElement("bell-range").value === "observed";
+    const start = observedOnly ? bell.find((row) => row.actual > 0).sum : first;
+    const end = observedOnly ? bell.findLast((row) => row.actual > 0).sum : last;
+    const visible = bell.slice(start - first, end - first + 1);
+    const plotLeft = start > first ? left + 64 : left;
+    const plotRight = end < last ? right - 64 : right;
+    const x = (s) =>
+        start === end
+          ? (plotLeft + plotRight) / 2
+          : plotLeft + ((s - start) / (end - start)) * (plotRight - plotLeft),
+      max = Math.max(0.01, ...visible.flatMap((r) => [r[ak], r[ek]])) * 1.12,
       y = (v) => bottom - (v / max) * (bottom - top),
-      barWidth = Math.max(1, (right - left) / bell.length - 0.5),
+      barWidth = Math.max(1, Math.min(18, (plotRight - plotLeft) / visible.length - 0.5)),
       active = sum !== null && getElement("bell-highlight").checked,
-      inRange = active && sum >= 28 && sum <= last;
+      possible = active && sum >= first && sum <= last,
+      inRange = active && sum >= start && sum <= end;
+    const axisLabels = [
+      ...(start > first ? [[first, left]] : []),
+      [start, x(start)],
+      ...[75, 125, 175, 225, 275]
+        .filter((s) => s > start && s < end && x(s) - x(start) >= 34 && x(end) - x(s) >= 34)
+        .map((s) => [s, x(s)]),
+      ...(end > start ? [[end, x(end)]] : []),
+      ...(end < last ? [[last, right]] : []),
+    ];
+    const axisBreak = (center) => `l ${center - 9} 0 l 4 -5 l 5 10 l 5 -10 l 4 5`;
+    const axisPath =
+      `M ${left} ${bottom} ` +
+      (start > first ? axisBreak((plotLeft - left) / 2) + " " : "") +
+      (end < last ? `H ${plotRight} ${axisBreak((right - plotRight) / 2)} ` : "") +
+      `H ${right}`;
     const value = (v) => (percent ? v.toFixed(2) + "%" : v.toFixed(2)),
       ticks = Array.from({ length: 5 }, (_, i) => {
         const v = (max * i) / 4;
         return /* HTML */ `
-          <line class="advanced-grid" x1="${left}" x2="${right}" y1="${y(v)}" y2="${y(v)}" />
+          ${i ? `<line class="advanced-grid" x1="${plotLeft}" x2="${plotRight}" y1="${y(v)}" y2="${y(v)}" />` : ""}
           <text x="${left - 8}" y="${y(v) + 4}" text-anchor="end">${value(v)}</text>
         `;
       }).join("");
     getElement("bell-plot").innerHTML = /* HTML */ `
       <svg viewBox="0 0 1100 360" role="group" aria-label="Observed and expected main draw sums">
         ${ticks}
+        <path class="${observedOnly ? "bell-axis-break" : "bell-axis"}" d="${axisPath}" />
         <text x="${left}" y="20">
           ${percent ? "Percentage of selected draws" : "Draw count (expected counts may be fractional)"}
         </text>
-        ${[28, 75, 125, 175, 225, 275, last]
-          .filter((s, i, a) => s <= last && a.indexOf(s) === i)
+        ${axisLabels
           .map(
-            (s) => /* HTML */ `
-              <text x="${x(s)}" y="312" text-anchor="middle">${s}</text>
+            ([s, pos]) => /* HTML */ `
+              <text x="${pos}" y="312" text-anchor="middle">${s}</text>
             `,
           )
           .join("")}
         <text x="570" y="345" text-anchor="middle">Sum of seven main numbers</text>
-        ${bell
+        ${visible
           .map(
             (r) => /* HTML */ `
               <g
@@ -531,7 +571,7 @@ export function setupAdvancedCharts(container, records, overlays) {
           .join("")}
         <path
           class="expected-line"
-          d="${bell.map((r, i) => `${i ? "L" : "M"}${x(r.sum)},${y(r[ek])}`).join(" ")}"
+          d="${visible.map((r, i) => `${i ? "L" : "M"}${x(r.sum)},${y(r[ek])}`).join(" ")}"
         />
         ${
           inRange
@@ -559,12 +599,14 @@ export function setupAdvancedCharts(container, records, overlays) {
     if (active)
       getElement("bell-status").textContent = inRange
         ? `Your sum is ${sum}. Highlight shown.`
-        : `Your sum is ${sum}, outside the selected rule period’s possible sum range.`;
+        : possible
+          ? `Your sum is ${sum}. Switch to the full possible range to see its marker.`
+          : `Your sum is ${sum}, outside the selected rule period’s possible sum range.`;
     getElement("bell-plot")
       .querySelectorAll("[data-sum]")
       .forEach((p) => {
         const show = () => {
-          const r = bell[Number(p.dataset.sum) - 28];
+          const r = bell[Number(p.dataset.sum) - first];
           getElement("bell-detail").textContent =
             `Sum ${r.sum} · Observed: ${formatNumber(r.actual)} draws (${r.actualPercent.toFixed(2)}%) · Expected: ${r.expected.toFixed(2)} draws (${r.expectedPercent.toFixed(2)}%).`;
         };
@@ -572,7 +614,7 @@ export function setupAdvancedCharts(container, records, overlays) {
         p.onfocus = show;
         p.onclick = show;
       });
-    bellTable.update({ rows: bell, inRange, highlight: sum });
+    bellTable.update({ rows: bell, inRange: possible, highlight: sum });
   }
   const jackpotLazy = deferSection(getElement("jackpot-plot").closest("section"), renderJackpot),
     hitLazy = deferSection(getElement("hit-matrix").closest("section"), renderHit),
@@ -614,6 +656,11 @@ export function setupAdvancedCharts(container, records, overlays) {
     renderHit();
   });
   getElement("bell-units").onchange = () => bellLazy.ensure();
+  getElement("bell-range").onchange = () => {
+    getElement("bell-detail").textContent =
+      "Hover or focus a sum for its observed and expected values.";
+    bellLazy.ensure();
+  };
   const clearSum = (message) => {
     sum = null;
     getElement("bell-highlight").checked = false;

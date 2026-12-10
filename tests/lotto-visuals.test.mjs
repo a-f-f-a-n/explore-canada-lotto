@@ -101,3 +101,27 @@ test("shared theme follows device, persists toggle and tolerates unavailable sto
     if (!denied) assert.equal(store.get("lottery-theme"), "light");
   }
 });
+test("combination appearance gaps require the whole group in the main numbers", async () => {
+  const { combinationAppearanceGaps } = await import("../dist/lotto-stats.mjs");
+  const draws = [
+    { date: "2026-11-13", numbers: [1, 2, 3, 4, 5, 6] },
+    { date: "2026-11-10", numbers: [1, 2, 3, 5, 6, 7], bonus: 4 },
+    { date: "2026-11-06", numbers: [1, 2, 3, 4, 5, 6] },
+  ];
+  const gaps = (numbers) =>
+    combinationAppearanceGaps(draws, numbers).map(({ date, between, days }) => [
+      date,
+      between,
+      days,
+    ]);
+  assert.deepEqual(gaps([1, 2]), [
+    ["2026-11-13", 0, 3],
+    ["2026-11-10", 0, 4],
+    ["2026-11-06", null, null],
+  ]);
+  assert.deepEqual(gaps([1, 2, 3]), gaps([1, 2]));
+  assert.deepEqual(gaps([1, 2, 3, 4]), [
+    ["2026-11-13", 1, 7],
+    ["2026-11-06", null, null],
+  ]);
+});

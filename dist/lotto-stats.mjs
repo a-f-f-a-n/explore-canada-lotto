@@ -8,6 +8,23 @@ export function validDate(date) {
     new Date(date).toISOString().slice(0, 10) === date
   );
 }
+export function combinationAppearanceGaps(draws, numbers) {
+  const sorted = [...draws].sort((a, b) => a.date.localeCompare(b.date));
+  const appearances = [];
+  for (let index = sorted.length - 1; index >= 0; index--) {
+    const draw = sorted[index];
+    if (numbers.every((number) => draw.numbers.includes(number)))
+      appearances.push({ ...draw, index });
+  }
+  return appearances.map((draw, index) => {
+    const older = appearances[index + 1];
+    return {
+      ...draw,
+      between: older ? draw.index - older.index - 1 : null,
+      days: older ? (Date.parse(draw.date) - Date.parse(older.date)) / 86400000 : null,
+    };
+  });
+}
 export function selectMainDraws(records, filter = { period: "current" }) {
   return selectSortedMainDraws(
     records.filter((r) => r.pool === "main").sort((a, b) => a.date.localeCompare(b.date)),
