@@ -4,12 +4,19 @@ on:
   schedule:
     - cron: "0 3 * * 0,2-6"
       timezone: "America/Toronto"
+    # GitHub can drop scheduled runs during peak load at the top of the hour.
+    - cron: "17 3 * * 0,2-6"
+      timezone: "America/Toronto"
   workflow_dispatch:
     inputs:
       dry_run:
-        description: Check all archives without writing or pushing changes
+        description: Check for updates without writing or pushing changes
         type: boolean
         default: true
+      all_games:
+        description: Check all games instead of only the previous draw night
+        type: boolean
+        default: false
 
 concurrency:
   group: lottery-draw-refresh
@@ -35,11 +42,11 @@ jobs:
       - name: Verify and rebuild the draw archives
         id: draw-refresh
         env:
-          MANUAL_RUN: ${{ github.event_name == 'workflow_dispatch' }}
+          ALL_GAMES: ${{ github.event_name == 'workflow_dispatch' && inputs.all_games }}
           DRY_RUN: ${{ github.event_name == 'workflow_dispatch' && inputs.dry_run }}
         run: |
           args=()
-          if [[ "$MANUAL_RUN" == "true" ]]; then args+=(--all-games); fi
+          if [[ "$ALL_GAMES" == "true" ]]; then args+=(--all-games); fi
           if [[ "$DRY_RUN" == "true" ]]; then args+=(--dry-run); fi
           node scripts/refresh-draws.mjs "${args[@]}"
       - name: Test the updated archives
