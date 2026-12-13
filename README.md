@@ -42,7 +42,7 @@ Instant-prize refreshes run separately from the scheduled draw workflow.
 
 ## Scheduled draw updates
 
-The [draw workflow](.github/workflows/refresh-draws.yml) runs at **3:00 a.m. America/Toronto** after draw nights, with a **3:17 a.m.** backup trigger. If the earlier run already published the results, the backup finds no new draws to fetch or commit.
+The [draw workflow](.github/workflows/refresh-draws.yml) targets **3:00 a.m. Toronto time** after draw nights, with a **3:17 a.m.** backup trigger. It uses explicit UTC cron entries and selects the pair that maps to Toronto time for the current date. If the earlier run already published the results, the backup finds no new draws to fetch or commit.
 
 | Morning | Games checked |
 | --- | --- |
@@ -51,9 +51,9 @@ The [draw workflow](.github/workflows/refresh-draws.yml) runs at **3:00 a.m. Ame
 | Thursday | Lotto 6/49 and Ontario 49 |
 | Sunday | Lotto 6/49, Ontario 49 and Lottario |
 
-The job checks the missing dates for the games that drew the preceding evening. It compares published main numbers, bonus or Grand Numbers, and jackpot outcomes. Lotto Max verifies every supplemental line and rebuilds its manifest, draw pools and statistics summaries. The other pages calculate statistics from their updated archives. Lotto 6/49 stores the Gold Ball result separately. Daily Grand stores the top and second prizes and their winner counts.
+The job checks each archive for missing draws through the preceding evening, including dates missed during earlier runs. A current archive requires no source requests. It compares published main numbers, bonus or Grand Numbers, and jackpot outcomes. Lotto Max verifies every supplemental line and rebuilds its manifest, draw pools and statistics summaries. The other pages calculate statistics from their updated archives. Lotto 6/49 stores the Gold Ball result separately. Daily Grand stores the top and second prizes and their winner counts.
 
-GitHub Actions commits verified updates to `main`. If results are late or disagree, the workflow flags the pending dates and tries them again during the next refresh for that game. Any other verified updates can still be committed. Manual runs default to a dry run for the preceding draw night and can also check all five games.
+GitHub Actions commits verified updates to `main`. If results are late or disagree, the workflow flags the pending dates and tries them again on the next scheduled run. Any other verified updates can still be committed. Manual runs default to a dry run for the preceding draw night and can also check all five games.
 
 To check locally, install Chromium once with `npx playwright install chromium`, then run `node scripts/refresh-draws.mjs --all-games --dry-run`. A separate deployment is needed to publish the site from GitHub.
 # Lotto Max statistics and checker

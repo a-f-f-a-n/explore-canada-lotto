@@ -32,7 +32,7 @@ const sourceUrls = (game, date) => {
 };
 
 // Runs in a blank Chromium page. DOMParser reads the response without visiting it or running scripts.
-function extract({ html, provider }) {
+function extract({ html, provider, day }) {
   const doc = new DOMParser().parseFromString(html, "text/html");
   const text = (element) => element?.textContent.replace(/\s+/g, " ").trim() ?? "";
   const values = (element, selector) => [...(element?.querySelectorAll(selector) ?? [])].map(text);
@@ -42,6 +42,23 @@ function extract({ html, provider }) {
   const tables = [...page.querySelectorAll("table")];
   if (provider === "Ontario archive") {
     const draw = page.querySelector(".list-item:has(.winning-title)");
+    if (!draw) {
+      const winning = page.querySelector('ol[aria-label="Winning numbers"]');
+      const earlyBird = [...page.querySelectorAll("div")].find(
+        (el) => el.childElementCount === 0 && text(el) === "Early Bird",
+      );
+      const top = tables
+        .flatMap((table) => [...table.rows])
+        .map(rowValues)
+        .find((row) => row[0] === "6/6");
+      return {
+        headline,
+        numbers: values(winning, ":scope > li"),
+        extra: text(winning?.parentElement.querySelector('[aria-label^="Bonus "]')),
+        earlyBird: values(earlyBird?.nextElementSibling, "span > span"),
+        top: top?.slice(1),
+      };
+    }
     const top = [...(page.querySelector(".data-table table")?.rows ?? [])]
       .map(rowValues)
       .find((row) => row[0] === "1" && /^6 numbers$/i.test(row[1]));
@@ -51,6 +68,31 @@ function extract({ html, provider }) {
       extra: text(draw?.querySelector(".draw-numbers.supp > span")),
       earlyBird: values(draw, ".draw-numbers.early > span"),
       top: top?.slice(2),
+    };
+  }
+  if (provider === "Lotto Lore") {
+    const entries = [...page.querySelectorAll("b, table")];
+    const isDrawHeading = (el) => el.matches("b") && /^\w{3}, .+ - Lottario$/.test(text(el));
+    const start = entries.findIndex((el) => isDrawHeading(el) && text(el).includes(day));
+    if (start < 0) return { headline: "" };
+    const end = entries.findIndex((el, i) => i > start && isDrawHeading(el));
+    const drawTables = entries
+      .slice(start + 1, end < 0 ? undefined : end)
+      .filter((el) => el.matches("table"));
+    const main = rowValues(drawTables[0]?.rows[0]);
+    const earlyBird = rowValues(
+      drawTables.find((table) => text(table.rows[0]) === "Early Bird")?.rows[1],
+    );
+    const top = drawTables
+      .flatMap((table) => [...table.rows])
+      .map(rowValues)
+      .find((row) => row[0] === "1st" && row[1] === "6");
+    return {
+      headline: text(entries[start]),
+      numbers: main.slice(0, 6),
+      extra: main[6]?.match(/^Bonus (\d+)$/)?.[1],
+      earlyBird,
+      tiers: top ? [["6/6", top[3], top[2]]] : [],
     };
   }
   const supplemental = (name) =>
@@ -243,6 +285,8 @@ export function verifyDrawSources(game, date, primary, secondary) {
   } else if (game === "lottario") {
     draw.earlyBird = balls(primary.earlyBird);
     assert.ok(validMainNumbers(draw.earlyBird, 4, maximum), "Early Bird numbers are incomplete");
+    if (secondary.earlyBird?.length)
+      assert.deepEqual(draw.earlyBird, balls(secondary.earlyBird), "Early Bird numbers disagree");
   }
   return draw;
 }
@@ -272,14 +316,23 @@ export async function openDrawSource({ getHtml = fetchHtml, channel } = {}) {
           quebecGames[game] ? "Loto-Québec" : "CAlotteries",
           "Canada Lotto Results",
         ];
-        const html = await Promise.all(urls.map(getHtml));
+        const [primaryHtml, secondaryHtml] = await Promise.all([
+          getHtml(urls[0]),
+          getHtml(urls[1]).catch((error) => {
+            if (game !== "lottario") throw error;
+            urls[1] = `https://www.lottolore.com/lott${date.slice(5, 7)}${date.slice(2, 4)}.html`;
+            providers[1] = "Lotto Lore";
+            return getHtml(urls[1]);
+          }),
+        ]);
         const primary = await page.evaluate(extract, {
-          html: html[0],
+          html: primaryHtml,
           provider: quebecGames[game] ? "Loto-Québec" : "Ontario archive",
         });
         const secondary = await page.evaluate(extract, {
-          html: html[1],
-          provider: "Canada Lotto Results",
+          html: secondaryHtml,
+          provider: providers[1],
+          day: longDate.format(new Date(date + "T00:00:00Z")),
         });
         return { draw: verifyDrawSources(game, date, primary, secondary), urls, providers };
       },

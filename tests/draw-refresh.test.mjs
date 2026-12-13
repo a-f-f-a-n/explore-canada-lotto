@@ -1,6 +1,11 @@
 import assert from "node:assert/strict";
 import test from "node:test";
-import { missingDrawDates, refreshDates, scheduledGames } from "../scripts/draw-refresh-plan.mjs";
+import {
+  isTorontoRefreshSlot,
+  missingDrawDates,
+  refreshDates,
+  scheduledGames,
+} from "../scripts/draw-refresh-plan.mjs";
 import { verifyDrawSources } from "../scripts/draw-result-sources.mjs";
 
 test("schedules only the preceding Toronto draw night in winter and summer", () => {
@@ -16,6 +21,20 @@ test("schedules only the preceding Toronto draw night in winter and summer", () 
     "2026-12-04",
     "2026-12-08",
   ]);
+});
+
+test("selects the Toronto UTC slot across both daylight saving transitions and runner delays", () => {
+  for (const [date, hour] of [
+    ["2026-03-07", 8],
+    ["2026-03-08", 7],
+    ["2026-10-31", 7],
+    ["2026-11-01", 8],
+  ]) {
+    const later = new Date(date + "T21:00:00Z");
+    assert.equal(isTorontoRefreshSlot(`0 ${hour} * * 0,2-6`, later), true);
+    assert.equal(isTorontoRefreshSlot(`17 ${hour} * * 0,2-6`, later), true);
+    assert.equal(isTorontoRefreshSlot(`17 ${15 - hour} * * 0,2-6`, later), false);
+  }
 });
 
 const main = {

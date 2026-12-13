@@ -16,6 +16,19 @@ const torontoDate = new Intl.DateTimeFormat("en-CA", {
 });
 const dayMs = 86_400_000;
 const formatDay = (time) => new Date(time).toISOString().slice(0, 10);
+const torontoHour = new Intl.DateTimeFormat("en-CA", {
+  timeZone: "America/Toronto",
+  hour: "2-digit",
+  hourCycle: "h23",
+});
+
+export function isTorontoRefreshSlot(cron, now = new Date()) {
+  const match = /^(0|17) (7|8) \* \* 0,2-6$/.exec(cron);
+  if (!match) throw new Error("Unexpected draw refresh schedule.");
+  const slot = new Date(now);
+  slot.setUTCHours(Number(match[2]), Number(match[1]), 0, 0);
+  return torontoHour.format(slot) === "03";
+}
 
 export function refreshDates(now = new Date()) {
   const today = torontoDate.format(now);

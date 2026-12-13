@@ -2,11 +2,11 @@ name: Refresh lottery draws
 
 on:
   schedule:
-    - cron: "0 3 * * 0,2-6"
-      timezone: "America/Toronto"
-    # GitHub can drop scheduled runs during peak load at the top of the hour.
-    - cron: "17 3 * * 0,2-6"
-      timezone: "America/Toronto"
+    # 03:00 and 03:17 Toronto. The job selects the UTC slot for the current offset.
+    - cron: "0 7 * * 0,2-6"
+    - cron: "17 7 * * 0,2-6"
+    - cron: "0 8 * * 0,2-6"
+    - cron: "17 8 * * 0,2-6"
   workflow_dispatch:
     inputs:
       dry_run:
@@ -37,12 +37,28 @@ jobs:
         with:
           node-version: 24
           cache: npm
-      - run: npm ci
-      - run: npx playwright install --with-deps chromium
+      - name: Select the Toronto time slot
+        id: timing
+        env:
+          SCHEDULE: ${{ github.event.schedule }}
+        run: |
+          node --input-type=module -e '
+            import { appendFileSync } from "node:fs";
+            import { isTorontoRefreshSlot } from "./scripts/draw-refresh-plan.mjs";
+            const schedule = process.env.SCHEDULE;
+            const due = !schedule || isTorontoRefreshSlot(schedule);
+            appendFileSync(process.env.GITHUB_OUTPUT, "due=" + due + "\n");
+            console.log(due ? "Running draw refresh." : "Skipping UTC slot for the other Toronto offset.");
+          '
+      - if: steps.timing.outputs.due == 'true'
+        run: npm ci
+      - if: steps.timing.outputs.due == 'true'
+        run: npx playwright install --with-deps chromium
       - name: Verify and rebuild the draw archives
         id: draw-refresh
+        if: steps.timing.outputs.due == 'true'
         env:
-          ALL_GAMES: ${{ github.event_name == 'workflow_dispatch' && inputs.all_games }}
+          ALL_GAMES: ${{ github.event_name == 'schedule' || inputs.all_games }}
           DRY_RUN: ${{ github.event_name == 'workflow_dispatch' && inputs.dry_run }}
         run: |
           args=()
@@ -50,9 +66,10 @@ jobs:
           if [[ "$DRY_RUN" == "true" ]]; then args+=(--dry-run); fi
           node scripts/refresh-draws.mjs "${args[@]}"
       - name: Test the updated archives
+        if: steps.timing.outputs.due == 'true'
         run: npm test
       - name: Commit verified changes
-        if: github.event_name != 'workflow_dispatch' || !inputs.dry_run
+        if: steps.timing.outputs.due == 'true' && (github.event_name != 'workflow_dispatch' || !inputs.dry_run)
         run: |
           git add -u -- dist/data
           if ! git diff --cached --quiet -- dist/data/lotto-manifest.json; then
