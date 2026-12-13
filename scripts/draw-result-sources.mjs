@@ -32,7 +32,7 @@ const sourceUrls = (game, date) => {
 };
 
 // Runs in a blank Chromium page. DOMParser reads the response without visiting it or running scripts.
-function extract({ html, provider, day }) {
+function extract({ html, provider, day, archiveDay, gameName }) {
   const doc = new DOMParser().parseFromString(html, "text/html");
   const text = (element) => element?.textContent.replace(/\s+/g, " ").trim() ?? "";
   const values = (element, selector) => [...(element?.querySelectorAll(selector) ?? [])].map(text);
@@ -72,7 +72,8 @@ function extract({ html, provider, day }) {
   }
   if (provider === "Lotto Lore") {
     const entries = [...page.querySelectorAll("b, table")];
-    const isDrawHeading = (el) => el.matches("b") && /^\w{3}, .+ - Lottario$/.test(text(el));
+    const isDrawHeading = (el) =>
+      el.matches("b") && /^\w{3}, .+ - (Lottario|Ontario 49)$/.test(text(el));
     const start = entries.findIndex((el) => isDrawHeading(el) && text(el).includes(day));
     if (start < 0) return { headline: "" };
     const end = entries.findIndex((el, i) => i > start && isDrawHeading(el));
@@ -93,6 +94,28 @@ function extract({ html, provider, day }) {
       extra: main[6]?.match(/^Bonus (\d+)$/)?.[1],
       earlyBird,
       tiers: top ? [["6/6", top[3], top[2]]] : [],
+    };
+  }
+  if (provider === "Lottery Guru") {
+    const entry = [...page.querySelectorAll(".lg-line")].find(
+      (row) => text(row.querySelector(".lg-date.has-text-right")) === archiveDay,
+    );
+    if (!entry || !headline.includes(gameName)) return { headline: "" };
+    const balls = values(entry, "ul.game-number li");
+    const code = entry
+      .querySelector(".boletin")
+      ?.getAttribute("onclick")
+      ?.match(/\b\d+\b/)?.[0];
+    const payouts = code && doc.getElementById("prize" + code);
+    const matchesDate = text(payouts?.querySelector("h3")) === "Prizes - " + archiveDay;
+    const top =
+      matchesDate &&
+      [...payouts.querySelectorAll("tr")].map(rowValues).find((row) => row[0] === "6");
+    return {
+      headline: headline + " " + day,
+      numbers: balls.slice(0, -1),
+      extra: balls.at(-1),
+      tiers: top ? [["6/6", top[2], top[1]]] : [],
     };
   }
   const supplemental = (name) =>
@@ -316,23 +339,43 @@ export async function openDrawSource({ getHtml = fetchHtml, channel } = {}) {
           quebecGames[game] ? "Loto-Québec" : "CAlotteries",
           "Canada Lotto Results",
         ];
+        const provincial = !quebecGames[game];
+        const month = date.slice(5, 7) + date.slice(2, 4);
+        const loreGame = game === "lottario" ? "lott" : "on49";
         const [primaryHtml, secondaryHtml] = await Promise.all([
-          getHtml(urls[0]),
+          getHtml(urls[0]).catch((error) => {
+            if (!provincial) throw error;
+            urls[0] = `https://www.lottolore.com/${loreGame}${month}.html`;
+            providers[0] = "Lotto Lore";
+            return getHtml(urls[0]);
+          }),
           getHtml(urls[1]).catch((error) => {
-            if (game !== "lottario") throw error;
-            urls[1] = `https://www.lottolore.com/lott${date.slice(5, 7)}${date.slice(2, 4)}.html`;
-            providers[1] = "Lotto Lore";
+            if (!provincial) throw error;
+            urls[1] = `https://lotteryguru.com/canada-lottery-results/ca-${game}/ca-${game}-results-history`;
+            providers[1] = "Lottery Guru";
             return getHtml(urls[1]);
           }),
         ]);
+        const drawDate = new Date(date + "T00:00:00Z");
+        const dateContext = {
+          day: longDate.format(drawDate),
+          archiveDay: new Intl.DateTimeFormat("en-GB", {
+            day: "2-digit",
+            month: "short",
+            year: "numeric",
+            timeZone: "UTC",
+          }).format(drawDate),
+          gameName: names[game],
+        };
         const primary = await page.evaluate(extract, {
+          ...dateContext,
           html: primaryHtml,
-          provider: quebecGames[game] ? "Loto-Québec" : "Ontario archive",
+          provider: providers[0] === "CAlotteries" ? "Ontario archive" : providers[0],
         });
         const secondary = await page.evaluate(extract, {
+          ...dateContext,
           html: secondaryHtml,
           provider: providers[1],
-          day: longDate.format(new Date(date + "T00:00:00Z")),
         });
         return { draw: verifyDrawSources(game, date, primary, secondary), urls, providers };
       },
