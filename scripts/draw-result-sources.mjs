@@ -15,6 +15,8 @@ const quebecGames = {
   "lotto-649": "lotto-6-49",
   "daily-grand": "grande-vie",
 };
+const quebecDetailedMaxUrl =
+  "https://loteries.lotoquebec.com/en/lotteries/lotto-max-resultats?outil=detailles";
 const longDate = new Intl.DateTimeFormat("en-US", { dateStyle: "long", timeZone: "UTC" });
 const dateSlug = new Intl.DateTimeFormat("en-US", {
   month: "long",
@@ -32,7 +34,7 @@ const sourceUrls = (game, date) => {
 };
 
 // Runs in a blank Chromium page. DOMParser reads the response without visiting it or running scripts.
-function extract({ html, provider, day, archiveDay, gameName }) {
+function extract({ html, provider, date, day, archiveDay, gameName }) {
   const doc = new DOMParser().parseFromString(html, "text/html");
   const text = (element) => element?.textContent.replace(/\s+/g, " ").trim() ?? "";
   const values = (element, selector) => [...(element?.querySelectorAll(selector) ?? [])].map(text);
@@ -138,8 +140,18 @@ function extract({ html, provider, day, archiveDay, gameName }) {
     };
   }
 
-  const header = page.querySelector(".details-results-header .lqZoneProduit.principal");
-  const body = page.querySelector(".details-results-body .lqZoneProduit.principal");
+  const detailedMax = provider === "Loto-Québec detailed results";
+  const archive = detailedMax && doc.querySelector(".lqZoneResultatsDetailles.lotto-max");
+  if (detailedMax && text(archive?.querySelector("#dateAffichee")) !== date) {
+    return { headline: "" };
+  }
+  const product = archive && archive.querySelector(".lqZoneProduit.principal.lotto-max");
+  const header = detailedMax
+    ? product?.querySelector(".lqZoneResultatsProduit")
+    : page.querySelector(".details-results-header .lqZoneProduit.principal");
+  const body = detailedMax
+    ? product?.querySelector(".lqZoneDetailsStructuresLots")
+    : page.querySelector(".details-results-body .lqZoneProduit.principal");
   const main = header?.querySelector(".numeros");
   const bonus = main?.querySelector(".num.complementaire, .num_gn");
   const gold = header?.querySelector(".numeros.bouleOr");
@@ -161,8 +173,11 @@ function extract({ html, provider, day, archiveDay, gameName }) {
         .map((row) => ({ numbers: values(row, ".num"), payout: rowValues(row).slice(1) })),
     };
   };
+  const drawHeadline = detailedMax && product
+    ? "Lotto Max " + day
+    : headline + " " + text(page.querySelector("h2"));
   return {
-    headline: headline + " " + text(page.querySelector("h2")),
+    headline: drawHeadline,
     numbers: values(main, ".num:not(.complementaire)"),
     extra: text(bonus),
     tiers: [...(body?.querySelector("table")?.rows ?? [])].map(rowValues),
@@ -270,6 +285,13 @@ export function verifyDrawSources(game, date, primary, secondary) {
   const category = game === "lotto-max" ? "7/7" : "6/6";
   const [winnerCount, prize] = primary.top ?? tier(primary, category) ?? [];
   const cross = tier(secondary, category) ?? [];
+  if (game === "lotto-max") {
+    assert.ok(winnerCount && prize, "Loto-Québec has not published the Lotto Max jackpot payout yet");
+    assert.ok(
+      cross[0] && cross[1],
+      "Canada Lotto Results has not published the Lotto Max jackpot payout yet",
+    );
+  }
   draw.winners = integer(winnerCount);
   assert.equal(draw.winners, integer(cross[0]), "Jackpot winner count disagrees");
   const payout = cashCents(prize);
@@ -358,6 +380,7 @@ export async function openDrawSource({ getHtml = fetchHtml, channel } = {}) {
         ]);
         const drawDate = new Date(date + "T00:00:00Z");
         const dateContext = {
+          date,
           day: longDate.format(drawDate),
           archiveDay: new Intl.DateTimeFormat("en-GB", {
             day: "2-digit",
@@ -377,6 +400,22 @@ export async function openDrawSource({ getHtml = fetchHtml, channel } = {}) {
           html: secondaryHtml,
           provider: providers[1],
         });
+        const jackpotTier = game === "lotto-max" && tier(primary, "7/7");
+        if (game === "lotto-max" && (!jackpotTier?.[0] || !jackpotTier[1])) {
+          const provider = "Loto-Québec detailed results";
+          const detailed = await page.evaluate(extract, {
+            ...dateContext,
+            html: await getHtml(quebecDetailedMaxUrl),
+            provider,
+          });
+          if (!detailed.headline) {
+            throw new Error(
+              "Loto-Québec jackpot payout is pending and its detailed page has a different draw",
+            );
+          }
+          const draw = verifyDrawSources(game, date, detailed, secondary);
+          return { draw, urls: [quebecDetailedMaxUrl, urls[1]], providers: [provider, providers[1]] };
+        }
         return { draw: verifyDrawSources(game, date, primary, secondary), urls, providers };
       },
       close: () => browser.close(),

@@ -56,6 +56,19 @@ test("Max rejects a source that drops a supplemental line or disagrees on a payo
   const primary = { ...main, maxplus: supplemental, maxmillions: { sets: [], rows: [] } };
   const secondary = { ...main, maxplus: [...supplemental.sets].reverse(), maxmillions: [] };
   assert.equal(verifyDrawSources("lotto-max", "2026-12-08", primary, secondary).maxplus.length, 2);
+  assert.equal(verifyDrawSources("lotto-max", "2026-12-08", primary, secondary).winners, 0);
+  assert.throws(
+    () => verifyDrawSources("lotto-max", "2026-12-08", { ...primary, tiers: [] }, secondary),
+    /Loto-Québec has not published the Lotto Max jackpot payout yet/,
+  );
+  assert.throws(
+    () =>
+      verifyDrawSources("lotto-max", "2026-12-08", primary, {
+        ...secondary,
+        tiers: [["7/7", "", "$2,000,000.00"]],
+      }),
+    /Canada Lotto Results has not published the Lotto Max jackpot payout yet/,
+  );
   assert.throws(
     () =>
       verifyDrawSources("lotto-max", "2026-12-08", primary, {
