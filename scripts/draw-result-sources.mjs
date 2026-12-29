@@ -349,6 +349,37 @@ async function fetchHtml(url) {
   return html;
 }
 
+export async function verifyOntario49Sources(date, primary, secondary, getThirdSource) {
+  function verifyPair(first, second) {
+    return {
+      draw: verifyDrawSources("ontario-49", date, first.result, second.result),
+      urls: [first.url, second.url],
+      providers: [first.provider, second.provider],
+    };
+  }
+
+  try {
+    return verifyPair(primary, secondary);
+  } catch (error) {
+    if (error.code !== "ERR_ASSERTION") throw error;
+    const third = await getThirdSource();
+    if (!third) throw error;
+
+    // Require agreement on the entire draw from one pair of independent sources.
+    for (const source of [primary, secondary]) {
+      try {
+        return verifyPair(source, third);
+      } catch (mismatch) {
+        if (mismatch.code !== "ERR_ASSERTION") throw mismatch;
+      }
+    }
+    throw new Error(
+      `No two Ontario 49 sources agreed (${primary.provider}, ${secondary.provider}, ${third.provider}). Initial check: ${error.message}`,
+      { cause: error },
+    );
+  }
+}
+
 export async function openDrawSource({ getHtml = fetchHtml, channel } = {}) {
   const { chromium } = createRequire(import.meta.url)("playwright");
   const browser = await chromium.launch({ channel });
@@ -364,16 +395,18 @@ export async function openDrawSource({ getHtml = fetchHtml, channel } = {}) {
         const provincial = !quebecGames[game];
         const month = date.slice(5, 7) + date.slice(2, 4);
         const loreGame = game === "lottario" ? "lott" : "on49";
+        const loreUrl = `https://www.lottolore.com/${loreGame}${month}.html`;
+        const guruUrl = `https://lotteryguru.com/canada-lottery-results/ca-${game}/ca-${game}-results-history`;
         const [primaryHtml, secondaryHtml] = await Promise.all([
           getHtml(urls[0]).catch((error) => {
             if (!provincial) throw error;
-            urls[0] = `https://www.lottolore.com/${loreGame}${month}.html`;
+            urls[0] = loreUrl;
             providers[0] = "Lotto Lore";
             return getHtml(urls[0]);
           }),
           getHtml(urls[1]).catch((error) => {
             if (!provincial) throw error;
-            urls[1] = `https://lotteryguru.com/canada-lottery-results/ca-${game}/ca-${game}-results-history`;
+            urls[1] = guruUrl;
             providers[1] = "Lottery Guru";
             return getHtml(urls[1]);
           }),
@@ -400,6 +433,23 @@ export async function openDrawSource({ getHtml = fetchHtml, channel } = {}) {
           html: secondaryHtml,
           provider: providers[1],
         });
+        if (game === "ontario-49") {
+          return verifyOntario49Sources(
+            date,
+            { result: primary, url: urls[0], provider: providers[0] },
+            { result: secondary, url: urls[1], provider: providers[1] },
+            async () => {
+              const backup = [
+                { url: loreUrl, provider: "Lotto Lore" },
+                { url: guruUrl, provider: "Lottery Guru" },
+              ].find(({ provider }) => !providers.includes(provider));
+              if (!backup) return null;
+              const html = await getHtml(backup.url);
+              const result = await page.evaluate(extract, { ...dateContext, html, provider: backup.provider });
+              return { ...backup, result };
+            },
+          );
+        }
         const jackpotTier = game === "lotto-max" && tier(primary, "7/7");
         if (game === "lotto-max" && (!jackpotTier?.[0] || !jackpotTier[1])) {
           const provider = "Loto-Québec detailed results";

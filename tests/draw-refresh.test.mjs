@@ -6,7 +6,7 @@ import {
   refreshDates,
   scheduledGames,
 } from "../scripts/draw-refresh-plan.mjs";
-import { verifyDrawSources } from "../scripts/draw-result-sources.mjs";
+import { verifyDrawSources, verifyOntario49Sources } from "../scripts/draw-result-sources.mjs";
 
 test("schedules only the preceding Toronto draw night in winter and summer", () => {
   const winter = refreshDates(new Date("2026-12-06T08:00:00Z"));
@@ -121,4 +121,54 @@ test("Lotto 6/49 keeps a white-ball payout separate from the Gold Ball jackpot",
       }),
     /ticket numbers disagree/,
   );
+});
+
+const ontarioDate = "2026-12-26";
+function ontarioSource(provider, winners, changes = {}) {
+  return {
+    provider,
+    url: "https://" + provider + ".example/",
+    result: {
+      headline: "Ontario 49 December 26, 2026",
+      numbers: ["1", "8", "10", "21", "26", "33"],
+      extra: "4",
+      tiers: [["6/6", winners, "$2,000,000.00"]],
+      ...changes,
+    },
+  };
+}
+
+test("Ontario 49 checks a third archive only if the first two fail to verify", async () => {
+  const primary = ontarioSource("primary", "1");
+  const secondary = ontarioSource("secondary", "1");
+  const verified = await verifyOntario49Sources(ontarioDate, primary, secondary, () =>
+    assert.fail("Unnecessary source request"),
+  );
+  assert.deepEqual(verified.providers, ["primary", "secondary"]);
+});
+
+test("Ontario 49 publishes only the pair that verifies the full draw", async () => {
+  const primary = ontarioSource("primary", "1");
+  const secondary = ontarioSource("secondary", "0");
+  for (const [expected, winners] of [[primary, "1"], [secondary, "0"]]) {
+    const third = ontarioSource("third", winners);
+    const verified = await verifyOntario49Sources(ontarioDate, primary, secondary, () => third);
+    assert.equal(verified.draw.winners, Number(winners));
+    assert.deepEqual(verified.urls, [expected.url, third.url]);
+  }
+});
+
+test("Ontario 49 rejects a third archive from a different draw or without full agreement", async () => {
+  const primary = ontarioSource("primary", "1");
+  const secondary = ontarioSource("secondary", "0");
+  for (const third of [
+    ontarioSource("third", "1", { headline: "Ontario 49 December 23, 2026" }),
+    ontarioSource("third", "1", { extra: "5" }),
+    ontarioSource("third", "2"),
+  ]) {
+    await assert.rejects(
+      verifyOntario49Sources(ontarioDate, primary, secondary, () => third),
+      /No two Ontario 49 sources agreed/,
+    );
+  }
 });
